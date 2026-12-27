@@ -1,4 +1,5 @@
 import { oncologyGuidelines } from './oncology-guidelines.ts';
+import { zhongliujieGuidelines } from './zhongliujie-guidelines.ts';
 
 export type GuidelineRegion = '中国' | '国际';
 export type GuidelineSpecialty =
@@ -10,7 +11,7 @@ export type GuidelineSpecialty =
   | '中西医结合'
   | '全科与预防'
   | '肿瘤';
-export type GuidelineAccess = '期刊全文' | 'DOI 入口' | '官方全文' | '官方指南库' | '免费全文';
+export type GuidelineAccess = '期刊全文' | 'DOI 入口' | '官方全文' | '官方指南库' | '免费全文' | '中文全文';
 
 export interface Guideline {
   id: string;
@@ -25,6 +26,7 @@ export interface Guideline {
   url: string;
   summary: string;
   keywords: string[];
+  via?: '肿瘤界';
   featured?: boolean;
 }
 
@@ -361,6 +363,7 @@ export const guidelines: Guideline[] = [
     keywords: ['USPSTF', '疾病筛查', '预防医学', '证据分级'],
   },
   ...oncologyGuidelines,
+  ...zhongliujieGuidelines,
 ];
 
 export const guidelineRegions: GuidelineRegion[] = ['中国', '国际'];

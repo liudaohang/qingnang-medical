@@ -2,7 +2,7 @@ import type { Guideline } from './guidelines';
 
 /**
  * 肿瘤指南与共识增补。
- * CSCO 条目只链接可在 PMC 免费阅读的官方期刊全文或更新解读，不包含任何购买、预订或订购页面。
+ * 本批 CSCO 条目只链接可在 PMC 免费阅读的官方期刊全文或更新解读，全部为公开阅读入口。
  * 国际指南与中文共识优先使用 DOI 或期刊官方入口。摘要仅作导航，不替代原文。
  */
 export const oncologyGuidelines: Guideline[] = [

@@ -11,7 +11,7 @@
 - **GitHub 仓库**：<https://github.com/liudaohang/qingnang-medical>
 - **Cloudflare Pages 项目**：`qingnang-medical`（Direct Upload，由 Wrangler 部署）
 
-当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、一级目录与馆藏机构统计校订，并继续完成移动端优先改版和内容扩充：新增肿瘤指南与免费开放获取更新、8 部西医开放教材、2 部通行古籍、2 个营养与衰弱工具和 3 个数字项目；医学视听调整为 21 门国内高校公开课程，同时新增“规培资源”一级目录，按培训内容和操作视频整理 28 项官方公开资源。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
+当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、一级目录与馆藏机构统计校订，并继续完成移动端优先改版和内容扩充：新增肿瘤界近三年 72 条完整中文指南与共识全文、CSCO 官方期刊 PMC 英文全文与更新、8 部西医开放教材、2 部通行古籍、2 个营养与衰弱工具和 3 个数字项目；医学视听调整为 21 门国内高校公开课程，同时新增“规培资源”一级目录，按培训内容和操作视频整理 28 项官方公开资源。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
 
 ## 界面预览
 
@@ -21,7 +21,7 @@
 | --- | --- |
 | ![首页](docs/screenshots/home-hero.png) | ![eGFR 工具](docs/screenshots/tool-egfr.png) |
 
-更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`guidelines-oncology.png`、`guidelines-csco.png`、`tools.png`、`tools-oncology.png`、`tools-nutrition.png`、`videos.png`、`videos-oncology.png`、`videos-tcm.png`、`residency.png`、`residency-videos.png`、`residency-downloads.png`、`home-directories.png`、`home-videos.png`、`works.png`、`search.png`、`home-tablet-portrait.png`、`mobile-home.png`、`mobile-menu.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`、`mobile-residency.png`、`mobile-videos.png`、`mobile-books.png`、`mobile-guidelines.png`。手机端展示 960px 全屏导航与 390×844 视口下的阅读效果。
+更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`guidelines-zhongliujie.png`、`guidelines-oncology.png`、`guidelines-csco.png`、`tools.png`、`tools-oncology.png`、`tools-nutrition.png`、`videos.png`、`videos-oncology.png`、`videos-tcm.png`、`residency.png`、`residency-videos.png`、`residency-downloads.png`、`home-directories.png`、`home-videos.png`、`works.png`、`search.png`、`home-tablet-portrait.png`、`mobile-home.png`、`mobile-menu.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`、`mobile-residency.png`、`mobile-videos.png`、`mobile-books.png`、`mobile-guidelines.png`、`mobile-guidelines-zhongliujie.png`。手机端展示 960px 全屏导航与 390×844 视口下的阅读效果。
 
 ## 内容规模
 
@@ -58,10 +58,10 @@
 - **25 个临床工具**：BMI、BSA、CKD-EPI 2021 eGFR、Cockcroft-Gault、CHA₂DS₂-VASc、HAS-BLED、CURB-65、qSOFA、GCS、HbA1c、血糖、肌酐、白蛋白校正血钙、血浆渗透压、Bazett/Fridericia QTc，肿瘤评估 8 个，以及营养与衰弱 2 个：
   - 卡铂 Calvert 剂量、ECOG 体能状态、Khorana 静脉血栓风险、MASCC 发热性中性粒细胞减少风险、ALBI 肝功能分级、Child-Pugh 肝功能分级、IPI 国际预后指数、D'Amico 前列腺癌风险分层。
   - MNA-SF 微型营养评估简表、FRAIL 衰弱量表。
-- **38 部指南与共识**：在心血管、内分泌、肾脏、呼吸、神经、中西医结合与国际指南基础上，新增 15 条肿瘤指南与开放获取更新。其中 CSCO 条目 9 条，均链接至 PubMed Central（PMC）可免费阅读的英文全文或更新解读（CSCO 乳腺癌 2024、结直肠癌 2024/2025/2026、胃癌 2023、非小细胞肺癌 2024 更新两篇、淋巴瘤 2026、急性白血病 2026）；同时纳入 ASCO、ESMO、NCCN 以及常见恶性肿瘤联合筛查、HER-2低/超低表达乳腺癌中文共识。已清除全部 CSCO 和中抗协订购页面与商品链接，只保留可公开阅读的全文入口。
+- **110 部指南与共识**：在心血管、内分泌、肾脏、呼吸、神经、中西医结合与国际指南基础上，肿瘤方向现为 87 部。包括 CSCO 官方期刊 PMC 英文全文或更新 9 条（乳腺癌 2024、结直肠癌 2024/2025/2026、胃癌 2023、非小细胞肺癌 2024 更新两篇、淋巴瘤 2026、急性白血病 2026），以及从肿瘤界“指南共识”栏目 9 个分页中逐篇核验的 72 条近三年完整中文指南与共识全文（中国 90 部、国际 20 部）。中文全文全部链接至肿瘤界对应全文页并标注期刊，涵盖肺癌、乳腺癌、妇科肿瘤、淋巴瘤、骨髓瘤、消化系统肿瘤、癌痛、支持治疗、筛查预防与相关临床路径；发布报道、指南解读、合集盘点、新书推荐、患者版、精简版、法规与目录类页面不纳入。另纳入 ASCO、ESMO、NCCN 以及常见恶性肿瘤联合筛查、HER-2低/超低表达乳腺癌中文共识。全部条目均为公开阅读入口，不加入商城或付费页面。
 - **21 门医学视听公开课程**：中国大学MOOC 18 门、学堂在线 3 门，来自中南大学、华中科技大学、南方医科大学、四川大学、北京中医药大学、南京中医药大学、清华大学、首都医科大学、武汉大学等高校；覆盖基础与病理、解剖与影像、临床技能、内科与临床思维、肿瘤与血液、中医与经典、科研与循证 7 个方向。课程视频通常可免费学习，认证证书、教材等可能收费；原有 YouTube 频道已全部移除。
 - **28 项规培资源**：培训内容 13 项、操作视频 15 个，分为“培训内容 / 操作视频”二级目录。培训内容包含国家卫生健康委住培管理办法与招收考核办法、中国医师协会 2022 年版内容与标准/基地标准/教学活动指南、全科教学查房与教学门诊规范、住培基地临床技能培训中心工作指南、国家中医药管理局中医医师规范化培训实施办法与 2023 版培训标准，以及协和医院、华西医院公开培训视频；操作视频全部来自人民卫生出版社电子音像出版社官方账号，涵盖心肺复苏、除颤、拆线换药、导尿、腰椎穿刺、胸腔穿刺、清创缝合、全身体格检查和耳鼻咽喉专科操作。9 项政策、标准与教学资料中 7 项提供 PDF 或 Word 下载，其余可在线阅读；全部资源均为中文，可在国内直接访问。
-- **5 类个人作品、4 个数字项目**：临床札记、科普文章、学术研究、教学分享、数字项目；当前公开知识站、中医古籍馆藏目录、肿瘤指南与免费全文索引、临床计算与肿瘤评估工具集，不虚构履历或成果。
+- **5 类个人作品、4 个数字项目**：临床札记、科普文章、学术研究、教学分享、数字项目；当前公开知识站、中医古籍馆藏目录、肿瘤指南与中文全文索引、临床计算与肿瘤评估工具集，不虚构履历或成果。
 - **全站本地搜索**：统一检索中医古籍、西医书籍、指南共识、工具、规培资源、视听与作品；图书索引包含早稻田与柏林条目的题名、作者、摘要、馆藏主题/丛书、馆藏机构与 `keywords` 关联词，检索“柏林国立图书馆”“Slg. Unschuld”可定位柏林馆藏。图书结果按“中医古籍”或“西医书籍”标注。
 - **古籍来源与学科筛选**：中医古籍页可按学科、书名/作者/馆藏检索，并按“通行读本 / 书格影印 / 海外馆藏”与“原藏机构”筛选；医学图书总览可按全书 8 类学科筛选。全库 1,868 条，桌面端每页显示 60 条、手机端每页显示 24 条，可使用“加载更多”按页展开；搜索与筛选仍作用于全库。原藏机构按书格页面标注与各馆直接来源逐馆统计，哈佛大学图书馆 4 条、美国国会图书馆 5 条、柏林国立图书馆 835 条。Wellcome 两项为单页数字图像，已明确注明并非全本。
 - **移动端阅读优化**：960px 以下使用全屏导航抽屉，避免顶部横向滚动导航；961–1120px 采用紧凑桌面导航并隐藏重复的“临床工具”按钮，确保 9 个一级目录单行显示；手机端筛选标签改为横向滑动条，长书目首屏仅展开 24 条；首页移除装饰性右侧卡片、栏目卡片改为双列，正文和表单字号适配触屏，输入控件使用 16px 字号避免 iOS 自动放大；固定“返回顶部”按钮适配安全区。桌面端保留完整多栏导航与宽屏布局。
@@ -96,6 +96,7 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 | 医学图书总览 | `src/pages/books/index.astro` |
 | 指南共识一级目录 | `src/pages/guidelines/index.astro` |
 | 肿瘤指南与开放获取更新（15 条，CSCO 9 条免费全文） | `src/data/oncology-guidelines.ts` |
+| 肿瘤界近三年完整中文指南与共识（72 条） | `src/data/zhongliujie-guidelines.ts` |
 | 书格新增医籍（37 部中的 30 部） | `src/data/shuge-books.ts` |
 | 早期海外馆藏医籍（225 部） | `src/data/zysj-books.ts` |
 | 早稻田新增医学古籍（824 部，自动生成） | `src/data/waseda-books.ts` |
@@ -127,7 +128,7 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 - 早稻田大学 ヤ09 中 1931 年及以后的现代版权著作不纳入本电子书库（共 279 条）；早稻田新增条目以公版古籍为主，部分仅有馆藏目录级简介，完整著录与在线影像以 Primo 原记录为准。
 - 柏林国立图书馆条目依原馆公开元数据收录，包含 20 世纪写本、印本；授权状态区分 Public Domain Mark 1.0、CC BY-NC-SA 4.0 与未标注（共 451 / 2 / 300 条），具体使用与再发布以原馆页面为准。不同图书馆所藏的同一著作全部保留并各用本馆链接，仅避免同一图书馆同一馆藏记录的重复。
 - 指南只索引题名、机构、摘要和官方/DOI 入口；摘要为中性介绍，不替代原文。
-- CSCO 中文完整版目前以正式出版物发行；本站不收录任何预购、订购或购买页面，只保留 CSCO 官方专家在期刊发表的免费英文全文、更新解读，以及可公开阅读的官方指南与开放获取论文。
+- 指南条目只索引题名、机构、摘要与公开全文入口。CSCO 条目包括 9 条 PMC 英文全文或更新；其他 CSCO 专家委员会发表的中文全文通过肿瘤界全文页索引，CSCO 中文专著版不在本目录收录范围。本站不收录任何商城页面或付费入口。
 - 医学视听仅索引国内高校与公开课程平台的官方课程页，不下载、不转存、不嵌入受版权保护的视频；课程视频通常可免费学习，注册、认证证书、教材及具体开课安排以原平台为准。
 - 规培资源只索引国家卫生健康委、国家中医药管理局、中国医师协会、教学医院及人民卫生出版社电子音像出版社官方账号的公开页面、公开 PDF 和公开视频，不转存文件、不下载或搬运视频；政策、标准与指南会修订，具体内容以发布机构最新版本和所在培训基地现行规范为准。
 - 工具为纯前端计算，结果仅供学习、教学与临床沟通辅助，不构成医嘱。完整声明见网站“关于本站”。

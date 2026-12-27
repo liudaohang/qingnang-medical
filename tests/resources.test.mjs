@@ -205,13 +205,24 @@ test('早期海外馆藏条目直链原始图书馆并按学科分类正确', ()
 });
 
 test('指南、视听与作品目录保持完整', () => {
-  assert.equal(guidelines.length, 38);
-  assert.equal(guidelines.filter((item) => item.region === '中国').length, 18);
+  assert.equal(guidelines.length, 110);
+  assert.equal(guidelines.filter((item) => item.region === '中国').length, 90);
   assert.equal(guidelines.filter((item) => item.specialty === '中西医结合').length, 2);
-  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤').length, 15);
+  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤').length, 87);
   assert.equal(guidelines.filter((item) => item.organization === 'CSCO').length, 9);
   assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => item.access === '免费全文'));
   assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => /^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC\d+\/$/.test(item.url)));
+  const zhongliujie = guidelines.filter((item) => item.via === '肿瘤界');
+  assert.equal(zhongliujie.length, 72);
+  assert.equal(new Set(zhongliujie.map((item) => item.id)).size, 72);
+  assert.equal(new Set(zhongliujie.map((item) => item.url)).size, 72);
+  assert.equal(new Set(zhongliujie.map((item) => item.title)).size, 72);
+  assert.ok(zhongliujie.every((item) => item.region === '中国' && item.specialty === '肿瘤' && item.language === '中文'));
+  assert.ok(zhongliujie.every((item) => item.access === '中文全文'));
+  assert.ok(zhongliujie.every((item) => /^https:\/\/zhongliujie\.com\/index\.php\/news\/show\/id\/\d+\.shtml$/.test(item.url)));
+  assert.ok(zhongliujie.every((item) => Number(item.year) >= 2024 && Number(item.year) <= 2026));
+  assert.ok(zhongliujie.every((item) => item.issuer && item.organization && item.summary && item.keywords.length >= 3));
+  assert.equal(guidelines.filter((item) => item.keywords.includes('CSCO')).length, 22);
   assert.ok(guidelines.every((item) => item.access !== '官方订购页'));
   assert.ok(guidelines.every((item) => !/(pmphmall|onlineshowproductinfo|jd\.com|dangdang\.com|tmall\.com|taobao\.com)/i.test(item.url)));
   assert.ok(guidelines.every((item) => !/(购买|预订|预定|订购|预购|商城|商品)/.test(JSON.stringify(item))));
