@@ -6,8 +6,8 @@
 
 ## 线上地址
 
-- **正式域名**：<https://www.qncc.net/>（canonical、OG、sitemap 与 robots 均指向该域名，DNS 解析状态以注册商与 Cloudflare 设置为准）
-- **当前 Cloudflare Pages 地址**：<https://qingnang-medical.pages.dev/>
+- **正式网站**：<https://www.qncc.net/>（Cloudflare Pages 自定义域名已验证，HTTPS 已启用）
+- **Cloudflare Pages 地址**：<https://qingnang-medical.pages.dev/>
 - **GitHub 仓库**：<https://github.com/liudaohang/qingnang-medical>
 - **Cloudflare Pages 项目**：`qingnang-medical`（Direct Upload，由 Wrangler 部署）
 
