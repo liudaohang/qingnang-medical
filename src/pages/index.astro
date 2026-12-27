@@ -15,10 +15,17 @@ const featuredGuidelines = [
   ...guidelines.filter((g) => g.featured && g.organization === 'CSCO'),
   ...guidelines.filter((g) => g.featured && g.organization !== 'CSCO'),
 ].slice(0, 5);
-const featuredVideos = [
-  ...videos.filter((v) => v.source === 'YouTube' && v.category === '肿瘤与血液').slice(0, 1),
-  ...videos.filter((v) => v.source === 'YouTube' && v.featured && v.category !== '肿瘤与血液').slice(0, 2),
-];
+const featuredVideos = videos.filter((v) => v.featured).slice(0, 3);
+const videoMarks: Record<string, string> = {
+  基础与病理: '基',
+  解剖与影像: '影',
+  临床技能: '技',
+  内科与临床思维: '诊',
+  肿瘤与血液: '瘤',
+  中医与经典: '经',
+  科研与循证: '研',
+  规培与人文: '规',
+};
 const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'calvert-carboplatin', 'ecog', 'khorana', 'mascc', 'albi']
   .map((id) => tools.find((t) => t.id === id)!)
   .filter(Boolean);
@@ -29,7 +36,7 @@ const pillars = [
   { href: '/western/', title: '西医书籍', en: 'Western Books', count: westernCount, unit: '部', tone: 'amber', icon: 'book', desc: '解剖、微生物、护理、药理与临床方法等现代开放教材及合法免费在线参考书。' },
   { href: '/guidelines/', title: '指南共识', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: '新增 CSCO 2025–2026 肿瘤指南与中西医共识；同时跟进 WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南。' },
   { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert、ECOG、Khorana 等）、MNA-SF/FRAIL 与检验换算，打开即用、数据不出浏览器。' },
-  { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'violet', icon: 'play', desc: '精选医学 YouTube 频道与中文开放课程，新增 ASCO、ecancer、OncLive 等肿瘤与血液方向频道。' },
+  { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'violet', icon: 'play', desc: '国内高校免费公开课与三甲医院规培视频：涵盖临床技能、影像、肿瘤、中医经典、科研循证与医患沟通，全部中文、国内可直接访问。' },
   { href: '/works/', title: '个人作品', en: 'Works', count: works.length, unit: '项', tone: 'jade', icon: 'pen', desc: '临床札记、医学科普、学术研究、教学分享与数字项目，持续记录学习与实践。' },
 ];
 const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.length, guidelines.length, videos.length];
@@ -170,17 +177,17 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
         <div class="divider-seal" style="margin-top: 18px;">中西并重 · 循证为纲</div>
       </div>
       <div class="home-panel dark">
-        <div class="panel-head"><div><h3>医学视听精选</h3><p>YouTube 优质频道与开放课程，按学习阶段整理</p></div><a class="link-more" href="/videos/">全部视听 <Icon name="arrow" size={15} /></a></div>
+        <div class="panel-head"><div><h3>医学视听精选</h3><p>高校公开课与医院规培视频，按学习方向整理</p></div><a class="link-more" href="/videos/">全部课程 <Icon name="arrow" size={15} /></a></div>
         <div class="video-feature">
-          {featuredVideos.map((v, index) => (
+          {featuredVideos.map((v) => (
             <a class="video-row" href={v.url} target="_blank" rel="noopener noreferrer">
-              <span class="video-logo">{['解', '理', '临'][index]}</span>
+              <span class="video-logo">{videoMarks[v.category]}</span>
               <span><strong>{v.name}</strong><small>{v.focus.join(' · ')} · {v.language}</small></span>
               <Icon name="external" size={17} />
             </a>
           ))}
         </div>
-        <p style="margin: 20px 0 0; color: rgba(248,242,228,.52); font-size: 12.5px; line-height: 1.85;">本站不托管视频，只提供频道名称、简介和外部链接。YouTube 访问情况取决于你的网络环境。</p>
+        <p style="margin: 20px 0 0; color: rgba(248,242,228,.52); font-size: 12.5px; line-height: 1.85;">本站不托管视频，只提供高校课程与医院培训的官方页面。全部为国内可直接访问的中文资源；课程视频免费学习，认证证书或教材费用以原平台为准。</p>
       </div>
     </div>
   </section>

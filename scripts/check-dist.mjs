@@ -33,6 +33,7 @@ for (const file of htmlFiles) {
   if (html.includes('青囊集')) failures.push(`${label}: 仍有旧站名“青囊集”`);
   if (html.includes('\u4e2d\u533b\u4e16\u5bb6') || html.includes('zysjw')) failures.push(`${label}: 仍有已移除的来源站说明`);
   if (html.includes('qingnang-medical.pages.dev')) failures.push(`${label}: 仍指向旧 pages.dev 域名`);
+  if (/youtube\.com|youtu\.be/i.test(html)) failures.push(`${label}: 仍包含 YouTube 视频链接`);
 
   const canonicalTag = [...html.matchAll(/<link\b[^>]*>/g)].map((match) => attrs(match[0])).find((item) => item.rel === 'canonical');
   const canonical = canonicalTag?.href ?? '';

@@ -11,7 +11,7 @@
 - **GitHub 仓库**：<https://github.com/liudaohang/qingnang-medical>
 - **Cloudflare Pages 项目**：`qingnang-medical`（Direct Upload，由 Wrangler 部署）
 
-当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、一级目录与馆藏机构统计校订，并继续完成移动端优先改版和内容扩充：新增 CSCO 2025–2026 肿瘤指南、8 部西医开放教材、2 部通行古籍、2 个营养与衰弱工具、3 个肿瘤专业视听频道和 3 个数字项目。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
+当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、一级目录与馆藏机构统计校订，并继续完成移动端优先改版和内容扩充：新增 CSCO 2025–2026 肿瘤指南、8 部西医开放教材、2 部通行古籍、2 个营养与衰弱工具和 3 个数字项目；医学视听已改为 25 个国内高校公开课程与医院规培视频。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
 
 ## 界面预览
 
@@ -21,7 +21,7 @@
 | --- | --- |
 | ![首页](docs/screenshots/home-hero.png) | ![eGFR 工具](docs/screenshots/tool-egfr.png) |
 
-更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`guidelines-oncology.png`、`guidelines-csco.png`、`tools.png`、`tools-oncology.png`、`tools-nutrition.png`、`videos.png`、`videos-oncology.png`、`works.png`、`search.png`、`home-tablet-portrait.png`、`mobile-home.png`、`mobile-menu.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`、`mobile-books.png`、`mobile-guidelines.png`。手机端展示 960px 全屏导航与 390×844 视口下的阅读效果。
+更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`guidelines-oncology.png`、`guidelines-csco.png`、`tools.png`、`tools-oncology.png`、`tools-nutrition.png`、`videos.png`、`videos-oncology.png`、`videos-tcm.png`、`videos-residency.png`、`home-videos.png`、`works.png`、`search.png`、`home-tablet-portrait.png`、`mobile-home.png`、`mobile-menu.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`、`mobile-videos.png`、`mobile-books.png`、`mobile-guidelines.png`。手机端展示 960px 全屏导航与 390×844 视口下的阅读效果。
 
 ## 内容规模
 
@@ -59,7 +59,7 @@
   - 卡铂 Calvert 剂量、ECOG 体能状态、Khorana 静脉血栓风险、MASCC 发热性中性粒细胞减少风险、ALBI 肝功能分级、Child-Pugh 肝功能分级、IPI 国际预后指数、D'Amico 前列腺癌风险分层。
   - MNA-SF 微型营养评估简表、FRAIL 衰弱量表。
 - **48 部指南与共识**：在心血管、内分泌、肾脏、呼吸、神经、中西医结合与国际指南基础上，新增 25 条 2025–2026 年肿瘤指南与共识，其中 CSCO 2025/2026 指南 18 条（肺癌、乳腺癌、结直肠癌、胃癌、肝癌、淋巴瘤、宫颈癌、卵巢癌、免疫检查点抑制剂、癌痛、肿瘤营养、止吐等）；另纳入 ASCO、ESMO、NCCN 2025/2026 更新，以及常见恶性肿瘤联合筛查、HER-2低/超低表达乳腺癌和 CACA 肿瘤营养指南等中文共识/指南。
-- **13 个医学视听资源**：11 个医学 YouTube 公开频道 + 2 个中文开放课程平台；新增 ASCOcancer、ecancer、OncLive 三个肿瘤与血液方向频道。
+- **25 个医学课程与培训视频资源**：21 门高校公开课（中国大学MOOC 18 门、学堂在线 3 门）与 4 个医院规培和人文资源（四川大学华西医院毕业后教育视频 3 个、壹生平台协和医患沟通课程 1 个）。覆盖基础与病理、解剖与影像、临床技能、内科与临床思维、肿瘤与血液、中医与经典、科研与循证、规培与人文 8 个方向；课程来自中南大学、华中科技大学、南方医科大学、四川大学、北京中医药大学、南京中医药大学、清华大学、首都医科大学、武汉大学等高校。全部为中文、国内可直接访问的官方课程页或医院视频页，原有 YouTube 频道已全部移除；课程视频可免费学习，认证证书、教材等可能收费。
 - **5 类个人作品、4 个数字项目**：临床札记、科普文章、学术研究、教学分享、数字项目；当前公开知识站、中医古籍馆藏目录、2025–2026 肿瘤指南与共识索引、临床计算与肿瘤评估工具集，不虚构履历或成果。
 - **全站本地搜索**：统一检索中医古籍、西医书籍、指南共识、工具、视听与作品；图书索引包含早稻田与柏林条目的题名、作者、摘要、馆藏主题/丛书、馆藏机构与 `keywords` 关联词，检索“柏林国立图书馆”“Slg. Unschuld”可定位柏林馆藏。图书结果按“中医古籍”或“西医书籍”标注。
 - **古籍来源与学科筛选**：中医古籍页可按学科、书名/作者/馆藏检索，并按“通行读本 / 书格影印 / 海外馆藏”与“原藏机构”筛选；医学图书总览可按全书 8 类学科筛选。全库 1,868 条，桌面端每页显示 60 条、手机端每页显示 24 条，可使用“加载更多”按页展开；搜索与筛选仍作用于全库。原藏机构按书格页面标注与各馆直接来源逐馆统计，哈佛大学图书馆 4 条、美国国会图书馆 5 条、柏林国立图书馆 835 条。Wellcome 两项为单页数字图像，已明确注明并非全本。
@@ -103,7 +103,7 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 | 柏林书目采集/筛选/生成脚本 | `../.tools/generate_sbb.py` |
 | 柏林 OAI/MODS 原始数据与排除清单 | `../.tools/sbb-research/` |
 | 指南目录 | `src/data/guidelines.ts` |
-| 医学视听资源 | `src/data/videos.ts` |
+| 医学视听课程与医院规培资源 | `src/data/videos.ts` |
 | 个人作品分类与条目 | `src/data/works.ts` |
 | 临床工具字段、公式、参考依据 | `src/scripts/tools.js` |
 | 肿瘤评估工具字段、公式、参考依据（8 个） | `src/scripts/oncology-tools.js` |
@@ -123,7 +123,7 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 - 早稻田大学 ヤ09 中 1931 年及以后的现代版权著作不纳入本电子书库（共 279 条）；早稻田新增条目以公版古籍为主，部分仅有馆藏目录级简介，完整著录与在线影像以 Primo 原记录为准。
 - 柏林国立图书馆条目依原馆公开元数据收录，包含 20 世纪写本、印本；授权状态区分 Public Domain Mark 1.0、CC BY-NC-SA 4.0 与未标注（共 451 / 2 / 300 条），具体使用与再发布以原馆页面为准。不同图书馆所藏的同一著作全部保留并各用本馆链接，仅避免同一图书馆同一馆藏记录的重复。
 - 指南只索引题名、机构、摘要和官方/DOI 入口；摘要为中性介绍，不替代原文。
-- YouTube 仅列公开频道名称、简介与外链，不下载或搬运视频。
+- 医学视听仅索引国内高校、医院与公开课程平台的官方课程页或视频页，不下载、不转存、不嵌入受版权保护的视频；课程视频通常可免费学习，注册、认证证书、教材及具体开课安排以原平台为准。
 - 工具为纯前端计算，结果仅供学习、教学与临床沟通辅助，不构成医嘱。完整声明见网站“关于本站”。
 - 肿瘤评估工具（Calvert 卡铂剂量、ECOG、Khorana、MASCC、ALBI、Child-Pugh、IPI、D'Amico）仅供教学、风险分层与临床沟通参考，不构成化疗、抗凝或其他个体化治疗处方；实际诊疗须由肿瘤专科医生、药师与多学科团队结合原始病历和现行规范判断。
 

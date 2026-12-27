@@ -2,10 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { videos, videoCategories } from '../../data/videos';
-const youtubeCount = videos.filter((v) => v.source === 'YouTube').length;
-const oncologyVideoCount = videos.filter((v) => v.category === '肿瘤与血液').length;
+const universityCount = videos.filter((v) => v.source === '中国大学MOOC' || v.source === '学堂在线').length;
+const hospitalCount = videos.length - universityCount;
+const sourceMark: Record<string, string> = { '中国大学MOOC': '课', '学堂在线': '堂', '壹生': '医', '医院官网': '规' };
 ---
-<BaseLayout title="医学视听" description="青囊传承医学视听精选：Osmosis、Ninja Nerd、Geeky Medics 等医学 YouTube 频道，新增 ASCO、ecancer、OncLive 等肿瘤与血液方向频道，以及中文开放医学课程平台。" active="/videos/">
+<BaseLayout title="医学视听" description="青囊传承医学视听：免费公开医学课程与国内医院规培视频，包含中国大学MOOC、学堂在线课程，以及华西医院毕业后教育视频和协和医患沟通训练，全部中文、国内可直接访问。" active="/videos/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学视听</span></nav>
@@ -13,8 +14,8 @@ const oncologyVideoCount = videos.filter((v) => v.category === '肿瘤与血液'
         <div>
           <span class="kicker">Medical Videos & Open Courses</span>
           <h1 class="page-title">医学视听<span class="accent">精选集</span></h1>
-          <p class="page-lead">好老师能把复杂的病理生理讲成一条清晰的线。这里按学习方向整理优质的医学 YouTube 频道与中文开放课程平台，新增 ASCO、ecancer、OncLive 等肿瘤与血液方向频道，帮助你按图索骥，而不是在海量视频里迷失。</p>
-          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="play" size={14} /> {youtubeCount} 个 YouTube 精选</span><span class="tag tag-jade">{videos.length - youtubeCount} 个中文开放课程平台</span><span class="tag tag-violet">肿瘤与血液 {oncologyVideoCount}</span><span class="tag tag-muted">仅索引公开频道 · 不搬运视频</span></div>
+          <p class="page-lead">好老师能把复杂的病理生理讲成一条清晰的线。这里为国内读者整理可直接访问的免费公开医学课程与医院培训视频：以大学和医学院的系统课程为主，补充三甲医院毕业后教育视频与医患沟通训练。每个条目直达课程内容页或医院视频页，并注明平台、主办学校与医院，方便按学习方向查找，而不是在海量视频里迷失。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="play" size={14} /> {videos.length} 个公开资源</span><span class="tag tag-jade">高校课程 {universityCount}</span><span class="tag tag-violet">规培与人文 {hospitalCount}</span><span class="tag tag-muted">全部中文 · 国内可访问</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">博闻<br>笃行<small>VIDEOS</small></div>
       </div>
@@ -24,7 +25,7 @@ const oncologyVideoCount = videos.filter((v) => v.category === '肿瘤与血液'
     <div class="container">
       <div class="catalog-toolbar">
         <div class="toolbar-row">
-          <label class="search-box"><Icon name="search" size={17} /><input id="videoSearch" type="search" placeholder="搜索频道名、方向或关键词，例如：病理、心电图、解剖" aria-label="搜索医学视听资源" autocomplete="off" /></label>
+          <label class="search-box"><Icon name="search" size={17} /><input id="videoSearch" type="search" placeholder="搜索课程、学校、医院或方向，例如：临床技能、影像、伤寒论" aria-label="搜索医学视听资源" autocomplete="off" /></label>
           <span class="result-count" id="videoCount" aria-live="polite">显示 {videos.length} / {videos.length} 条</span>
         </div>
         <div class="toolbar-row">
@@ -35,30 +36,31 @@ const oncologyVideoCount = videos.filter((v) => v.category === '肿瘤与血液'
           </div>
         </div>
       </div>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 国内高校与医院公开资源</strong><span>共收录 {videos.length} 个资源，其中 {universityCount} 门高校公开课，{hospitalCount} 个医院规培与人文视频。所有条目均为国内可直接访问的中文页面；课程视频通常可免费学习，注册、认证证书、教材和具体开课时间以原平台为准。</span></div>
       <div class="catalog-grid videos-grid" id="videoGrid">
         {videos.map((video) => (
-          <article class="video-card" id={video.id} data-category={video.category} data-search={`${video.name} ${video.handle || ''} ${video.category} ${video.description} ${video.focus.join(' ')} ${video.language} ${video.level} ${video.source}`}>
+          <article class="video-card" id={video.id} data-category={video.category} data-search={`${video.name} ${video.provider} ${video.category} ${video.description} ${video.focus.join(' ')} ${video.language} ${video.level} ${video.source}`}>
             <div class="video-head">
-              <span class={`video-avatar tone-${video.palette}`} aria-hidden="true">{video.source === 'YouTube' ? video.name.slice(0, 1) : '课'}</span>
+              <span class={`video-avatar tone-${video.palette}`} aria-hidden="true">{sourceMark[video.source]}</span>
               <div class="video-heading">
-                <div class="video-source"><span class:list={['tag', video.source === 'YouTube' ? 'tag-cinnabar' : 'tag-jade']}>{video.source}</span><span class="tag tag-gold">{video.category}</span><span class="tag tag-muted">{video.level}</span></div>
+                <div class="video-source"><span class:list={['tag', video.source === '中国大学MOOC' ? 'tag-jade' : video.source === '学堂在线' ? 'tag-sky' : 'tag-cinnabar']}>{video.source}</span><span class="tag tag-gold">{video.category}</span><span class="tag tag-muted">{video.level}</span></div>
                 <h2 class="video-name">{video.name}</h2>
-                {video.handle && <span class="video-handle">{video.handle}</span>}
+                <span class="video-provider">{video.provider}</span>
               </div>
             </div>
             <p class="video-desc">{video.description}</p>
             <div class="video-focus">{video.focus.map((item) => <span>{item}</span>)}</div>
             {video.note && <p class="video-note" style="margin-top: 14px;">{video.note}</p>}
-            <div class="video-foot"><span>{video.language} · {video.level}{video.source === 'YouTube' ? ' · 外部频道' : ' · 外部平台'}</span><a class="book-link" href={video.url} target="_blank" rel="noopener noreferrer">{video.source === 'YouTube' ? '访问 YouTube 频道' : '访问课程平台'} <Icon name="external" size={14} /></a></div>
+            <div class="video-foot"><span>{video.language} · {video.level} · 官方原页</span><a class="book-link" href={video.url} target="_blank" rel="noopener noreferrer">{video.source === '中国大学MOOC' || video.source === '学堂在线' ? '访问课程页' : '查看视频页'} <Icon name="external" size={14} /></a></div>
           </article>
         ))}
       </div>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配资源</strong><p id="emptyCopy">试试更短的关键词或切换学习方向。</p></div>
-      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>观看提示：</strong>以上均为公开频道或开放课程平台的官方入口，本站不下载、不转存、不嵌入受版权保护的视频，频道内容与可访问性由原平台决定。医学视频用于辅助理解，具体诊疗请以最新指南、教材和临床实际为准。部分海外平台可能需要稳定网络环境。</span></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>观看提示：</strong>以上均为国内高校、医院或公开课程平台的官方课程页或视频页，本站不下载、不转存、不嵌入受版权保护的视频。中国大学MOOC、学堂在线等平台的课程视频通常可免费学习，注册、作业与考试、认证证书或教材可能收费，具体开课时间、选课方式与观看权限以原平台为准。医院官网部分视频为 MOV 原始文件且体积较大，建议在 Wi-Fi 环境下观看。医学视频用于辅助理解，具体诊疗请以最新指南、教材和临床实际为准。</span></div>
     </div>
   </section>
   <script>
     import { setupCatalog } from '../../scripts/catalog.js';
-    setupCatalog({ itemSelector: '#videoGrid .video-card', searchId: 'videoSearch', countId: 'videoCount', emptyId: 'emptyState', emptyMessage: '换一个频道关键词或学习方向试试。' });
+    setupCatalog({ itemSelector: '#videoGrid .video-card', searchId: 'videoSearch', countId: 'videoCount', emptyId: 'emptyState', emptyMessage: '换一个课程关键词或学习方向试试。' });
   </script>
 </BaseLayout>
