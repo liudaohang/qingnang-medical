@@ -205,10 +205,10 @@ test('早期海外馆藏条目直链原始图书馆并按学科分类正确', ()
 });
 
 test('指南、视听与作品目录保持完整', () => {
-  assert.equal(guidelines.length, 110);
-  assert.equal(guidelines.filter((item) => item.region === '中国').length, 90);
-  assert.equal(guidelines.filter((item) => item.specialty === '中西医结合').length, 2);
-  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤').length, 87);
+  assert.equal(guidelines.length, 344);
+  assert.equal(guidelines.filter((item) => item.region === '中国').length, 323);
+  assert.equal(guidelines.filter((item) => item.specialty === '中西医结合').length, 15);
+  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤').length, 123);
   assert.equal(guidelines.filter((item) => item.organization === 'CSCO').length, 9);
   assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => item.access === '免费全文'));
   assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => /^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC\d+\/$/.test(item.url)));
@@ -222,7 +222,24 @@ test('指南、视听与作品目录保持完整', () => {
   assert.ok(zhongliujie.every((item) => /^https:\/\/zhongliujie\.com\/index\.php\/news\/show\/id\/\d+\.shtml$/.test(item.url)));
   assert.ok(zhongliujie.every((item) => Number(item.year) >= 2024 && Number(item.year) <= 2026));
   assert.ok(zhongliujie.every((item) => item.issuer && item.organization && item.summary && item.keywords.length >= 3));
-  assert.equal(guidelines.filter((item) => item.keywords.includes('CSCO')).length, 22);
+  const hunan = guidelines.filter((item) => item.via === '湖南药事服务网');
+  assert.equal(hunan.length, 234);
+  assert.equal(hunan.filter((item) => item.region === '中国').length, 233);
+  assert.equal(hunan.filter((item) => item.region === '国际').length, 1);
+  assert.equal(new Set(hunan.map((item) => item.id)).size, 234);
+  assert.equal(new Set(hunan.map((item) => item.url)).size, 234);
+  assert.equal(new Set(hunan.map((item) => item.title)).size, 234);
+  assert.ok(hunan.every((item) => item.language === '中文' && item.access === '中文全文'));
+  assert.ok(hunan.every((item) => /^https:\/\/www\.hnysfww\.com\/article\.php\?id=\d+$/.test(item.url)));
+  assert.ok(hunan.every((item) => /^(2024|2025|2026)(-(2024|2025|2026))?$/.test(item.year)));
+  assert.ok(hunan.every((item) => item.issuer && item.organization && item.summary && item.keywords.length >= 4));
+  assert.ok(hunan.some((item) => item.id === 'hnys-4482' && item.title === '咳嗽的诊断与治疗指南（2026年版）'));
+  assert.equal(guidelines.filter((item) => item.access === '中文全文').length, 306);
+  assert.equal(guidelines.filter((item) => item.keywords.includes('CSCO')).length, 33);
+  assert.equal(guidelines.filter((item) => item.via && item.keywords.includes('CSCO')).length, 24);
+  assert.equal(guidelineSpecialties.length, 23);
+  assert.equal(new Set(guidelines.map((item) => item.id)).size, guidelines.length);
+  assert.equal(new Set(guidelines.map((item) => item.url)).size, guidelines.length);
   assert.ok(guidelines.every((item) => item.access !== '官方订购页'));
   assert.ok(guidelines.every((item) => !/(pmphmall|onlineshowproductinfo|jd\.com|dangdang\.com|tmall\.com|taobao\.com)/i.test(item.url)));
   assert.ok(guidelines.every((item) => !/(购买|预订|预定|订购|预购|商城|商品)/.test(JSON.stringify(item))));

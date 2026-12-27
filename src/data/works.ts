@@ -96,14 +96,14 @@ export const works: WorkItem[] = [
   },
   {
     slug: 'qingnang-oncology-guidelines-index',
-    title: '青囊传承 · 肿瘤指南与中文全文索引',
+    title: '青囊传承 · 临床指南与共识全文索引',
     category: 'digital',
     type: '医学指南索引',
     date: '2026-12-28',
     status: '持续更新',
     summary:
-      '面向肿瘤科医生与医学学习者的指南导航，收录 CSCO 官方期刊 PMC 英文全文与更新、肿瘤界近三年内 72 条完整中文指南与共识全文，并纳入 ASCO、ESMO、NCCN 及中文肿瘤共识。',
-    tags: ['CSCO', '肿瘤界', '中文指南', '肿瘤指南', 'ASCO', 'ESMO', 'NCCN'],
+      '面向临床医生、药师与医学学习者的指南导航，收录 CSCO 官方期刊 PMC 英文全文与更新、肿瘤界 72 条与湖南药事服务网 234 条近三年完整中文指南与共识全文，覆盖心血管、呼吸、感染、肿瘤、儿科、药学等专科。',
+    tags: ['指南共识', 'CSCO', '肿瘤界', '湖南药事服务网', '中文全文', 'ASCO', 'ESMO'],
     link: '/guidelines/',
     featured: true,
   },

@@ -1,5 +1,6 @@
 import { oncologyGuidelines } from './oncology-guidelines.ts';
 import { zhongliujieGuidelines } from './zhongliujie-guidelines.ts';
+import { hunanGuidelines } from './hunan-guidelines.ts';
 
 export type GuidelineRegion = '中国' | '国际';
 export type GuidelineSpecialty =
@@ -10,7 +11,22 @@ export type GuidelineSpecialty =
   | '神经'
   | '中西医结合'
   | '全科与预防'
-  | '肿瘤';
+  | '肿瘤'
+  | '感染'
+  | '风湿免疫'
+  | '精神心理'
+  | '妇产科'
+  | '儿科'
+  | '外科'
+  | '麻醉与重症'
+  | '皮肤'
+  | '眼科'
+  | '耳鼻喉'
+  | '泌尿'
+  | '骨科'
+  | '血液'
+  | '药学'
+  | '消化';
 export type GuidelineAccess = '期刊全文' | 'DOI 入口' | '官方全文' | '官方指南库' | '免费全文' | '中文全文';
 
 export interface Guideline {
@@ -26,7 +42,7 @@ export interface Guideline {
   url: string;
   summary: string;
   keywords: string[];
-  via?: '肿瘤界';
+  via?: '肿瘤界' | '湖南药事服务网';
   featured?: boolean;
 }
 
@@ -364,6 +380,7 @@ export const guidelines: Guideline[] = [
   },
   ...oncologyGuidelines,
   ...zhongliujieGuidelines,
+  ...hunanGuidelines,
 ];
 
 export const guidelineRegions: GuidelineRegion[] = ['中国', '国际'];
@@ -376,4 +393,19 @@ export const guidelineSpecialties: GuidelineSpecialty[] = [
   '中西医结合',
   '全科与预防',
   '肿瘤',
+  '感染',
+  '风湿免疫',
+  '精神心理',
+  '妇产科',
+  '儿科',
+  '外科',
+  '麻醉与重症',
+  '皮肤',
+  '眼科',
+  '耳鼻喉',
+  '泌尿',
+  '骨科',
+  '血液',
+  '药学',
+  '消化',
 ];
