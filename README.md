@@ -1,6 +1,6 @@
 # 青囊传承 · 中西医结合医学个人综合网站
 
-一个免费、静态、可长期维护的医学个人门户：**中医古籍 / 西医书籍 / 指南共识 / 临床计算工具 / 医学视听 / 个人作品**。
+一个免费、静态、可长期维护的医学个人门户：**中医古籍 / 西医书籍 / 指南共识 / 临床计算工具 / 规培资源 / 医学视听 / 个人作品**。
 
 采用 Astro 7 静态生成，不依赖数据库或服务器，适合直接部署到 **Cloudflare Pages 免费套餐**。设计语言为宣纸底色、松柏墨绿、朱砂印章与宋体标题，无外部字体、图片 CDN 或统计脚本。
 
@@ -11,7 +11,7 @@
 - **GitHub 仓库**：<https://github.com/liudaohang/qingnang-medical>
 - **Cloudflare Pages 项目**：`qingnang-medical`（Direct Upload，由 Wrangler 部署）
 
-当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、一级目录与馆藏机构统计校订，并继续完成移动端优先改版和内容扩充：新增 CSCO 2025–2026 肿瘤指南、8 部西医开放教材、2 部通行古籍、2 个营养与衰弱工具和 3 个数字项目；医学视听已改为 25 个国内高校公开课程与医院规培视频。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
+当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、一级目录与馆藏机构统计校订，并继续完成移动端优先改版和内容扩充：新增 CSCO 2025–2026 肿瘤指南、8 部西医开放教材、2 部通行古籍、2 个营养与衰弱工具和 3 个数字项目；医学视听调整为 21 门国内高校公开课程，同时新增“规培资源”一级目录，按培训内容和操作视频整理 28 项官方公开资源。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
 
 ## 界面预览
 
@@ -21,7 +21,7 @@
 | --- | --- |
 | ![首页](docs/screenshots/home-hero.png) | ![eGFR 工具](docs/screenshots/tool-egfr.png) |
 
-更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`guidelines-oncology.png`、`guidelines-csco.png`、`tools.png`、`tools-oncology.png`、`tools-nutrition.png`、`videos.png`、`videos-oncology.png`、`videos-tcm.png`、`videos-residency.png`、`home-videos.png`、`works.png`、`search.png`、`home-tablet-portrait.png`、`mobile-home.png`、`mobile-menu.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`、`mobile-videos.png`、`mobile-books.png`、`mobile-guidelines.png`。手机端展示 960px 全屏导航与 390×844 视口下的阅读效果。
+更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`guidelines-oncology.png`、`guidelines-csco.png`、`tools.png`、`tools-oncology.png`、`tools-nutrition.png`、`videos.png`、`videos-oncology.png`、`videos-tcm.png`、`residency.png`、`residency-videos.png`、`residency-downloads.png`、`home-directories.png`、`home-videos.png`、`works.png`、`search.png`、`home-tablet-portrait.png`、`mobile-home.png`、`mobile-menu.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`、`mobile-residency.png`、`mobile-videos.png`、`mobile-books.png`、`mobile-guidelines.png`。手机端展示 960px 全屏导航与 390×844 视口下的阅读效果。
 
 ## 内容规模
 
@@ -59,11 +59,12 @@
   - 卡铂 Calvert 剂量、ECOG 体能状态、Khorana 静脉血栓风险、MASCC 发热性中性粒细胞减少风险、ALBI 肝功能分级、Child-Pugh 肝功能分级、IPI 国际预后指数、D'Amico 前列腺癌风险分层。
   - MNA-SF 微型营养评估简表、FRAIL 衰弱量表。
 - **48 部指南与共识**：在心血管、内分泌、肾脏、呼吸、神经、中西医结合与国际指南基础上，新增 25 条 2025–2026 年肿瘤指南与共识，其中 CSCO 2025/2026 指南 18 条（肺癌、乳腺癌、结直肠癌、胃癌、肝癌、淋巴瘤、宫颈癌、卵巢癌、免疫检查点抑制剂、癌痛、肿瘤营养、止吐等）；另纳入 ASCO、ESMO、NCCN 2025/2026 更新，以及常见恶性肿瘤联合筛查、HER-2低/超低表达乳腺癌和 CACA 肿瘤营养指南等中文共识/指南。
-- **25 个医学课程与培训视频资源**：21 门高校公开课（中国大学MOOC 18 门、学堂在线 3 门）与 4 个医院规培和人文资源（四川大学华西医院毕业后教育视频 3 个、壹生平台协和医患沟通课程 1 个）。覆盖基础与病理、解剖与影像、临床技能、内科与临床思维、肿瘤与血液、中医与经典、科研与循证、规培与人文 8 个方向；课程来自中南大学、华中科技大学、南方医科大学、四川大学、北京中医药大学、南京中医药大学、清华大学、首都医科大学、武汉大学等高校。全部为中文、国内可直接访问的官方课程页或医院视频页，原有 YouTube 频道已全部移除；课程视频可免费学习，认证证书、教材等可能收费。
+- **21 门医学视听公开课程**：中国大学MOOC 18 门、学堂在线 3 门，来自中南大学、华中科技大学、南方医科大学、四川大学、北京中医药大学、南京中医药大学、清华大学、首都医科大学、武汉大学等高校；覆盖基础与病理、解剖与影像、临床技能、内科与临床思维、肿瘤与血液、中医与经典、科研与循证 7 个方向。课程视频通常可免费学习，认证证书、教材等可能收费；原有 YouTube 频道已全部移除。
+- **28 项规培资源**：培训内容 13 项、操作视频 15 个，分为“培训内容 / 操作视频”二级目录。培训内容包含国家卫生健康委住培管理办法与招收考核办法、中国医师协会 2022 年版内容与标准/基地标准/教学活动指南、全科教学查房与教学门诊规范、住培基地临床技能培训中心工作指南、国家中医药管理局中医医师规范化培训实施办法与 2023 版培训标准，以及协和医院、华西医院公开培训视频；操作视频全部来自人民卫生出版社电子音像出版社官方账号，涵盖心肺复苏、除颤、拆线换药、导尿、腰椎穿刺、胸腔穿刺、清创缝合、全身体格检查和耳鼻咽喉专科操作。9 项政策、标准与教学资料中 7 项提供 PDF 或 Word 下载，其余可在线阅读；全部资源均为中文，可在国内直接访问。
 - **5 类个人作品、4 个数字项目**：临床札记、科普文章、学术研究、教学分享、数字项目；当前公开知识站、中医古籍馆藏目录、2025–2026 肿瘤指南与共识索引、临床计算与肿瘤评估工具集，不虚构履历或成果。
-- **全站本地搜索**：统一检索中医古籍、西医书籍、指南共识、工具、视听与作品；图书索引包含早稻田与柏林条目的题名、作者、摘要、馆藏主题/丛书、馆藏机构与 `keywords` 关联词，检索“柏林国立图书馆”“Slg. Unschuld”可定位柏林馆藏。图书结果按“中医古籍”或“西医书籍”标注。
+- **全站本地搜索**：统一检索中医古籍、西医书籍、指南共识、工具、规培资源、视听与作品；图书索引包含早稻田与柏林条目的题名、作者、摘要、馆藏主题/丛书、馆藏机构与 `keywords` 关联词，检索“柏林国立图书馆”“Slg. Unschuld”可定位柏林馆藏。图书结果按“中医古籍”或“西医书籍”标注。
 - **古籍来源与学科筛选**：中医古籍页可按学科、书名/作者/馆藏检索，并按“通行读本 / 书格影印 / 海外馆藏”与“原藏机构”筛选；医学图书总览可按全书 8 类学科筛选。全库 1,868 条，桌面端每页显示 60 条、手机端每页显示 24 条，可使用“加载更多”按页展开；搜索与筛选仍作用于全库。原藏机构按书格页面标注与各馆直接来源逐馆统计，哈佛大学图书馆 4 条、美国国会图书馆 5 条、柏林国立图书馆 835 条。Wellcome 两项为单页数字图像，已明确注明并非全本。
-- **移动端阅读优化**：960px 以下使用全屏导航抽屉，避免顶部横向滚动导航；手机端筛选标签改为横向滑动条，长书目首屏仅展开 24 条；首页移除装饰性右侧卡片、栏目卡片改为双列，正文和表单字号适配触屏，输入控件使用 16px 字号避免 iOS 自动放大；固定“返回顶部”按钮适配安全区。桌面端保留完整多栏导航与宽屏布局。
+- **移动端阅读优化**：960px 以下使用全屏导航抽屉，避免顶部横向滚动导航；961–1120px 采用紧凑桌面导航并隐藏重复的“临床工具”按钮，确保 9 个一级目录单行显示；手机端筛选标签改为横向滑动条，长书目首屏仅展开 24 条；首页移除装饰性右侧卡片、栏目卡片改为双列，正文和表单字号适配触屏，输入控件使用 16px 字号避免 iOS 自动放大；固定“返回顶部”按钮适配安全区。桌面端保留完整多栏导航与宽屏布局。
 - **书格书目采集**：遵守书格 `robots.txt`（不访问禁止自动抓取的 `/?s=*` 搜索地址，请求间隔 10 秒），通过其公开 `sitemap.xml`、WordPress REST API 读取 774 条资源集合元数据，并逐词检索 `本草、医、针刺、针灸、方剂、备急、家藏、青囊、伤寒、金匮、内经、岐黄、经络、病案、诸病源候论、医林改错、医学、肿瘤、解剖、草药、中草药、中西医、外科、儿科、妇科、内科、皮肤科`（“外科”重复一次已合并）。对仅偶然出现关键词的军事、艺术、文学、类书等未误收；同书不同版本或重复结果按详情页和书名合并，原已收录的《脉经》《御纂医宗金鉴》更新链接不重复新增。
 - **早稻田大学书目采集**：遵守早稻田 Primo 的 `robots.txt`：直接请求只使用允许的 `/discovery/browse` 与 `/discovery/fulldisplay` 页面，未直接访问禁止的 `/discovery/search` 或 `/primaws` 接口；请求间隔 10 秒。用“請求記号浏览”枚举 ヤ09 的 1,093 条与 文庫31 E1426–E1611 的 168 条；对文庫31 的 154 条候选逐条读取 Primo 馆藏详情，另 14 条已在库。用 Japan Search 公共 API 的 `scroll` 接口取回 2,741 条 ヤ09 卷级元数据（其中早稻田 2,735 条），用于补入责任者、主题/丛书、形态与 PDF 文件数。最终排除已收录 142 条（ヤ09 128、文庫31 14）、非医学 14 条（《环机》及梅品、花彙、草木圖説、博物新編、古今智惠枕等）、兽医 2 条（《馬經大全》）、1931 年及以后现代版权书 279 条（ヤ09），新增 824 条。原始抓取与匹配数据位于 `.tools/waseda-research/`，生成脚本为 `../.tools/generate_waseda.py`，输出 `src/data/waseda-books.ts`（824 条）。
 - **柏林国立图书馆书目采集**：使用该馆官方 OAI-PMH（`https://oai.sbb.berlin/oai`）的 `medizin` 集合，先抓取 3,194 条 `oai_dc` 记录（其中东亚馆藏 924 条），按 SBB resolver 排除已收录的 81 条；对 843 个唯一 PPN 逐条调用 `GetRecord&metadataPrefix=mets`，流式读取响应前部的 MODS 详目（约 6 KB，不读取完整影像清单），解析题名、责任者角色、年代、形态、馆藏号与授权。请求间隔约 0.18 秒，843 条全部成功。医学筛选结合题名、馆藏 `genre`（如 Veterinary medicine、Apotropaic healing、Gynecology、Materia medica）与个别存疑条目的页面影像判读，并对纯符咒/占卜/宗教科仪/历书/音乐等作排除。原始抓取、MODS 与排除清单位于 `.tools/sbb-research/`，生成脚本为 `../.tools/generate_sbb.py`，输出 `src/data/sbb-books.ts`（753 条）。
@@ -103,12 +104,15 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 | 柏林书目采集/筛选/生成脚本 | `../.tools/generate_sbb.py` |
 | 柏林 OAI/MODS 原始数据与排除清单 | `../.tools/sbb-research/` |
 | 指南目录 | `src/data/guidelines.ts` |
-| 医学视听课程与医院规培资源 | `src/data/videos.ts` |
+| 医学视听（高校公开课程） | `src/data/videos.ts` |
+| 规培资源（培训内容与操作视频） | `src/data/residency.ts` |
+| 规培资源一级目录 | `src/pages/residency/index.astro` |
 | 个人作品分类与条目 | `src/data/works.ts` |
 | 临床工具字段、公式、参考依据 | `src/scripts/tools.js` |
 | 肿瘤评估工具字段、公式、参考依据（8 个） | `src/scripts/oncology-tools.js` |
 | 营养与衰弱工具：MNA-SF、FRAIL | `src/scripts/nutrition-tools.js` |
 | 公式测试 | `tests/tools.test.mjs` |
+| 规培资源数量、来源与访问方式测试 | `tests/residency.test.mjs` |
 | 站点品牌、导航与图书馆藏测试 | `tests/site.test.mjs`、`tests/resources.test.mjs` |
 | 构建后标题、canonical、OG 与 sitemap 校验 | `scripts/check-dist.mjs` |
 | 移动端全屏导航抽屉 | `src/components/SiteHeader.astro` |
@@ -123,7 +127,8 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 - 早稻田大学 ヤ09 中 1931 年及以后的现代版权著作不纳入本电子书库（共 279 条）；早稻田新增条目以公版古籍为主，部分仅有馆藏目录级简介，完整著录与在线影像以 Primo 原记录为准。
 - 柏林国立图书馆条目依原馆公开元数据收录，包含 20 世纪写本、印本；授权状态区分 Public Domain Mark 1.0、CC BY-NC-SA 4.0 与未标注（共 451 / 2 / 300 条），具体使用与再发布以原馆页面为准。不同图书馆所藏的同一著作全部保留并各用本馆链接，仅避免同一图书馆同一馆藏记录的重复。
 - 指南只索引题名、机构、摘要和官方/DOI 入口；摘要为中性介绍，不替代原文。
-- 医学视听仅索引国内高校、医院与公开课程平台的官方课程页或视频页，不下载、不转存、不嵌入受版权保护的视频；课程视频通常可免费学习，注册、认证证书、教材及具体开课安排以原平台为准。
+- 医学视听仅索引国内高校与公开课程平台的官方课程页，不下载、不转存、不嵌入受版权保护的视频；课程视频通常可免费学习，注册、认证证书、教材及具体开课安排以原平台为准。
+- 规培资源只索引国家卫生健康委、国家中医药管理局、中国医师协会、教学医院及人民卫生出版社电子音像出版社官方账号的公开页面、公开 PDF 和公开视频，不转存文件、不下载或搬运视频；政策、标准与指南会修订，具体内容以发布机构最新版本和所在培训基地现行规范为准。
 - 工具为纯前端计算，结果仅供学习、教学与临床沟通辅助，不构成医嘱。完整声明见网站“关于本站”。
 - 肿瘤评估工具（Calvert 卡铂剂量、ECOG、Khorana、MASCC、ALBI、Child-Pugh、IPI、D'Amico）仅供教学、风险分层与临床沟通参考，不构成化疗、抗凝或其他个体化治疗处方；实际诊疗须由肿瘤专科医生、药师与多学科团队结合原始病历和现行规范判断。
 

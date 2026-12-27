@@ -2,11 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { videos, videoCategories } from '../../data/videos';
-const universityCount = videos.filter((v) => v.source === '中国大学MOOC' || v.source === '学堂在线').length;
-const hospitalCount = videos.length - universityCount;
-const sourceMark: Record<string, string> = { '中国大学MOOC': '课', '学堂在线': '堂', '壹生': '医', '医院官网': '规' };
+const moocCount = videos.filter((v) => v.source === '中国大学MOOC').length;
+const xuetangCount = videos.filter((v) => v.source === '学堂在线').length;
+const sourceMark: Record<string, string> = { '中国大学MOOC': '课', '学堂在线': '堂' };
 ---
-<BaseLayout title="医学视听" description="青囊传承医学视听：免费公开医学课程与国内医院规培视频，包含中国大学MOOC、学堂在线课程，以及华西医院毕业后教育视频和协和医患沟通训练，全部中文、国内可直接访问。" active="/videos/">
+<BaseLayout title="医学视听" description="青囊传承医学视听：21 门国内高校免费公开医学课程，来自中国大学MOOC 与学堂在线，涵盖基础病理、解剖影像、临床技能、内外科思维、肿瘤和中医经典，全部中文、国内可直接访问。" active="/videos/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学视听</span></nav>
@@ -14,8 +14,8 @@ const sourceMark: Record<string, string> = { '中国大学MOOC': '课', '学堂�
         <div>
           <span class="kicker">Medical Videos & Open Courses</span>
           <h1 class="page-title">医学视听<span class="accent">精选集</span></h1>
-          <p class="page-lead">好老师能把复杂的病理生理讲成一条清晰的线。这里为国内读者整理可直接访问的免费公开医学课程与医院培训视频：以大学和医学院的系统课程为主，补充三甲医院毕业后教育视频与医患沟通训练。每个条目直达课程内容页或医院视频页，并注明平台、主办学校与医院，方便按学习方向查找，而不是在海量视频里迷失。</p>
-          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="play" size={14} /> {videos.length} 个公开资源</span><span class="tag tag-jade">高校课程 {universityCount}</span><span class="tag tag-violet">规培与人文 {hospitalCount}</span><span class="tag tag-muted">全部中文 · 国内可访问</span></div>
+          <p class="page-lead">好老师能把复杂的病理生理讲成一条清晰的线。这里为国内读者整理可直接访问的免费公开医学课程，以大学和医学院的系统课程为主。每个条目直达课程内容页，并注明平台、主办学校与授课团队。规培政策标准、教学指南、医院培训和操作视频已独立整理到<a href="/residency/">规培资源</a>。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="play" size={14} /> {videos.length} 门公开课程</span><span class="tag tag-jade">中国大学MOOC {moocCount}</span><span class="tag tag-sky">学堂在线 {xuetangCount}</span><span class="tag tag-muted">全部中文 · 国内可访问</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">博闻<br>笃行<small>VIDEOS</small></div>
       </div>
@@ -25,7 +25,7 @@ const sourceMark: Record<string, string> = { '中国大学MOOC': '课', '学堂�
     <div class="container">
       <div class="catalog-toolbar">
         <div class="toolbar-row">
-          <label class="search-box"><Icon name="search" size={17} /><input id="videoSearch" type="search" placeholder="搜索课程、学校、医院或方向，例如：临床技能、影像、伤寒论" aria-label="搜索医学视听资源" autocomplete="off" /></label>
+          <label class="search-box"><Icon name="search" size={17} /><input id="videoSearch" type="search" placeholder="搜索课程、学校或方向，例如：临床技能、影像、伤寒论" aria-label="搜索医学视听资源" autocomplete="off" /></label>
           <span class="result-count" id="videoCount" aria-live="polite">显示 {videos.length} / {videos.length} 条</span>
         </div>
         <div class="toolbar-row">
@@ -36,14 +36,15 @@ const sourceMark: Record<string, string> = { '中国大学MOOC': '课', '学堂�
           </div>
         </div>
       </div>
-      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 国内高校与医院公开资源</strong><span>共收录 {videos.length} 个资源，其中 {universityCount} 门高校公开课，{hospitalCount} 个医院规培与人文视频。所有条目均为国内可直接访问的中文页面；课程视频通常可免费学习，注册、认证证书、教材和具体开课时间以原平台为准。</span></div>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 国内高校公开课程</strong><span>共收录 {videos.length} 门国内高校公开课，来自中国大学MOOC 与学堂在线。所有条目均为国内可直接访问的中文课程页；课程视频通常可免费学习，注册、认证证书、教材和具体开课时间以原平台为准。</span></div>
+      <div class="catalog-note"><Icon name="presentation" size={16} /><span>需要国家卫健委规培政策、中国医师协会培训标准与教学指南，或心肺复苏、穿刺、清创缝合、耳鼻咽喉专科操作视频？请前往<a href="/residency/">规培资源</a>，按“培训内容”和“操作视频”筛选。</span></div>
       <div class="catalog-grid videos-grid" id="videoGrid">
         {videos.map((video) => (
           <article class="video-card" id={video.id} data-category={video.category} data-search={`${video.name} ${video.provider} ${video.category} ${video.description} ${video.focus.join(' ')} ${video.language} ${video.level} ${video.source}`}>
             <div class="video-head">
               <span class={`video-avatar tone-${video.palette}`} aria-hidden="true">{sourceMark[video.source]}</span>
               <div class="video-heading">
-                <div class="video-source"><span class:list={['tag', video.source === '中国大学MOOC' ? 'tag-jade' : video.source === '学堂在线' ? 'tag-sky' : 'tag-cinnabar']}>{video.source}</span><span class="tag tag-gold">{video.category}</span><span class="tag tag-muted">{video.level}</span></div>
+                <div class="video-source"><span class:list={['tag', video.source === '中国大学MOOC' ? 'tag-jade' : 'tag-sky']}>{video.source}</span><span class="tag tag-gold">{video.category}</span><span class="tag tag-muted">{video.level}</span></div>
                 <h2 class="video-name">{video.name}</h2>
                 <span class="video-provider">{video.provider}</span>
               </div>
@@ -51,12 +52,12 @@ const sourceMark: Record<string, string> = { '中国大学MOOC': '课', '学堂�
             <p class="video-desc">{video.description}</p>
             <div class="video-focus">{video.focus.map((item) => <span>{item}</span>)}</div>
             {video.note && <p class="video-note" style="margin-top: 14px;">{video.note}</p>}
-            <div class="video-foot"><span>{video.language} · {video.level} · 官方原页</span><a class="book-link" href={video.url} target="_blank" rel="noopener noreferrer">{video.source === '中国大学MOOC' || video.source === '学堂在线' ? '访问课程页' : '查看视频页'} <Icon name="external" size={14} /></a></div>
+            <div class="video-foot"><span>{video.language} · {video.level} · 官方原页</span><a class="book-link" href={video.url} target="_blank" rel="noopener noreferrer">访问课程页 <Icon name="external" size={14} /></a></div>
           </article>
         ))}
       </div>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配资源</strong><p id="emptyCopy">试试更短的关键词或切换学习方向。</p></div>
-      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>观看提示：</strong>以上均为国内高校、医院或公开课程平台的官方课程页或视频页，本站不下载、不转存、不嵌入受版权保护的视频。中国大学MOOC、学堂在线等平台的课程视频通常可免费学习，注册、作业与考试、认证证书或教材可能收费，具体开课时间、选课方式与观看权限以原平台为准。医院官网部分视频为 MOV 原始文件且体积较大，建议在 Wi-Fi 环境下观看。医学视频用于辅助理解，具体诊疗请以最新指南、教材和临床实际为准。</span></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>观看提示：</strong>以上均为国内高校或公开课程平台的官方课程页，本站不下载、不转存、不嵌入受版权保护的视频。中国大学MOOC、学堂在线等平台的课程视频通常可免费学习，注册、作业与考试、认证证书或教材可能收费，具体开课时间、选课方式与观看权限以原平台为准。医学视频用于辅助理解，具体诊疗请以最新指南、教材和临床实际为准。</span></div>
     </div>
   </section>
   <script>

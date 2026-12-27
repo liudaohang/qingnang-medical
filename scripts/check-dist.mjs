@@ -46,7 +46,7 @@ for (const file of htmlFiles) {
   if (metaValue('property', 'og:url') !== canonical) failures.push(`${label}: og:url 与 canonical 不一致`);
 }
 
-for (const required of ['index.html', 'classics/index.html', 'western/index.html', 'books/index.html', 'guidelines/index.html', '404.html']) {
+for (const required of ['index.html', 'classics/index.html', 'western/index.html', 'books/index.html', 'guidelines/index.html', 'residency/index.html', '404.html']) {
   if (!htmlFiles.some((file) => relative(dist, file) === required)) failures.push(`缺少输出页面：${required}`);
 }
 
@@ -59,7 +59,7 @@ if (!locations.length) failures.push('sitemap 中没有找到 URL');
 for (const location of locations) {
   if (!location.startsWith(`${siteOrigin}/`)) failures.push(`sitemap URL 未指向 ${siteOrigin}: ${location}`);
 }
-for (const path of ['/classics/', '/western/', '/books/', '/guidelines/']) {
+for (const path of ['/classics/', '/western/', '/books/', '/guidelines/', '/residency/']) {
   if (!locations.some((location) => location === `${siteOrigin}${path}`)) failures.push(`sitemap 未包含 ${path}`);
 }
 

@@ -1,4 +1,4 @@
-export type VideoSource = '中国大学MOOC' | '学堂在线' | '壹生' | '医院官网';
+export type VideoSource = '中国大学MOOC' | '学堂在线';
 
 export type VideoCategory =
   | '基础与病理'
@@ -7,8 +7,7 @@ export type VideoCategory =
   | '内科与临床思维'
   | '肿瘤与血液'
   | '中医与经典'
-  | '科研与循证'
-  | '规培与人文';
+  | '科研与循证';
 
 export interface VideoResource {
   id: string;
@@ -345,67 +344,6 @@ export const videos: VideoResource[] = [
     palette: 'jade',
   },
 
-  // ── 规培与人文 ────────────────────────────────────────────────────────────
-  {
-    id: 'yisheng-pumch-communication',
-    name: '协和医患沟通小剧场（1）',
-    source: '壹生',
-    provider: '北京协和医院 × 中国医学论坛报',
-    url: 'https://www.cmtopdr.com/classroom/recod/detail/65385.html',
-    category: '规培与人文',
-    language: '中文',
-    level: '全阶段',
-    description:
-      '中国医学论坛报联合北京协和医院神经科、心理医学科和缓和医学中心制作的医患沟通系列，采用情景互动与角色扮演，帮助住院医师练习困难谈话、告知病情和共同决策。',
-    focus: ['医患沟通', '困难谈话', '共同决策'],
-    palette: 'coral',
-    note: '壹生平台页面标示价格 ¥0，可能需要注册或登录；本链接为系列第 1 讲“实践整体医学的医患沟通技能”。',
-  },
-  {
-    id: 'wch-residency-research',
-    name: '住院医师培训期间的科研训练',
-    source: '医院官网',
-    provider: '四川大学华西医院',
-    url: 'https://it.wchscu.cn/byh/contents/2677/832.html',
-    category: '规培与人文',
-    language: '中文',
-    level: '进阶',
-    description:
-      '四川大学华西医院毕业后培训部门户公开视频，围绕住院医师规范化培训期间的科研训练展开，适合住培学员和带教老师了解科研训练安排与经验分享。',
-    focus: ['科研训练', '住培阶段', '经验分享'],
-    palette: 'sky',
-    note: '医院官网公开视频，发布于 2025-05-23；页面提供约 100 MB 的 MOV 原始文件，建议在 Wi-Fi 环境观看。',
-  },
-  {
-    id: 'wch-residency-career',
-    name: '住院医师培训与医学生职业规划',
-    source: '医院官网',
-    provider: '四川大学华西医院',
-    url: 'https://it.wchscu.cn/byh/contents/2677/838.html',
-    category: '规培与人文',
-    language: '中文',
-    level: '全阶段',
-    description:
-      '四川大学华西医院毕业后培训部门户公开视频，围绕住院医师规范化培训与医学生职业规划展开，适合在读医学生和准备进入住培阶段的年轻医生参考。',
-    focus: ['职业规划', '住培选择', '成长路径'],
-    palette: 'violet',
-    note: '医院官网公开视频，发布于 2025-05-28；页面提供约 115 MB 的 MOV 原始文件，建议在 Wi-Fi 环境观看。',
-  },
-  {
-    id: 'wch-residency-growth',
-    name: '医学生到医生的成长蜕变',
-    source: '医院官网',
-    provider: '四川大学华西医院',
-    url: 'https://it.wchscu.cn/byh/contents/2677/837.html',
-    category: '规培与人文',
-    language: '中文',
-    level: '全阶段',
-    description:
-      '四川大学华西医院毕业后培训部门户公开视频，围绕医学生到医生的角色转变与成长历程展开，适合处在临床学习、实习或住培起步阶段的年轻医生观看。',
-    focus: ['角色转变', '临床成长', '职业素养'],
-    palette: 'jade',
-    note: '医院官网公开视频，发布于 2025-05-28；页面提供约 158 MB 的 MOV 原始文件，建议在 Wi-Fi 环境观看。',
-  },
 ];
 
 export const videoCategories: VideoCategory[] = [
@@ -416,5 +354,4 @@ export const videoCategories: VideoCategory[] = [
   '肿瘤与血液',
   '中医与经典',
   '科研与循证',
-  '规培与人文',
 ];

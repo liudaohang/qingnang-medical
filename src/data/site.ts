@@ -3,7 +3,7 @@ export const site = {
   englishName: 'QINGNANG',
   tagline: '承岐黄之术，汇中西之智。',
   description:
-    '青囊传承是一个面向中西医结合医学学习者和实践者的个人综合知识站，整理中医古籍、西医开放教材、指南共识、临床计算工具、医学视听资源与个人作品。',
+    '青囊传承是一个面向中西医结合医学学习者和实践者的个人综合知识站，整理中医古籍、西医开放教材、指南共识、临床计算工具、规培资源、医学视听课程与个人作品。',
   author: {
     name: '刘平庄',
     role: '广州医科大学附属中医医院肿瘤一区 · 副主任中医师',
@@ -20,6 +20,7 @@ export const site = {
     { href: '/western/', label: '西医书籍', en: 'Western Books' },
     { href: '/guidelines/', label: '指南共识', en: 'Guidelines' },
     { href: '/tools/', label: '医学工具', en: 'Tools' },
+    { href: '/residency/', label: '规培资源', en: 'Residency' },
     { href: '/videos/', label: '医学视听', en: 'Videos' },
     { href: '/works/', label: '个人作品', en: 'Works' },
     { href: '/about/', label: '关于本站', en: 'About' },

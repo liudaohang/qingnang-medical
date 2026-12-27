@@ -213,7 +213,7 @@ test('指南、视听与作品目录保持完整', () => {
   assert.equal(guidelines.filter((item) => item.specialty === '肿瘤' && /2025|2026/.test(item.year)).length, 25);
   assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => item.url.startsWith('https://')));
   assert.ok(guidelines.every((item) => guidelineSpecialties.includes(item.specialty) && item.url.startsWith('http')));
-  assert.equal(videos.length, 25);
+  assert.equal(videos.length, 21);
   const videoCategoryCounts = Object.fromEntries(videoCategories.map((category) => [
     category,
     videos.filter((item) => item.category === category).length,
@@ -226,17 +226,14 @@ test('指南、视听与作品目录保持完整', () => {
     '肿瘤与血液': 3,
     '中医与经典': 5,
     '科研与循证': 2,
-    '规培与人文': 4,
   });
   assert.equal(new Set(videos.map((item) => item.id)).size, videos.length);
   assert.equal(videos.filter((item) => item.featured).length, 3);
   assert.equal(videos.filter((item) => item.source === '中国大学MOOC').length, 18);
   assert.equal(videos.filter((item) => item.source === '学堂在线').length, 3);
-  assert.equal(videos.filter((item) => item.source === '壹生').length, 1);
-  assert.equal(videos.filter((item) => item.source === '医院官网').length, 3);
   assert.ok(videos.every((item) => videoCategories.includes(item.category) && item.url.startsWith('https://')));
   assert.ok(videos.every((item) => item.provider.length > 2 && item.source && item.language === '中文'));
-  const allowedVideoHosts = new Set(['www.icourse163.org', 'www.xuetangx.com', 'www.cmtopdr.com', 'it.wchscu.cn']);
+  const allowedVideoHosts = new Set(['www.icourse163.org', 'www.xuetangx.com']);
   assert.ok(videos.every((item) => allowedVideoHosts.has(new URL(item.url).hostname)));
   assert.ok(videos.every((item) => !/youtube|youtu\.be/i.test(JSON.stringify(item))));
   assert.equal(workCategories.length, 5);

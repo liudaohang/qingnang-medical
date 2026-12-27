@@ -2,7 +2,7 @@
   "name": "qingnang-medical-portal",
   "version": "1.0.0",
   "private": true,
-  "description": "青囊传承 · 中西医结合医学个人综合网站（中医古籍、西医书籍、指南共识、临床工具、个人作品、医学视听）",
+  "description": "青囊传承 · 中西医结合医学个人综合网站（中医古籍、西医书籍、指南共识、临床工具、规培资源、个人作品、医学视听）",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

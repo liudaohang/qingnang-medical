@@ -3,7 +3,6 @@ import { site } from '../data/site';
 import Icon from './Icon.astro';
 interface Props { active?: string }
 const { active = '' } = Astro.props;
-const nav = [...site.nav, { href: '/search/', label: '搜索', en: 'Search' }];
 ---
 <header class="site-header">
   <div class="container header-inner">
@@ -40,7 +39,7 @@ const nav = [...site.nav, { href: '/search/', label: '搜索', en: 'Search' }];
     <button class="mobile-drawer-close" type="button" aria-label="关闭导航菜单"><span aria-hidden="true">×</span></button>
   </div>
   <nav class="mobile-drawer-nav container" aria-label="移动端导航">
-    {nav.map((item) => (
+    {site.nav.map((item) => (
       <a href={item.href} class:list={[active === item.href && 'active']} aria-current={active === item.href ? 'page' : undefined}>
         <span>{item.label}</span><small>{item.en}</small>
       </a>
@@ -48,7 +47,7 @@ const nav = [...site.nav, { href: '/search/', label: '搜索', en: 'Search' }];
   </nav>
   <div class="mobile-drawer-foot container">
     <span class="kicker">青囊传承 · 随身书房</span>
-    <p>中医古籍、西医书籍、指南共识、临床工具与医学视听，在手机上也能顺着目录慢慢读。</p>
+    <p>中医古籍、西医书籍、指南共识、临床工具、规培资源与医学视听，在手机上也能顺着目录慢慢读。</p>
     <span class="mobile-drawer-sign">承岐黄之术，汇中西之智。</span>
   </div>
 </div>
