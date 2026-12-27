@@ -17,7 +17,7 @@ const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'h
   .map((id) => tools.find((t) => t.id === id)!)
   .filter(Boolean);
 const pillars = [
-  { href: '/books/', title: '医学电子书', en: 'Open Books', count: books.length, unit: '本', tone: 'jade', icon: 'book', desc: '开放教材、公版通行读本，新增书格高清影印中医善本与海外图书馆数字馆藏。' },
+  { href: '/books/', title: '医学电子书', en: 'Open Books', count: books.length, unit: '本', tone: 'jade', icon: 'book', desc: '开放教材、公版通行读本、书格高清影印善本，以及中医世家整理、直链早稻田大学与柏林国立图书馆的 225 部原始馆藏医籍。' },
   { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、CHA₂DS₂-VASc 等循证计算与检验换算，打开即用、数据不出浏览器。' },
   { href: '/guidelines/', title: '医学指南', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: '跟进中国、WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南入口。' },
   { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'amber', icon: 'play', desc: '精选医学 YouTube 频道与中文开放课程，按基础、临床、科研等方向分类。' },
@@ -25,6 +25,9 @@ const pillars = [
 const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.length, guidelines.length, videos.length];
 const shugeCount = books.filter((book) => book.sourceLabel === '书格 Shuge').length;
 const overseasCount = books.filter((book) => book.shelf === '海外馆藏').length;
+const zysjCount = books.filter((book) => book.id.startsWith('zysj-')).length;
+const wasedaCount = books.filter((book) => book.sourceLabel === '早稻田大学图书馆').length;
+const berlinCount = books.filter((book) => book.sourceLabel === '柏林国立图书馆').length;
 ---
 <BaseLayout active="/">
   <section class="home-hero">
@@ -84,7 +87,7 @@ const overseasCount = books.filter((book) => book.shelf === '海外馆藏').leng
         <div class="section-head">
           <span class="kicker">开放医书 · Open Books</span>
           <h2>把经典与现代教材，<br>放进同一个<span class="accent">书房</span>。</h2>
-          <p>从现代开放教材到中医善本：新增书格高清影印古籍，以及美国国会图书馆、Wellcome Collection、哈佛燕京图书馆公开的中医经典数字馆藏。</p>
+          <p>从现代开放教材到海外馆藏善本：书格高清影印医籍、美国国会图书馆与 Wellcome Collection 等机构的中医经典，以及依据中医世家古籍目录整理、直链早稻田大学图书馆与柏林国立图书馆的 {zysjCount} 部原始馆藏医籍。</p>
         </div>
         <a class="link-more" href="/books/">查看全部 {bookCount} 本 <Icon name="arrow" size={16} /></a>
       </div>
@@ -106,7 +109,7 @@ const overseasCount = books.filter((book) => book.shelf === '海外馆藏').leng
           </article>
         ))}
       </div>
-      <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 新增 · 中医古籍数字馆</strong><span>现已收录书格 {shugeCount} 部高清影印医籍，以及海外图书馆 {overseasCount} 项中医经典馆藏。从伤寒、内经、温病到本草图谱、方书、食疗、医史法医，每项均附版本介绍、馆藏机构或原平台直达链接。</span><a class="link-more" href="/books/">进入医学电子书书房 <Icon name="arrow" size={15} /></a></div>
+      <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 新增 · 中医世家海外馆藏</strong><span>书籍库现收录 {bookCount} 部图书：书格高清影印医籍 {shugeCount} 部，海外馆藏 {overseasCount} 部。本轮依据<a href="https://www.zysjw.com.cn/guji/index.html" target="_blank" rel="noopener noreferrer">中医世家古籍目录</a>新增 {zysjCount} 部，书目主链接均直达原始图书馆——早稻田大学图书馆 {wasedaCount} 部、柏林国立图书馆 {berlinCount} 部，涵盖经论、伤寒金匮、诊法、本草、方书、临床各科与医史文献。</span><a class="link-more" href="/books/">进入医学电子书书房 <Icon name="arrow" size={15} /></a></div>
     </div>
   </section>
 

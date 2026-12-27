@@ -1,4 +1,5 @@
 import { shugeBooks } from './shuge-books.ts';
+import { zysjBooks } from './zysj-books.ts';
 
 export type BookCategory =
   | '基础医学'
@@ -547,7 +548,7 @@ const foundationalBooks: Book[] = [
   },
 ];
 
-export const books: Book[] = [...foundationalBooks, ...shugeBooks];
+export const books: Book[] = [...foundationalBooks, ...shugeBooks, ...zysjBooks];
 
 export const bookCategories: BookCategory[] = [
   '中医经典',

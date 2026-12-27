@@ -6,16 +6,17 @@ import { videos, videoCategories } from '../src/data/videos.ts';
 import { works, workCategories } from '../src/data/works.ts';
 
 test('图书总数与古籍来源分层正确', () => {
-  assert.equal(books.length, 56);
+  assert.equal(books.length, 281);
   assert.equal(books.filter((book) => !book.shelf).length, 10);
   assert.equal(books.filter((book) => book.shelf === '通行读本').length, 4);
   assert.equal(books.filter((book) => book.shelf === '书格影印').length, 37);
-  assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 5);
-  assert.equal(books.filter((book) => book.category === '中医经典').length, 14);
-  assert.equal(books.filter((book) => book.category === '临证各科').length, 9);
-  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 16);
-  assert.equal(books.filter((book) => book.category === '医史与人文').length, 7);
+  assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 230);
+  assert.equal(books.filter((book) => book.category === '中医经典').length, 49);
+  assert.equal(books.filter((book) => book.category === '临证各科').length, 177);
+  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 28);
+  assert.equal(books.filter((book) => book.category === '医史与人文').length, 17);
   assert.equal(books.filter((book) => book.sourceLabel === '书格 Shuge').length, 37);
+  assert.equal(books.filter((book) => book.id.startsWith('zysj-')).length, 225);
 });
 
 test('全部图书字段完整、ID 唯一且为 https 链接', () => {
@@ -45,12 +46,46 @@ test('书格与海外馆藏条目来自明确机构且链接域名正确', () =>
   assert.ok(currentShuge.every((book) => /^https:\/\/www\.shuge\.org\/view\/[a-z0-9_]+\/$/.test(book.url)));
   const overseas = books.filter((book) => book.shelf === '海外馆藏');
   const hosts = new Set(overseas.map((book) => new URL(book.url).hostname));
-  assert.deepEqual([...hosts].sort(), ['id.lib.harvard.edu', 'wellcomecollection.org', 'www.loc.gov']);
+  assert.deepEqual([...hosts].sort(), [
+    'id.lib.harvard.edu',
+    'resolver.staatsbibliothek-berlin.de',
+    'waseda.primo.exlibrisgroup.com',
+    'wellcomecollection.org',
+    'www.loc.gov',
+  ]);
   assert.equal(overseas.filter((book) => book.sourceLabel === '美国国会图书馆').length, 2);
   assert.equal(overseas.filter((book) => book.sourceLabel === 'Wellcome Collection').length, 2);
   assert.equal(overseas.filter((book) => book.sourceLabel === '哈佛大学图书馆').length, 1);
   const wellcome = overseas.filter((book) => book.sourceLabel === 'Wellcome Collection');
   assert.ok(wellcome.every((book) => book.format.includes('单页') && book.summary.includes('并非全本')));
+});
+
+test('中医世家新增医籍直链原始图书馆并按目录分类正确', () => {
+  const zysj = books.filter((book) => book.id.startsWith('zysj-'));
+  assert.equal(zysj.length, 225);
+  assert.ok(zysj.every((book) => book.shelf === '海外馆藏'));
+  assert.ok(zysj.every((book) => book.licenseType === 'free-read'));
+  assert.equal(new Set(zysj.map((book) => book.url)).size, 225, '原始馆藏链接不得重复');
+  assert.equal(new Set(zysj.map((book) => book.title)).size, 225, '书名不得重复');
+  const waseda = zysj.filter((book) => book.sourceLabel === '早稻田大学图书馆');
+  const berlin = zysj.filter((book) => book.sourceLabel === '柏林国立图书馆');
+  assert.equal(waseda.length, 144);
+  assert.equal(berlin.length, 81);
+  assert.equal(waseda.length + berlin.length, zysj.length);
+  assert.ok(waseda.every((book) => new URL(book.url).hostname === 'waseda.primo.exlibrisgroup.com'));
+  assert.ok(berlin.every((book) => new URL(book.url).hostname === 'resolver.staatsbibliothek-berlin.de'));
+  // 仅早稻田条目在中医世家页面附有逐册 PDF 链接；共 592 个。
+  const pdfCount = waseda.reduce((sum, book) => {
+    const match = book.format.match(/(\d+) 个 PDF 文件/);
+    return sum + (match ? Number(match[1]) : 0);
+  }, 0);
+  assert.equal(pdfCount, 592);
+  assert.ok(berlin.every((book) => book.format === '数字影像 · 原馆在线浏览'));
+  const byCategory = (category) => zysj.filter((book) => book.category === category).length;
+  assert.equal(byCategory('中医经典'), 35);
+  assert.equal(byCategory('临证各科'), 168);
+  assert.equal(byCategory('本草与食疗'), 12);
+  assert.equal(byCategory('医史与人文'), 10);
 });
 
 test('指南、视听与作品目录保持完整', () => {
