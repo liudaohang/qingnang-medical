@@ -39,7 +39,7 @@ const pillars = [
   { href: '/guidelines/', title: '指南共识', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: `新增湖南药事服务网 ${hunanGuidelineCount} 条、肿瘤界 ${zhongliujieGuidelineCount} 条近三年完整中文指南与共识全文，并保留 CSCO 官方期刊 PMC 英文全文或更新；同时跟进 WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南。` },
   { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert、ECOG、Khorana 等）、MNA-SF/FRAIL 与检验换算，打开即用、数据不出浏览器。' },
   { href: '/residency/', title: '规培资源', en: 'Residency', count: residency.length, unit: '项', tone: 'amber', icon: 'stethoscope', desc: '住院医师规范化培训政策、2022年版内容与标准、教学指南、可下载 PDF，以及华西、协和培训视频和人卫社官方操作视频。' },
-  { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'violet', icon: 'play', desc: `国内高校免费公开课 ${videos.length} 门：涵盖基础病理、影像解剖、临床技能、肿瘤、中医经典与科研循证，全部中文、国内可直接访问。` },
+  { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'violet', icon: 'play', desc: `国内高校全免费公开课 ${videos.length} 门：目前保留临床技能与中医经典方向，全部中文、国内可直接访问，不含任何付费课程或付费认证项目。` },
   { href: '/works/', title: '个人作品', en: 'Works', count: works.length, unit: '项', tone: 'jade', icon: 'pen', desc: '临床札记、医学科普、学术研究、教学分享与数字项目，持续记录学习与实践。' },
 ];
 const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.length, guidelines.length, videos.length];
@@ -191,7 +191,7 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
             </a>
           ))}
         </div>
-        <p style="margin: 20px 0 0; color: rgba(248,242,228,.52); font-size: 12.5px; line-height: 1.85;">本站不托管视频，只提供国内高校与公开课程平台的官方课程页。全部中文、国内可直接访问；课程视频免费学习，认证证书或教材费用以原平台为准。规培标准、教学指南与操作视频见独立“规培资源”目录。</p>
+        <p style="margin: 20px 0 0; color: rgba(248,242,228,.52); font-size: 12.5px; line-height: 1.85;">本站不托管视频，只提供国内高校与公开课程平台的官方课程页。全部中文、国内可直接访问；只收录课程本身免费且没有付费认证或付费升级项目的课程。规培标准、教学指南与操作视频见独立“规培资源”目录。</p>
       </div>
     </div>
   </section>

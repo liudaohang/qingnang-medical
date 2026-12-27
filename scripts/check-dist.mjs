@@ -34,6 +34,7 @@ for (const file of htmlFiles) {
   if (html.includes('\u4e2d\u533b\u4e16\u5bb6') || html.includes('zysjw')) failures.push(`${label}: 仍有已移除的来源站说明`);
   if (html.includes('qingnang-medical.pages.dev')) failures.push(`${label}: 仍指向旧 pages.dev 域名`);
   if (/youtube\.com|youtu\.be/i.test(html)) failures.push(`${label}: 仍包含 YouTube 视频链接`);
+  if (/xuetangx\.com|学堂在线|认证学习|¥\s*\d|￥\s*\d/.test(html)) failures.push(`${label}: 仍包含学堂在线或付费课程入口`);
   if (/pmphmall\.com|onlineshowproductinfo|official-order|官方订购页/i.test(html)) failures.push(`${label}: 仍包含指南购买或订购链接`);
   if (/(购买|预订|预定|订购|商城|商品)/.test(html)) failures.push(`${label}: 出现购买或订购类商业文案`);
 

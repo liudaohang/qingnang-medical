@@ -244,29 +244,23 @@ test('指南、视听与作品目录保持完整', () => {
   assert.ok(guidelines.every((item) => !/(pmphmall|onlineshowproductinfo|jd\.com|dangdang\.com|tmall\.com|taobao\.com)/i.test(item.url)));
   assert.ok(guidelines.every((item) => !/(购买|预订|预定|订购|预购|商城|商品)/.test(JSON.stringify(item))));
   assert.ok(guidelines.every((item) => guidelineSpecialties.includes(item.specialty) && item.url.startsWith('http')));
-  assert.equal(videos.length, 21);
+  assert.equal(videos.length, 3);
   const videoCategoryCounts = Object.fromEntries(videoCategories.map((category) => [
     category,
     videos.filter((item) => item.category === category).length,
   ]));
   assert.deepEqual(videoCategoryCounts, {
-    '基础与病理': 2,
-    '解剖与影像': 3,
-    '临床技能': 4,
-    '内科与临床思维': 2,
-    '肿瘤与血液': 3,
-    '中医与经典': 5,
-    '科研与循证': 2,
+    '临床技能': 2,
+    '中医与经典': 1,
   });
   assert.equal(new Set(videos.map((item) => item.id)).size, videos.length);
   assert.equal(videos.filter((item) => item.featured).length, 3);
-  assert.equal(videos.filter((item) => item.source === '中国大学MOOC').length, 18);
-  assert.equal(videos.filter((item) => item.source === '学堂在线').length, 3);
+  assert.equal(videos.filter((item) => item.source === '中国大学MOOC').length, 3);
   assert.ok(videos.every((item) => videoCategories.includes(item.category) && item.url.startsWith('https://')));
   assert.ok(videos.every((item) => item.provider.length > 2 && item.source && item.language === '中文'));
-  const allowedVideoHosts = new Set(['www.icourse163.org', 'www.xuetangx.com']);
+  const allowedVideoHosts = new Set(['www.icourse163.org']);
   assert.ok(videos.every((item) => allowedVideoHosts.has(new URL(item.url).hostname)));
-  assert.ok(videos.every((item) => !/youtube|youtu\.be/i.test(JSON.stringify(item))));
+  assert.ok(videos.every((item) => !/youtube|youtu\.be|xuetangx|学堂在线|付费认证|认证学习/i.test(JSON.stringify(item))));
   assert.equal(workCategories.length, 5);
   assert.equal(works.length, 4);
   assert.ok(works.every((item) => workCategories.some((category) => category.id === item.category)));
