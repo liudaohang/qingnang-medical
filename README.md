@@ -4,6 +4,14 @@
 
 采用 Astro 7 静态生成，不依赖数据库或服务器，适合直接部署到 **Cloudflare Pages 免费套餐**。设计语言为宣纸底色、松柏墨绿、朱砂印章与宋体标题，无外部字体、图片 CDN 或统计脚本。
 
+## 线上地址
+
+- **正式网站**：<https://qingnang-medical.pages.dev/>
+- **GitHub 仓库**：<https://github.com/liudaohang/qingnang-medical>
+- **Cloudflare Pages 项目**：`qingnang-medical`（Direct Upload，由 Wrangler 部署）
+
+当前线上版本于 2026-12-27 部署并经真实 Chrome 对正式域名完成回归测试。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
+
 ## 界面预览
 
 以下截图来自本项目的真实 Chrome 渲染，保存在 `docs/screenshots/`：
