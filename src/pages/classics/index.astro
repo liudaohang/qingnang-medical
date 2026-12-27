@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import BookCard from '../../components/BookCard.astro';
+import { books, bookCategories, countBookHoldings } from '../../data/books';
+
+const classics = books.filter((book) => book.shelf);
+const classicCategories = bookCategories.filter((category) => classics.some((book) => book.category === category));
+const classicShelfCounts = {
+  通行读本: classics.filter((book) => book.shelf === '通行读本').length,
+  书格影印: classics.filter((book) => book.shelf === '书格影印').length,
+  海外馆藏: classics.filter((book) => book.shelf === '海外馆藏').length,
+};
+const holdingCounts = countBookHoldings(classics);
+const holdingCount = (name: string) => holdingCounts.find(([label]) => label === name)?.[1] ?? 0;
+const harvardCount = holdingCount('哈佛大学图书馆');
+const locCount = holdingCount('美国国会图书馆');
+const berlinCount = holdingCount('柏林国立图书馆');
+const wasedaCount = holdingCount('早稻田大学图书馆');
+---
+<BaseLayout
+  title="中医古籍"
+  description={`青囊传承中医古籍书房：${classics.length} 部中医古籍，含通行读本 ${classicShelfCounts['通行读本']} 部、书格高清影印 ${classicShelfCounts['书格影印']} 部、海外馆藏 ${classicShelfCounts['海外馆藏']} 条；按学科、古籍类型与原藏馆筛选，馆藏机构按书目标注逐馆统计。`}
+  active="/classics/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>中医古籍</span></nav>
+      <div class="page-hero-art">
+        <div>
+          <span class="kicker">Chinese Medical Classics</span>
+          <h1 class="page-title">中医<span class="accent">古籍</span></h1>
+          <p class="page-lead">从可检索全文的公版通行读本，到书格整理的高清影印善本，再到早稻田大学图书馆、柏林国立图书馆、哈佛大学图书馆、美国国会图书馆等海外馆藏，共 {classics.length} 条中医古籍。每条书目区分为通行读本、书格影印或海外馆藏，并尽量标明原藏机构；同一著作的不同馆藏与版本分别保留。</p>
+          <div class="page-meta">
+            <span class="tag tag-cinnabar"><Icon name="book" size={14} /> {classics.length} 条中医古籍</span>
+            <span class="tag tag-jade">通行读本 {classicShelfCounts['通行读本']}</span>
+            <span class="tag tag-gold">书格影印 {classicShelfCounts['书格影印']}</span>
+            <span class="tag tag-sky">海外馆藏 {classicShelfCounts['海外馆藏']}</span>
+            <span class="tag tag-muted">四大学科分类</span>
+          </div>
+        </div>
+        <div class="page-hero-seal" aria-hidden="true">岐黄<br>旧帙<small>CLASSICS</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="catalog-section">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="toolbar-row">
+          <label class="search-box"><Icon name="search" size={17} /><input id="catalogSearch" type="search" placeholder="搜索书名、作者、馆藏，例如：素问、王冰、内阁文库" aria-label="搜索中医古籍" autocomplete="off" /></label>
+          <span class="result-count" id="bookCount" aria-live="polite">显示 {classics.length} / {classics.length} 条</span>
+        </div>
+        <div class="toolbar-row">
+          <span class="filter-label">学科分类</span>
+          <div class="filter-chips" role="group" aria-label="按学科分类筛选中医古籍">
+            <button class="chip is-active" type="button" data-filter-group="category" data-filter-value="all">全部</button>
+            {classicCategories.map((category) => <button class="chip" type="button" data-filter-group="category" data-filter-value={category}>{category}</button>)}
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <span class="filter-label">古籍类型</span>
+          <div class="filter-chips" role="group" aria-label="按古籍类型筛选">
+            <button class="chip is-active" type="button" data-filter-group="shelf" data-filter-value="all">全部</button>
+            <button class="chip" type="button" data-filter-group="shelf" data-filter-value="通行读本">通行读本</button>
+            <button class="chip" type="button" data-filter-group="shelf" data-filter-value="书格影印">书格影印</button>
+            <button class="chip" type="button" data-filter-group="shelf" data-filter-value="海外馆藏">海外馆藏</button>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <span class="filter-label">原藏机构</span>
+          <div class="filter-chips" role="group" aria-label="按原藏机构筛选中医古籍">
+            <button class="chip is-active" type="button" data-filter-group="source" data-filter-value="all">全部</button>
+            {holdingCounts.map(([source, count]) => <button class="chip" type="button" data-filter-group="source" data-filter-value={source}>{source} <span style="opacity:.62;margin-left:3px;">{count}</span></button>)}
+          </div>
+        </div>
+      </div>
+      <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按书目标注的原藏馆逐馆统计，包含书格页面注明的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条、柏林国立图书馆 {berlinCount} 条、早稻田大学图书馆 {wasedaCount} 条。</p>
+      <div class="catalog-grid books-grid" id="bookGrid">
+        {classics.map((book) => <BookCard book={book} />)}
+      </div>
+      <button class="btn btn-outline load-more" id="bookMore" type="button" hidden>加载更多</button>
+      <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
+      <p class="video-note"><strong>阅读与版本提示：</strong>通行读本提供可检索全文，书格影印与海外馆藏主链接指向原平台或原馆页面，本站不转存高清影像。古籍原件多已进入公有领域，具体下载、使用与再发布仍须遵守原平台与各馆条款。中医经典存在版本系统、异体字与后人校注差异，研读时建议对读权威校勘本；祝由、符咒等民俗医疗与兰方、西洋医学文献仅作医史资料，不构成诊疗依据。全部 {books.length} 条图书（含 {books.filter((book) => !book.shelf).length} 部现代西医开放教材与参考书）可在<a href="/books/">医学图书总览</a>中统一检索。</p>
+    </div>
+  </section>
+  <script>
+    import { setupCatalog } from '../../scripts/catalog.js';
+    setupCatalog({ itemSelector: '#bookGrid .book-card', searchId: 'catalogSearch', countId: 'bookCount', emptyId: 'emptyState', emptyMessage: '换一个关键词、学科或馆藏机构试试。', moreId: 'bookMore', pageSize: 60 });
+  </script>
+</BaseLayout>

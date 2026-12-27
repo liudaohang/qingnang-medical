@@ -70,13 +70,13 @@ export const workCategories: WorkCategory[] = [
 export const works: WorkItem[] = [
   {
     slug: 'qingnang-medical-portal',
-    title: '青囊集 · 中西医结合医学个人综合知识站',
+    title: '青囊传承 · 中西医结合医学个人综合知识站',
     category: 'digital',
     type: '开源数字项目',
     date: '2026-12-27',
     status: '持续更新',
     summary:
-      '面向中西医结合医学学习者与实践者的个人知识门户，整合开放医学电子书、官方指南导航、可离线使用的临床计算工具、医学视听资源与个人作品分类。采用 Astro 静态生成，适配 Cloudflare Pages 免费托管，所有工具计算均在浏览器本地完成。',
+      '面向中西医结合医学学习者与实践者的个人知识门户，整合中医古籍、西医书籍、指南共识导航、可离线使用的临床计算工具、医学视听资源与个人作品分类。采用 Astro 静态生成，适配 Cloudflare Pages 免费托管，所有工具计算均在浏览器本地完成。',
     tags: ['Astro', 'TypeScript', 'Cloudflare Pages', '医学信息学', '开放获取'],
     link: '/about/',
     featured: true,

@@ -36,7 +36,9 @@ export function setupCatalog(config) {
     if (!tokens.every((token) => haystack.includes(token))) return false;
     for (const [group, value] of Object.entries(groups)) {
       if (value === 'all') continue;
-      if ((item.dataset[group] || '') !== value) return false;
+      // 馆藏机构支持多值（例如一条书格书目同时对应哈佛大学图书馆与台北国家图书馆）。
+      const selectedValues = (item.dataset[group] || '').split('|');
+      if (!selectedValues.includes(value)) return false;
     }
     for (const select of selects) {
       if (!select.element || select.element.value === 'all') continue;

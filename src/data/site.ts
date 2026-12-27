@@ -1,20 +1,21 @@
 export const site = {
-  name: '青囊集',
+  name: '青囊传承',
   englishName: 'QINGNANG',
   tagline: '承岐黄之术，汇中西之智。',
   description:
-    '青囊集是一个面向中西医结合医学学习者和实践者的个人综合知识站，整理开放医学电子书、循证指南、临床计算工具、医学视听资源与个人作品。',
+    '青囊传承是一个面向中西医结合医学学习者和实践者的个人综合知识站，整理中医古籍、西医开放教材、指南共识、临床计算工具、医学视听资源与个人作品。',
   author: {
     name: '青囊医者',
-    role: '中西医结合医学专业',
-    bio: '在这里整理可追溯来源的医学知识、实用临床工具与学习资源，让循证医学与中医药智慧在数字时代更好查、更易读、更能用。',
+    role: '三甲医院高级医师',
+    bio: '业余时间手工搭建并维护本站，用来记录零散但有用的医学资源，也希望帮助更多医学爱好者学习；同时继续整理可追溯来源的医学知识、实用临床工具与学习资源，让循证医学与中医药智慧在数字时代更好查、更易读、更能用。',
   },
   updatedAt: '2026-12-28',
   nav: [
     { href: '/', label: '首页', en: 'Home' },
-    { href: '/books/', label: '医学电子书', en: 'Books' },
+    { href: '/classics/', label: '中医古籍', en: 'Classics' },
+    { href: '/western/', label: '西医书籍', en: 'Western Books' },
+    { href: '/guidelines/', label: '指南共识', en: 'Guidelines' },
     { href: '/tools/', label: '医学工具', en: 'Tools' },
-    { href: '/guidelines/', label: '医学指南', en: 'Guidelines' },
     { href: '/videos/', label: '医学视听', en: 'Videos' },
     { href: '/works/', label: '个人作品', en: 'Works' },
     { href: '/about/', label: '关于本站', en: 'About' },

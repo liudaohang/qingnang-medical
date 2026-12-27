@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import BookCard from '../../components/BookCard.astro';
+import { books, bookCategories } from '../../data/books';
+
+const western = books.filter((book) => !book.shelf);
+const westernCategories = bookCategories.filter((category) => western.some((book) => book.category === category));
+const categoryCount = (category: string) => western.filter((book) => book.category === category).length;
+---
+<BaseLayout
+  title="西医书籍"
+  description={`青囊传承西医书籍：${western.length} 部现代开放医学教材与在线参考书，覆盖基础医学 ${categoryCount('基础医学')} 部、临床与护理 ${categoryCount('临床与护理')} 部、药理与用药 ${categoryCount('药理与用药')} 部、综合参考 ${categoryCount('综合参考')} 部，均链接官方开放阅读入口。`}
+  active="/western/"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>西医书籍</span></nav>
+      <div class="page-hero-art">
+        <div>
+          <span class="kicker">Open Western Medicine Books</span>
+          <h1 class="page-title">西医<span class="accent">书籍</span></h1>
+          <p class="page-lead">这里收录现代基础医学、临床与护理、药理和综合参考方向的开放教材与合法免费在线参考书，共 {western.length} 部。它们与<a href="/classics/">中医古籍</a>分栏呈现：现代教材侧重可验证、可持续更新的英文课程与临床工具书，古籍侧重版本、馆藏与影印来源；两类书目的原始入口与授权方式均逐条标明。</p>
+          <div class="page-meta">
+            <span class="tag tag-cinnabar"><Icon name="book" size={14} /> {western.length} 部开放西医图书</span>
+            {westernCategories.map((category) => <span class="tag tag-muted">{category} {categoryCount(category)}</span>)}
+          </div>
+        </div>
+        <div class="page-hero-seal" aria-hidden="true">开放<br>教材<small>OPEN BOOKS</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="catalog-section">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="toolbar-row">
+          <label class="search-box"><Icon name="search" size={17} /><input id="catalogSearch" type="search" placeholder="搜索书名、作者、学科，例如：解剖、护理、OpenStax" aria-label="搜索西医书籍" autocomplete="off" /></label>
+          <span class="result-count" id="bookCount" aria-live="polite">显示 {western.length} / {western.length} 条</span>
+        </div>
+        <div class="toolbar-row">
+          <span class="filter-label">学科分类</span>
+          <div class="filter-chips" role="group" aria-label="按学科分类筛选西医书籍">
+            <button class="chip is-active" type="button" data-filter-group="category" data-filter-value="all">全部</button>
+            {westernCategories.map((category) => <button class="chip" type="button" data-filter-group="category" data-filter-value={category}>{category} <span style="opacity:.62;margin-left:3px;">{categoryCount(category)}</span></button>)}
+          </div>
+        </div>
+      </div>
+      <div class="catalog-grid books-grid" id="bookGrid">
+        {western.map((book) => <BookCard book={book} />)}
+      </div>
+      <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
+      <p class="video-note"><strong>使用与授权提示：</strong>开放教材按其 CC 或其他开放许可使用，免费在线参考书版权归原作者、出版机构或平台所有；本站只索引官方阅读入口，不转存 PDF 或全文。教材内容可能随版本更新，临床决策时请结合最新指南、药品说明与患者具体情况。中医古籍与海外藏本请见<a href="/classics/">中医古籍</a>，全部图书可在<a href="/books/">医学图书总览</a>中检索。</p>
+    </div>
+  </section>
+  <script>
+    import { setupCatalog } from '../../scripts/catalog.js';
+    setupCatalog({ itemSelector: '#bookGrid .book-card', searchId: 'catalogSearch', countId: 'bookCount', emptyId: 'emptyState', emptyMessage: '换一个关键词或学科分类试试。' });
+  </script>
+</BaseLayout>

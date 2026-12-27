@@ -26,7 +26,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://qingnang-medical.pages.dev' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://www.qncc.net' }}
       - name: Deploy with Wrangler
         uses: cloudflare/wrangler-action@v3
         with:

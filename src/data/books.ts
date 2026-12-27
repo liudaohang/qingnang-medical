@@ -34,6 +34,11 @@ export interface Book {
   /** 中医古籍的整理方式 / 馆藏来源；现代教材不填。 */
   shelf?: BookShelf;
   sourceLabel?: string;
+  /**
+   * 原藏机构（可多值）。书格页面常同时介绍多家图书馆的藏本，按页面标注逐馆记录；
+   * 直接链接原馆的条目未单独填写时，由 bookHoldings() 回退到 sourceLabel。
+   */
+  holdings?: string[];
   coverMark?: string;
   /** 封面上的短标题，避免长版本名在窄卡片上出现孤字换行 */
   coverTitle?: string;
@@ -315,6 +320,7 @@ const foundationalBooks: Book[] = [
     palette: 'amber',
     shelf: '书格影印',
     sourceLabel: '书格 Shuge',
+    holdings: ['美国国会图书馆'],
     coverMark: '善本',
     coverTitle: '本草纲目·金陵本',
   },
@@ -330,12 +336,13 @@ const foundationalBooks: Book[] = [
     format: '高清影印本 · 书格页面提供下载入口',
     url: 'https://old.shuge.org/ebook/huang-di-nei-jing-su-wen/',
     summary:
-      '《素问》为中医理论奠基经典。书格此本为明嘉靖二十九年顾从德覆宋刊本，唐代王冰次注，共二十四卷、八十一篇，并保存杨守敬手书题记及多家藏书印。书格页面另提供台北国家图书馆藏本的下载入口。',
+      '《素问》为中医理论奠基经典。书格介绍明嘉靖二十九年顾从德覆宋刊本，唐代王冰次注，共二十四卷、八十一篇。书格页面收录哈佛大学图书馆藏本，并增补台北国家图书馆藏杨守敬手书题记本；两种藏本均保留藏印与版本信息，可对读版刻差异。',
     highlights: ['明嘉靖二十九年顾从德覆宋刊本', '王冰注二十四卷、八十一篇', '含杨守敬题记与藏书印信息'],
     audience: '中医基础理论、内经学与古籍版本学习者',
     palette: 'jade',
     shelf: '书格影印',
     sourceLabel: '书格 Shuge',
+    holdings: ['哈佛大学图书馆', '台北国家图书馆'],
     coverMark: '善本',
     coverTitle: '重广补注黄帝内经素问',
   },
@@ -357,6 +364,7 @@ const foundationalBooks: Book[] = [
     palette: 'sky',
     shelf: '书格影印',
     sourceLabel: '书格 Shuge',
+    holdings: ['日本内阁文库'],
     coverMark: '善本',
     coverTitle: '新刊黄帝内经灵枢',
   },
@@ -378,6 +386,7 @@ const foundationalBooks: Book[] = [
     palette: 'coral',
     shelf: '书格影印',
     sourceLabel: '书格 Shuge',
+    holdings: ['柏林国立图书馆'],
     coverMark: '善本',
     coverTitle: '和家氏伤寒论',
   },
@@ -399,6 +408,7 @@ const foundationalBooks: Book[] = [
     palette: 'violet',
     shelf: '书格影印',
     sourceLabel: '书格 Shuge',
+    holdings: ['日本内阁文库'],
     coverMark: '善本',
     coverTitle: '脉经·明翻宋本',
   },
@@ -414,12 +424,13 @@ const foundationalBooks: Book[] = [
     format: '高清影印本 · 书格页面提供下载入口',
     url: 'https://old.shuge.org/ebook/bei-ji-qian-jin-yao-fang/',
     summary:
-      '唐代孙思邈著、宋代林亿等校正的《备急千金要方》，三十卷、二百三十二门，收方约五千三百首，理法方药兼备，被誉为中国最早的临床医学百科全书之一，卷首论大医习业与精诚之道。书格此本为清光绪四年长洲黄学熙刊江户医学据北宋本影刻本。',
+      '唐代孙思邈著、宋代林亿等校正的《备急千金要方》，三十卷、二百三十二门，收方约五千三百首，理法方药兼备，被誉为中国最早的临床医学百科全书之一，卷首论大医习业与精诚之道。书格此本为清光绪四年长洲黄学熙刊江户医学据北宋本影刻本，影印底本藏香港中文大学图书馆。',
     highlights: ['三十卷、二百三十二门、约五千三百方', '卷首载大医精诚等医德名篇', '清光绪四年影宋刻本，版刻精善'],
     audience: '中医临床、方剂学、医德教育与医学史学习者',
     palette: 'plum',
     shelf: '书格影印',
     sourceLabel: '书格 Shuge',
+    holdings: ['香港中文大学图书馆'],
     coverMark: '善本',
     coverTitle: '备急千金要方·影宋本',
   },
@@ -441,6 +452,7 @@ const foundationalBooks: Book[] = [
     palette: 'amber',
     shelf: '书格影印',
     sourceLabel: '书格 Shuge',
+    holdings: ['哈佛大学图书馆'],
     coverMark: '官刻',
     coverTitle: '御纂医宗金鉴·武英殿本',
   },
@@ -569,4 +581,27 @@ export const bookLicenseLabels: Record<Book['licenseType'], string> = {
   open: '开放许可',
   'free-read': '免费在线',
   'public-domain': '公版古籍',
+};
+
+/**
+ * 返回一部书对应的原藏机构。书格、中国哲学书电子化计划与现代开放出版是数字来源，
+ * 不作为馆藏机构；书格条目以页面标注的收藏来源为准（可多值）。
+ */
+export const bookHoldings = (book: Book): string[] => {
+  if (book.holdings?.length) return book.holdings;
+  if (book.sourceLabel && book.sourceLabel !== '书格 Shuge' && book.sourceLabel !== '中国哲学书电子化计划') {
+    return [book.sourceLabel];
+  }
+  return [];
+};
+
+/** 按书目条目统计馆藏机构并降序排列；同一著作可计入多个馆。 */
+export const countBookHoldings = (items: Book[]): Array<[string, number]> => {
+  const counts = new Map<string, number>();
+  for (const book of items) {
+    for (const holding of bookHoldings(book)) {
+      counts.set(holding, (counts.get(holding) || 0) + 1);
+    }
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN'));
 };

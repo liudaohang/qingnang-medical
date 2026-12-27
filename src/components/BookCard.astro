@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { bookHoldings, bookLicenseLabels, type Book } from '../data/books';
+
+interface Props {
+  book: Book;
+}
+
+const { book } = Astro.props;
+const holdings = bookHoldings(book);
+const showHoldings = holdings.length > 1 || (holdings.length === 1 && holdings[0] !== book.sourceLabel);
+const linkLabel = book.format.startsWith('馆藏记录')
+  ? '查看馆藏记录'
+  : book.shelf === '海外馆藏'
+    ? '查看馆藏原文'
+    : book.shelf === '书格影印'
+      ? '前往书格查看'
+      : '官方阅读入口';
+---
+<article
+  class="book-card"
+  id={book.id}
+  data-category={book.category}
+  data-shelf={book.shelf || ''}
+  data-source={holdings.join('|')}
+  data-search={`${book.title} ${book.englishTitle || ''} ${book.author} ${book.year} ${book.summary} ${book.highlights.join(' ')} ${(book.keywords || []).join(' ')} ${book.category} ${book.license} ${book.language} ${book.audience} ${book.sourceLabel || ''} ${book.shelf || ''} ${holdings.join(' ')}`}
+>
+  <div class={`book-cover palette-${book.palette}`}>
+    <div class="book-cover-top"><span>{book.category}</span><span>{book.year}</span></div>
+    <div class="book-cover-title">{book.coverTitle || book.title}{book.englishTitle && <span class="book-cover-en">{book.englishTitle}</span>}</div>
+    <div class="book-cover-seal">{book.coverMark || (book.language === '英文' ? 'OPEN' : book.language === '文言文' ? '古籍' : '开放')}</div>
+  </div>
+  <div class="book-body">
+    <div class="book-badges">
+      <span class="tag tag-jade">{book.language}</span>
+      <span class:list={['tag', book.licenseType === 'open' ? 'tag-gold' : book.licenseType === 'public-domain' ? 'tag-cinnabar' : 'tag-muted']}>{bookLicenseLabels[book.licenseType]}</span>
+      {book.sourceLabel && <span class:list={['tag', book.shelf === '书格影印' ? 'tag-gold' : book.shelf === '海外馆藏' ? 'tag-sky' : 'tag-muted']}>{book.sourceLabel}</span>}
+    </div>
+    <h2 class="book-title">{book.title}</h2>
+    <p class="book-author">{book.author} · {book.year}</p>
+    {showHoldings && <p class="book-holding"><span>原藏</span>{holdings.join('、')}</p>}
+    <p class="book-summary">{book.summary}</p>
+    <ul class="book-highlights">{book.highlights.map((item) => <li><Icon name="check" size={13} /> {item}</li>)}</ul>
+    <div class="book-foot"><small>{book.format}</small><a class="book-link" href={book.url} target="_blank" rel="noopener noreferrer">{linkLabel} <Icon name="external" size={14} /></a></div>
+  </div>
+</article>

@@ -2,15 +2,16 @@
   "name": "qingnang-medical-portal",
   "version": "1.0.0",
   "private": true,
-  "description": "青囊集 · 中西医结合医学个人综合网站（电子书、临床工具、医学指南、个人作品、医学视听）",
+  "description": "青囊传承 · 中西医结合医学个人综合网站（中医古籍、西医书籍、指南共识、临床工具、个人作品、医学视听）",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:dist": "node scripts/check-dist.mjs",
     "test": "node --test tests/*.test.mjs",
-    "verify": "npm test && npm run check && npm run build",
+    "verify": "npm test && npm run check && npm run build && npm run check:dist",
     "deploy": "wrangler pages deploy dist --project-name qingnang-medical --branch main"
   },
   "engines": {

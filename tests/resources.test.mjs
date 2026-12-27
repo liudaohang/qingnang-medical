@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { books, bookCategories } from '../src/data/books.ts';
+import { books, bookCategories, bookHoldings, countBookHoldings } from '../src/data/books.ts';
 import { guidelines, guidelineSpecialties } from '../src/data/guidelines.ts';
 import { videos, videoCategories } from '../src/data/videos.ts';
 import { works, workCategories } from '../src/data/works.ts';
@@ -63,6 +63,41 @@ test('书格与海外馆藏条目来自明确机构且链接域名正确', () =>
   assert.equal(overseas.filter((book) => book.sourceLabel === '柏林国立图书馆').length, 834);
   const wellcome = overseas.filter((book) => book.sourceLabel === 'Wellcome Collection');
   assert.ok(wellcome.every((book) => book.format.includes('单页') && book.summary.includes('并非全本')));
+});
+
+test('书格条目逐馆记录原藏机构，馆藏统计不再低估哈佛与国会图书馆', () => {
+  const shuge = books.filter((book) => book.sourceLabel === '书格 Shuge');
+  assert.equal(shuge.length, 37);
+  assert.ok(shuge.every((book) => Array.isArray(book.holdings) && book.holdings.length >= 1));
+  assert.ok(shuge.every((book) => new Set(book.holdings).size === book.holdings.length));
+  assert.ok(shuge.every((book) => book.holdings.every((name) => name && name !== '书格 Shuge')));
+
+  const counts = Object.fromEntries(countBookHoldings(books));
+  assert.equal(Object.keys(counts).length, 19);
+  assert.equal(counts['哈佛大学图书馆'], 4);
+  assert.equal(counts['美国国会图书馆'], 5);
+  assert.equal(counts['Wellcome Collection'], 3);
+  assert.equal(counts['柏林国立图书馆'], 835);
+  assert.equal(counts['早稻田大学图书馆'], 968);
+  assert.equal(counts['日本内阁文库'], 12);
+  assert.equal(counts['京都大学图书馆'], 5);
+  assert.equal(counts['宫内厅书陵部'], 4);
+  assert.equal(counts['台北故宫博物院'], 4);
+  assert.equal(counts['台北国家图书馆'], 2);
+  assert.equal(counts['香港中文大学图书馆'], 2);
+  assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), 1852);
+
+  const byId = (id) => books.find((book) => book.id === id);
+  assert.deepEqual(byId('shuge-huangdi-neijing-suwen')?.holdings, ['哈佛大学图书馆', '台北国家图书馆']);
+  assert.deepEqual(byId('shuge-lei-jing')?.holdings, ['哈佛大学图书馆', '京都大学图书馆']);
+  assert.deepEqual(byId('shuge-yi-shuo')?.holdings, ['南京图书馆', '美国国会图书馆', '甘肃省图书馆']);
+  assert.deepEqual(byId('shuge-bei-ji-qian-jin-yao-fang')?.holdings, ['香港中文大学图书馆']);
+  assert.deepEqual(byId('shuge-he-jia-shi-shang-han-lun')?.holdings, ['柏林国立图书馆']);
+  assert.deepEqual(byId('shuge-yu-zuan-yi-zong-jin-jian')?.holdings, ['哈佛大学图书馆']);
+  assert.deepEqual(bookHoldings(byId('loc-bencao-gangmu-1784')), ['美国国会图书馆']);
+  assert.deepEqual(bookHoldings(byId('harvard-huangdi-neijing-suwen')), ['哈佛大学图书馆']);
+  assert.deepEqual(bookHoldings(byId('ctext-huangdi-neijing')), []);
+  assert.deepEqual(bookHoldings(byId('openstax-anatomy-physiology-2e')), []);
 });
 
 test('早稻田大学新增医学古籍为公版馆藏且不重复', () => {
@@ -134,7 +169,7 @@ test('柏林国立图书馆新增医学古籍保留跨馆同名副本并标注�
   assert.ok(!sbb.some((book) => /治马|疗马|医马|马经|牛经|骡马|驼经|堪舆|六壬|八卦十一|算命|符咒抄本|静心灵符|张天师符集|多见而识之|闲观有益/.test(book.title)));
 });
 
-test('中医世家新增医籍直链原始图书馆并按目录分类正确', () => {
+test('早期海外馆藏条目直链原始图书馆并按学科分类正确', () => {
   const zysj = books.filter((book) => book.id.startsWith('zysj-'));
   assert.equal(zysj.length, 225);
   assert.ok(zysj.every((book) => book.shelf === '海外馆藏'));
@@ -148,7 +183,7 @@ test('中医世家新增医籍直链原始图书馆并按目录分类正确', ()
   assert.equal(waseda.length + berlin.length, zysj.length);
   assert.ok(waseda.every((book) => new URL(book.url).hostname === 'waseda.primo.exlibrisgroup.com'));
   assert.ok(berlin.every((book) => new URL(book.url).hostname === 'resolver.staatsbibliothek-berlin.de'));
-  // 仅早稻田条目在中医世家页面附有逐册 PDF 链接；共 592 个。
+  // 早稻田条目中有逐册 PDF 记录的条目；共 592 个。
   const pdfCount = waseda.reduce((sum, book) => {
     const match = book.format.match(/(\d+) 个 PDF 文件/);
     return sum + (match ? Number(match[1]) : 0);
@@ -160,6 +195,7 @@ test('中医世家新增医籍直链原始图书馆并按目录分类正确', ()
   assert.equal(byCategory('临证各科'), 168);
   assert.equal(byCategory('本草与食疗'), 12);
   assert.equal(byCategory('医史与人文'), 10);
+  assert.ok(books.every((book) => !JSON.stringify(book).includes('\u4e2d\u533b\u4e16\u5bb6')));
 });
 
 test('指南、视听与作品目录保持完整', () => {

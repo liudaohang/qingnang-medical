@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { site } from '../src/data/site.ts';
+
+test('站点品牌与一级导航使用青囊传承及新的中医 / 西医 / 指南共识分类', () => {
+  assert.equal(site.name, '青囊传承');
+  assert.equal(site.author.role, '三甲医院高级医师');
+  assert.match(site.author.bio, /业余时间手工搭建/);
+  assert.match(site.author.bio, /帮助更多医学爱好者学习/);
+  assert.ok(site.description.startsWith('青囊传承'));
+  assert.deepEqual(site.nav.map((item) => item.label), [
+    '首页',
+    '中医古籍',
+    '西医书籍',
+    '指南共识',
+    '医学工具',
+    '医学视听',
+    '个人作品',
+    '关于本站',
+  ]);
+  assert.equal(new Set(site.nav.map((item) => item.href)).size, site.nav.length);
+});

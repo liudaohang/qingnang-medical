@@ -5,14 +5,14 @@ import { guidelines, guidelineRegions, guidelineSpecialties } from '../../data/g
 const chinaCount = guidelines.filter((g) => g.region === '中国').length;
 const intlCount = guidelines.length - chinaCount;
 ---
-<BaseLayout title="医学指南" description="青囊集医学指南导航：中国高血压、糖尿病、血脂、心衰、卒中及中西医结合指南，以及 WHO、NICE、KDIGO、ADA、GINA、GOLD 等国际权威指南官方入口。" active="/guidelines/">
+<BaseLayout title="指南共识" description="青囊传承指南共识导航：中国高血压、糖尿病、血脂、心衰、卒中及中西医结合指南，以及 WHO、NICE、KDIGO、ADA、GINA、GOLD 等国际权威指南与共识官方入口。" active="/guidelines/">
   <section class="page-hero">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学指南</span></nav>
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>指南共识</span></nav>
       <div class="page-hero-art">
         <div>
           <span class="kicker">Clinical Guidelines</span>
-          <h1 class="page-title">循证医学<span class="accent">指南针</span></h1>
+          <h1 class="page-title">指南与<span class="accent">共识</span></h1>
           <p class="page-lead">指南是临床决策的起点，而不是终点。这里汇集中国最新临床指南、中西医结合共识以及国际权威机构指南的官方或出版方入口，并标注发布机构、版本年份与适用主题。</p>
           <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="guideline" size={14} /> {guidelines.length} 部指南与共识</span><span class="tag tag-gold">中国 {chinaCount} 部</span><span class="tag tag-sky">国际 {intlCount} 部</span><span class="tag tag-muted">链接至官方 / DOI</span></div>
         </div>
@@ -24,7 +24,7 @@ const intlCount = guidelines.length - chinaCount;
     <div class="container">
       <div class="catalog-toolbar">
         <div class="toolbar-row">
-          <label class="search-box"><Icon name="search" size={17} /><input id="guidelineSearch" type="search" placeholder="搜索疾病、机构或关键词，例如：高血压、KDIGO、卒中" aria-label="搜索医学指南" autocomplete="off" /></label>
+          <label class="search-box"><Icon name="search" size={17} /><input id="guidelineSearch" type="search" placeholder="搜索疾病、机构或关键词，例如：高血压、KDIGO、卒中" aria-label="搜索指南共识" autocomplete="off" /></label>
           <span class="result-count" id="guidelineCount" aria-live="polite">显示 {guidelines.length} / {guidelines.length} 条</span>
         </div>
         <div class="toolbar-row">

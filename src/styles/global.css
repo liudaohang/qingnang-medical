@@ -1,5 +1,5 @@
 /* ==========================================================================
-   青囊集 · 中西医结合医学个人知识站
+   青囊传承 · 中西医结合医学个人知识站
    设计语言：宣纸底色、松柏墨绿、朱砂印章、宋体标题
    ========================================================================== */
 :root {
@@ -123,7 +123,7 @@ code { font-family: var(--font-mono); }
 .divider-seal::after { transform: rotate(180deg); }
 
 /* Home hero */
-.home-hero { padding: 42px 0 46px; }
+.home-hero { padding: 42px 0 46px; overflow-x: clip; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 46px; align-items: center; }
 .hero-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: rgba(255, 250, 240, 0.72); border: 1px solid #dfd3be; color: #4a5b52; font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; }
 .hero-kicker i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--jade-soft); color: var(--jade); }
@@ -164,7 +164,7 @@ code { font-family: var(--font-mono); }
 .desk-pulse { width: 100%; height: 34px; color: rgba(239, 196, 125, 0.75); }
 
 /* Feature pillars */
-.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .pillar-card { position: relative; display: flex; flex-direction: column; padding: 25px 23px 22px; border-radius: 23px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; overflow: hidden; }
 .pillar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: #cfc3ab; }
 .pillar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
@@ -208,6 +208,8 @@ code { font-family: var(--font-mono); }
 .book-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .book-title { margin: 0; font-size: 19px; font-weight: 720; line-height: 1.45; color: var(--ink); }
 .book-author { margin: 6px 0 0; font-size: 12px; color: var(--muted-soft); }
+.book-holding { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 8px 0 0; font-size: 11.8px; line-height: 1.65; color: #3f6153; }
+.book-holding span { flex: none; padding: 1px 6px; border-radius: 5px; background: rgba(16, 63, 54, 0.075); font-size: 10px; font-weight: 680; letter-spacing: 0.04em; color: var(--jade); }
 .book-summary { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.88; flex: 1; }
 .book-highlights { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 15px 0 0; padding: 0; list-style: none; }
 .book-highlights li { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: #486057; }
@@ -303,6 +305,8 @@ code { font-family: var(--font-mono); }
 /* Catalog */
 .catalog-section { padding: 16px 0 92px; }
 .catalog-toolbar { display: flex; flex-direction: column; gap: 15px; margin-bottom: 28px; padding: 19px 20px; border-radius: 20px; background: rgba(255, 250, 240, 0.78); border: 1px solid var(--line); box-shadow: 0 14px 34px -32px rgba(23, 45, 40, 0.45); }
+.catalog-note { display: flex; align-items: flex-start; gap: 8px; margin: -12px 0 16px; padding: 11px 15px; border-radius: 13px; background: rgba(236, 244, 238, 0.72); border: 1px solid #d0e2d7; color: #375a4c; font-size: 12.2px; line-height: 1.75; }
+.catalog-note svg { flex: none; margin-top: 3px; color: var(--jade); }
 .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .search-box { display: flex; align-items: center; gap: 8px; flex: 1 1 250px; min-height: 43px; padding: 0 13px; border-radius: 12px; background: #fffdf7; border: 1px solid #ddd1ba; color: var(--muted); }
 .search-box:focus-within { border-color: #6aa590; box-shadow: 0 0 0 3px rgba(76, 166, 140, 0.12); }

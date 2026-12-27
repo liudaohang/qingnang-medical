@@ -12,7 +12,7 @@ interface Props {
 }
 const { title, description = site.description, active = '', bodyClass = '' } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · 中西医结合医学个人知识站`;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://qingnang-medical.pages.dev').href;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.qncc.net').href;
 ---
 <!doctype html>
 <html lang="zh-CN">
