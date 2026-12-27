@@ -4,9 +4,11 @@ import { site } from '../src/data/site.ts';
 
 test('站点品牌与一级导航使用青囊传承及新的中医 / 西医 / 指南共识分类', () => {
   assert.equal(site.name, '青囊传承');
+  assert.equal(site.englishName, 'qncc.com');
   assert.equal(site.author.name, '刘平庄');
-  assert.equal(site.author.role, '广州医科大学附属中医医院肿瘤一区 · 副主任中医师');
-  assert.match(site.author.bio, /肿瘤一区副主任中医师/);
+  assert.equal(site.author.role, '广州医科大学附属中医医院肿瘤中心 · 副主任中医师');
+  assert.match(site.author.bio, /肿瘤中心副主任中医师/);
+  assert.ok(!/肿瘤一区/.test(JSON.stringify(site)));
   assert.match(site.author.bio, /业余时间手工搭建/);
   assert.match(site.author.bio, /帮助更多医学爱好者学习/);
   assert.equal(site.author.profileLinks.length, 2);
