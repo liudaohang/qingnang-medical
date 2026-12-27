@@ -9,11 +9,19 @@ const overseasCount = books.filter((book) => book.shelf === '海外馆藏').leng
 const zysjCount = books.filter((book) => book.id.startsWith('zysj-')).length;
 const wasedaCount = books.filter((book) => book.sourceLabel === '早稻田大学图书馆').length;
 const berlinCount = books.filter((book) => book.sourceLabel === '柏林国立图书馆').length;
+const zysjBerlinCount = books.filter((book) => book.id.startsWith('zysj-') && book.sourceLabel === '柏林国立图书馆').length;
+const sbbCount = books.filter((book) => book.id.startsWith('sbb-')).length;
 const zysjWasedaCount = books.filter((book) => book.id.startsWith('zysj-') && book.sourceLabel === '早稻田大学图书馆').length;
 const wasedaDirectCount = wasedaCount - zysjWasedaCount;
+const sourceCounts = new Map<string, number>();
+for (const book of books) {
+  if (!book.sourceLabel) continue;
+  sourceCounts.set(book.sourceLabel, (sourceCounts.get(book.sourceLabel) || 0) + 1);
+}
+const bookSources = [...sourceCounts.entries()].sort((a, b) => b[1] - a[1]);
 const linkLabel = (book: Book) => book.format.startsWith('馆藏记录') ? '查看馆藏记录' : book.shelf === '海外馆藏' ? '查看馆藏原文' : book.shelf === '书格影印' ? '前往书格查看' : '官方阅读入口';
 ---
-<BaseLayout title="医学电子书" description={`青囊集医学电子书书房：共 ${books.length} 部图书，含现代开放医学教材、公版通行读本、书格 ${shugeCount} 部高清影印中医医籍，以及美国国会图书馆、Wellcome Collection、哈佛燕京图书馆与中医世家、早稻田大学图书馆古典籍医学类（ヤ09）、文庫31 医学善本等海外馆藏。`} active="/books/">
+<BaseLayout title="医学电子书" description={`青囊集医学电子书书房：共 ${books.length} 部图书，含现代开放医学教材、公版通行读本、书格 ${shugeCount} 部高清影印中医医籍，以及美国国会图书馆、Wellcome Collection、哈佛燕京图书馆、中医世家、早稻田大学图书馆与柏林国立图书馆等海外馆藏。`} active="/books/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学电子书</span></nav>
@@ -21,7 +29,7 @@ const linkLabel = (book: Book) => book.format.startsWith('馆藏记录') ? '查�
         <div>
           <span class="kicker">Open Medical Books</span>
           <h1 class="page-title">医学电子书<span class="accent">书房</span></h1>
-          <p class="page-lead">读经典，也要读善本。除了开放教材与公版通行读本，这里收录书格整理的高清影印中医古籍、美国国会图书馆与 Wellcome Collection 等海外机构公开的中医经典数字馆藏，以及依据<a href="https://www.zysjw.com.cn/guji/index.html" target="_blank" rel="noopener noreferrer">中医世家古籍目录</a>整理的 {zysjCount} 部海外馆藏。本轮又依据早稻田大学图书馆公开馆藏目录，补全古典籍医学类（ヤ09）与文庫31 医学善本（E1426–E1611）共 {wasedaDirectCount} 部；早稻田大学图书馆藏本合计 {wasedaCount} 部。每部都附版本介绍和直达原始图书馆的链接。</p>
+          <p class="page-lead">读经典，也要读善本。除了开放教材与公版通行读本，这里收录书格整理的高清影印中医古籍、美国国会图书馆与 Wellcome Collection 等海外机构公开的中医经典数字馆藏，以及依据<a href="https://www.zysjw.com.cn/guji/index.html" target="_blank" rel="noopener noreferrer">中医世家古籍目录</a>整理的 {zysjCount} 部海外馆藏。又依据早稻田大学图书馆公开馆藏目录，补全古典籍医学类（ヤ09）与文庫31 医学善本（E1426–E1611）共 {wasedaDirectCount} 部；依据柏林国立图书馆官方馆藏著录，补入东亚医学古籍 {sbbCount} 部（以 Slg. Unschuld 旧藏为主）。早稻田大学图书馆藏本合计 {wasedaCount} 部，柏林国立图书馆藏本合计 {berlinCount} 部。同一著作在不同图书馆的藏本全部保留、各自使用本馆原始链接；每部都附版本介绍和直达原馆的记录。</p>
           <div class="page-meta"><span class="tag tag-jade"><Icon name="book" size={14} /> {books.length} 部精选</span><span class="tag tag-gold">开放教材与在线参考 {modernCount}</span><span class="tag tag-cinnabar">中医古籍 {ancientCount}</span><span class="tag tag-sky">书格影印 {shugeCount} · 海外馆藏 {overseasCount}</span><span class="tag tag-sky">早稻田 {wasedaCount} · 柏林 {berlinCount}</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">开卷<br>有益<small>OPEN BOOKS</small></div>
@@ -51,11 +59,18 @@ const linkLabel = (book: Book) => book.format.startsWith('馆藏记录') ? '查�
             <button class="chip" type="button" data-filter-group="shelf" data-filter-value="海外馆藏">海外馆藏</button>
           </div>
         </div>
+        <div class="toolbar-row">
+          <span class="filter-label">馆藏机构</span>
+          <div class="filter-chips" role="group" aria-label="按馆藏机构筛选">
+            <button class="chip is-active" type="button" data-filter-group="source" data-filter-value="all">全部</button>
+            {bookSources.map(([source, count]) => <button class="chip" type="button" data-filter-group="source" data-filter-value={source}>{source} <span style="opacity:.62;margin-left:3px;">{count}</span></button>)}
+          </div>
+        </div>
       </div>
-      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 新增 · 早稻田大学医学古籍全集</strong><span>依据早稻田大学图书馆公开馆藏目录，补全古典籍医学类（ヤ09）与文庫31 医学善本（E1426–E1611）共 {wasedaDirectCount} 部；连同中医世家目录中的 {zysjWasedaCount} 部早稻田藏本，早稻田大学图书馆藏本合计 {wasedaCount} 部。海外馆藏共 {overseasCount} 部（含柏林国立图书馆 {berlinCount} 部），另有书格 {shugeCount} 部高清影印医籍。全部主链接直达原始图书馆馆藏记录；介绍依题名、著者、刊年、形态与馆藏主题词整理，部分条目为馆藏目录级著录。可按上方“学科分类”“古籍来源”筛选或在搜索框检索。</span></div>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 新增 · 柏林国立图书馆医学古籍</strong><span>依据柏林国立图书馆官方 OAI-PMH 书目与 METS/MODS 馆藏详目，补入其“Medizin”集合中尚未收录的东亚医学馆藏 {sbbCount} 部（以 Slg. Unschuld 旧藏为主）；连同中医世家目录中已收的 {zysjBerlinCount} 部，柏林国立图书馆藏本合计 {berlinCount} 部。同一著作在其他图书馆的藏本全部保留、各用本馆原始链接，只有同一图书馆的同一 PPN 不重复。新增包含写本、刊本与民国医学文献；馆藏授权状态详见条目摘要，使用与再发布以原馆页面为准。可按上方“馆藏机构”筛选或检索“柏林国立图书馆”“Slg. Unschuld”。</span></div>
       <div class="catalog-grid books-grid" id="bookGrid">
         {books.map((book) => (
-          <article class="book-card" id={book.id} data-category={book.category} data-shelf={book.shelf || ''} data-search={`${book.title} ${book.englishTitle || ''} ${book.author} ${book.year} ${book.summary} ${book.highlights.join(' ')} ${(book.keywords || []).join(' ')} ${book.category} ${book.license} ${book.language} ${book.audience} ${book.sourceLabel || ''} ${book.shelf || ''}`}>
+          <article class="book-card" id={book.id} data-category={book.category} data-shelf={book.shelf || ''} data-source={book.sourceLabel || ''} data-search={`${book.title} ${book.englishTitle || ''} ${book.author} ${book.year} ${book.summary} ${book.highlights.join(' ')} ${(book.keywords || []).join(' ')} ${book.category} ${book.license} ${book.language} ${book.audience} ${book.sourceLabel || ''} ${book.shelf || ''}`}>
             <div class={`book-cover palette-${book.palette}`}>
               <div class="book-cover-top"><span>{book.category}</span><span>{book.year}</span></div>
               <div class="book-cover-title">{book.coverTitle || book.title}{book.englishTitle && <span class="book-cover-en">{book.englishTitle}</span>}</div>
@@ -74,7 +89,7 @@ const linkLabel = (book: Book) => book.format.startsWith('馆藏记录') ? '查�
       </div>
       <button class="btn btn-outline load-more" id="bookMore" type="button" hidden>加载更多</button>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
-      <p class="video-note"><strong>版权与阅读提示：</strong>“开放许可”教材可在其许可范围内阅读与分享；“免费在线”资源版权归原作者或出版机构，请通过官方平台阅读；“书格影印”与“海外馆藏”链接均指向原平台页面，本站仅提供版本介绍与导航，不转存高清影印文件。中医世家 {zysjCount} 部与早稻田大学古典籍医学类（ヤ09）、文庫31 医学善本均据公开馆藏著录与目录资料整理，主链接直达原始图书馆馆藏页。早稻田大学 ヤ09 类目中 1931 年及以后的现代版权著作未纳入本电子书库；部分早期馆藏的在线影像状态以 Primo 原记录为准。古籍原件虽已进入公有领域，具体下载、使用与再发布仍请遵守书格及各图书馆的条款。Wellcome 的两项《本草纲目》馆藏为单页数字图像，并非全本。古籍多含异体字、版本差异或OCR识别误差，研读时建议配合权威校勘本与专业讲解。</p>
+      <p class="video-note"><strong>版权与阅读提示：</strong>“开放许可”教材可在其许可范围内阅读与分享；“免费在线”资源版权归原作者或出版机构，请通过官方平台阅读；“书格影印”与“海外馆藏”链接均指向原平台页面，本站仅提供版本介绍与导航，不转存高清影印文件。中医世家 {zysjCount} 部、早稻田大学古典籍医学类（ヤ09）、文庫31 医学善本与柏林国立图书馆东亚医学馆藏均据公开馆藏著录与目录资料整理，主链接直达原始图书馆馆藏页。早稻田大学 ヤ09 类目中 1931 年及以后的现代版权著作未纳入本电子书库；柏林国立图书馆条目依原馆公开元数据收录，包含 20 世纪写本、印本，馆藏授权状态（Public Domain Mark、CC BY-NC-SA 或未标注）以原馆记录为准。部分早期馆藏的在线影像状态以原馆记录为准。祝由、符咒等民俗医疗与兰方、西洋医学文献仅作医史资料，不构成诊疗依据。古籍原件虽已进入公有领域，具体下载、使用与再发布仍请遵守书格及各图书馆的条款。Wellcome 的两项《本草纲目》馆藏为单页数字图像，并非全本。古籍多含异体字、版本差异或OCR识别误差，研读时建议配合权威校勘本与专业讲解。</p>
     </div>
   </section>
   <script>

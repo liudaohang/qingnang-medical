@@ -6,17 +6,19 @@ import { videos, videoCategories } from '../src/data/videos.ts';
 import { works, workCategories } from '../src/data/works.ts';
 
 test('图书总数与古籍来源分层正确', () => {
-  assert.equal(books.length, 1105);
+  assert.equal(books.length, 1858);
   assert.equal(books.filter((book) => !book.shelf).length, 10);
   assert.equal(books.filter((book) => book.shelf === '通行读本').length, 4);
   assert.equal(books.filter((book) => book.shelf === '书格影印').length, 37);
-  assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 1054);
-  assert.equal(books.filter((book) => book.category === '中医经典').length, 148);
-  assert.equal(books.filter((book) => book.category === '临证各科').length, 809);
-  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 88);
-  assert.equal(books.filter((book) => book.category === '医史与人文').length, 50);
+  assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 1807);
+  assert.equal(books.filter((book) => book.category === '中医经典').length, 178);
+  assert.equal(books.filter((book) => book.category === '临证各科').length, 1443);
+  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 137);
+  assert.equal(books.filter((book) => book.category === '医史与人文').length, 90);
   assert.equal(books.filter((book) => book.sourceLabel === '书格 Shuge').length, 37);
   assert.equal(books.filter((book) => book.id.startsWith('zysj-')).length, 225);
+  assert.equal(books.filter((book) => !book.shelf).length
+    + books.filter((book) => book.shelf).length, books.length);
 });
 
 test('全部图书字段完整、ID 唯一且为 https 链接', () => {
@@ -47,6 +49,7 @@ test('书格与海外馆藏条目来自明确机构且链接域名正确', () =>
   const overseas = books.filter((book) => book.shelf === '海外馆藏');
   const hosts = new Set(overseas.map((book) => new URL(book.url).hostname));
   assert.deepEqual([...hosts].sort(), [
+    'digital.staatsbibliothek-berlin.de',
     'id.lib.harvard.edu',
     'resolver.staatsbibliothek-berlin.de',
     'waseda.primo.exlibrisgroup.com',
@@ -57,7 +60,7 @@ test('书格与海外馆藏条目来自明确机构且链接域名正确', () =>
   assert.equal(overseas.filter((book) => book.sourceLabel === 'Wellcome Collection').length, 2);
   assert.equal(overseas.filter((book) => book.sourceLabel === '哈佛大学图书馆').length, 1);
   assert.equal(overseas.filter((book) => book.sourceLabel === '早稻田大学图书馆').length, 968);
-  assert.equal(overseas.filter((book) => book.sourceLabel === '柏林国立图书馆').length, 81);
+  assert.equal(overseas.filter((book) => book.sourceLabel === '柏林国立图书馆').length, 834);
   const wellcome = overseas.filter((book) => book.sourceLabel === 'Wellcome Collection');
   assert.ok(wellcome.every((book) => book.format.includes('单页') && book.summary.includes('并非全本')));
 });
@@ -81,6 +84,54 @@ test('早稻田大学新增医学古籍为公版馆藏且不重复', () => {
   assert.ok(waseda.some((book) => book.format.startsWith('馆藏记录')));
   // 1931 年及以后的现代版权书不纳入电子书库。
   assert.ok(!waseda.some((book) => /黄帝内经素问译释|金匮要略语释|汉方概论/.test(book.title)));
+});
+
+test('柏林国立图书馆新增医学古籍保留跨馆同名副本并标注馆藏', () => {
+  const sbb = books.filter((book) => book.id.startsWith('sbb-'));
+  assert.equal(sbb.length, 753);
+  assert.ok(sbb.every((book) => book.sourceLabel === '柏林国立图书馆'));
+  assert.ok(sbb.every((book) => book.shelf === '海外馆藏'));
+  assert.ok(sbb.every((book) => /^https:\/\/digital\.staatsbibliothek-berlin\.de\/werkansicht\/\?PPN=PPN[0-9X]+$/.test(book.url)));
+  assert.ok(sbb.every((book) => book.summary.includes('柏林国立图书馆')));
+  assert.ok(sbb.every((book) => Array.isArray(book.keywords) && book.keywords.length >= 3 && book.keywords.length <= 12));
+  assert.ok(sbb.every((book) => book.highlights.length === 3));
+  assert.ok(sbb.every((book) => ['public-domain', 'free-read'].includes(book.licenseType)));
+  assert.equal(new Set(sbb.map((book) => book.id)).size, sbb.length);
+  assert.equal(new Set(sbb.map((book) => book.url)).size, sbb.length);
+  assert.equal(new Set(sbb.map((book) => book.title)).size, sbb.length);
+  assert.equal(sbb.filter((book) => book.language === '日文/汉文').length, 7);
+  assert.equal(sbb.filter((book) => book.licenseType === 'public-domain').length, 451);
+  assert.equal(sbb.filter((book) => book.license.includes('CC BY-NC-SA')).length, 2);
+  assert.equal(sbb.filter((book) => book.category === '中医经典').length, 30);
+  assert.equal(sbb.filter((book) => book.category === '临证各科').length, 634);
+  assert.equal(sbb.filter((book) => book.category === '本草与食疗').length, 49);
+  assert.equal(sbb.filter((book) => book.category === '医史与人文').length, 40);
+  // 示例 PPN 属于此前已收录的 81 条柏林记录，同一馆藏记录不重复登记。
+  assert.ok(!sbb.some((book) => book.url.endsWith('PPN=PPN3346231356')));
+  const example = books.find((book) => book.id === 'zysj-tangtougejue');
+  assert.equal(example?.title, '汤头歌诀');
+  assert.equal(example?.sourceLabel, '柏林国立图书馆');
+  assert.equal(example?.url, 'https://resolver.staatsbibliothek-berlin.de/SBB000060C500000000');
+  // 同一著作的不同图书馆藏本、以及柏林不同 PPN 的副本，全部保留。
+  const tangtou = books.filter((book) => book.title === '汤头歌诀' || book.title.startsWith('汤头歌诀（'));
+  assert.equal(tangtou.length, 3);
+  assert.ok(tangtou.some((book) => book.id === 'zysj-tangtougejue'));
+  assert.ok(tangtou.some((book) => book.title === '汤头歌诀（柏林国立图书馆 PPN1853817066）'
+    && book.url.endsWith('PPN=PPN1853817066')));
+  assert.ok(tangtou.some((book) => book.title === '汤头歌诀（柏林国立图书馆 PPN1879523205）'
+    && book.url.endsWith('PPN=PPN1879523205')));
+  const sample = sbb.find((book) => book.id === 'sbb-ppn1678623512');
+  assert.equal(sample?.title, '外科金鉴');
+  assert.ok(sample?.summary.includes('Slg. Unschuld 8053'));
+  assert.ok(sample?.highlights[1].includes('线装'));
+  // 医史/民俗医疗与丹道文献保留，但兽医、占卜、符咒杂书等不进入书库。
+  assert.ok(sbb.some((book) => book.title === '祝由科大全'));
+  assert.ok(sbb.some((book) => book.title === '天师神符治百病镇百事凶'));
+  assert.ok(sbb.some((book) => book.title === '跌打损伤灵符'));
+  assert.ok(sbb.some((book) => book.title === '修真图'));
+  assert.ok(sbb.some((book) => book.title === '华佗仙师秘传'));
+  assert.ok(sbb.some((book) => book.title.startsWith('草木春秋')));
+  assert.ok(!sbb.some((book) => /治马|疗马|医马|马经|牛经|骡马|驼经|堪舆|六壬|八卦十一|算命|符咒抄本|静心灵符|张天师符集|多见而识之|闲观有益/.test(book.title)));
 });
 
 test('中医世家新增医籍直链原始图书馆并按目录分类正确', () => {

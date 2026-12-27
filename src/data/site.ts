@@ -9,7 +9,7 @@ export const site = {
     role: '中西医结合医学专业',
     bio: '在这里整理可追溯来源的医学知识、实用临床工具与学习资源，让循证医学与中医药智慧在数字时代更好查、更易读、更能用。',
   },
-  updatedAt: '2026-12-27',
+  updatedAt: '2026-12-28',
   nav: [
     { href: '/', label: '首页', en: 'Home' },
     { href: '/books/', label: '医学电子书', en: 'Books' },
