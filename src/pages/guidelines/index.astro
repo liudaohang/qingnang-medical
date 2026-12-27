@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { guidelines, guidelineRegions, guidelineSpecialties } from '../../data/guidelines';
+const chinaCount = guidelines.filter((g) => g.region === '中国').length;
+const intlCount = guidelines.length - chinaCount;
+---
+<BaseLayout title="医学指南" description="青囊集医学指南导航：中国高血压、糖尿病、血脂、心衰、卒中及中西医结合指南，以及 WHO、NICE、KDIGO、ADA、GINA、GOLD 等国际权威指南官方入口。" active="/guidelines/">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学指南</span></nav>
+      <div class="page-hero-art">
+        <div>
+          <span class="kicker">Clinical Guidelines</span>
+          <h1 class="page-title">循证医学<span class="accent">指南针</span></h1>
+          <p class="page-lead">指南是临床决策的起点，而不是终点。这里汇集中国最新临床指南、中西医结合共识以及国际权威机构指南的官方或出版方入口，并标注发布机构、版本年份与适用主题。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="guideline" size={14} /> {guidelines.length} 部指南与共识</span><span class="tag tag-gold">中国 {chinaCount} 部</span><span class="tag tag-sky">国际 {intlCount} 部</span><span class="tag tag-muted">链接至官方 / DOI</span></div>
+        </div>
+        <div class="page-hero-seal" aria-hidden="true">循证<br>为纲<small>GUIDELINES</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="catalog-section">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="toolbar-row">
+          <label class="search-box"><Icon name="search" size={17} /><input id="guidelineSearch" type="search" placeholder="搜索疾病、机构或关键词，例如：高血压、KDIGO、卒中" aria-label="搜索医学指南" autocomplete="off" /></label>
+          <span class="result-count" id="guidelineCount" aria-live="polite">显示 {guidelines.length} / {guidelines.length} 条</span>
+        </div>
+        <div class="toolbar-row">
+          <span class="filter-label">发布地区</span>
+          <div class="filter-chips" role="group" aria-label="按地区筛选">
+            <button class="chip is-active" type="button" data-filter-group="region" data-filter-value="all">全部</button>
+            {guidelineRegions.map((region) => <button class="chip" type="button" data-filter-group="region" data-filter-value={region}>{region}</button>)}
+          </div>
+          <label class="filter-label" for="specialtyFilter" style="margin-left: 8px;">专科方向</label>
+          <select class="select-control" id="specialtyFilter" aria-label="按专科筛选">
+            <option value="all">全部专科</option>
+            {guidelineSpecialties.map((specialty) => <option value={specialty}>{specialty}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="catalog-grid guidelines-grid" id="guidelineGrid">
+        {guidelines.map((g) => (
+          <article class="guideline-card" id={g.id} data-region={g.region} data-specialty={g.specialty} data-search={`${g.title} ${g.issuer} ${g.organization} ${g.specialty} ${g.summary} ${g.keywords.join(' ')} ${g.year} ${g.language}`}>
+            <div class="guideline-top">
+              <span class:list={['tag', g.region === '中国' ? 'tag-cinnabar' : 'tag-sky']}>{g.region}</span>
+              <span class="tag tag-gold">{g.specialty}</span>
+              <span class="tag tag-muted">{g.year}</span>
+              <span class="tag tag-jade">{g.access}</span>
+            </div>
+            <p class="guideline-issuer">{g.issuer} · {g.organization}</p>
+            <h2 class="guideline-title">{g.title}</h2>
+            <p class="guideline-summary">{g.summary}</p>
+            <div class="guideline-keywords">{g.keywords.map((keyword) => <span>{keyword}</span>)}</div>
+            <div class="guideline-foot"><span>{g.language} · 官方或出版方链接</span><a class="book-link" href={g.url} target="_blank" rel="noopener noreferrer">查看原文 <Icon name="external" size={14} /></a></div>
+          </article>
+        ))}
+      </div>
+      <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配指南</strong><p id="emptyCopy">试试更短的关键词，或切换地区与专科。</p></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>阅读提示：</strong>本站仅整理指南题名、发布机构与摘要性说明，不替代原文。指南会随新证据更新，部分旧版可能已被替代；临床使用时请核对最新版本、适用人群、推荐强度与本地规范。中西医结合相关内容应以规范开展的中西医结合诊疗和执业范围为准。</span></div>
+    </div>
+  </section>
+  <script>
+    import { setupCatalog } from '../../scripts/catalog.js';
+    setupCatalog({ itemSelector: '#guidelineGrid .guideline-card', searchId: 'guidelineSearch', countId: 'guidelineCount', emptyId: 'emptyState', selects: [{ id: 'specialtyFilter', attr: 'specialty' }], emptyMessage: '换一个关键词、地区或专科方向试试。' });
+  </script>
+</BaseLayout>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { site, medicalDisclaimer, toolsDisclaimer } from '../../data/site';
+---
+<BaseLayout title="关于本站" description="青囊集是一个面向中西医结合医学学习者的个人综合知识站，坚持开放获取、来源可追溯、隐私优先与内容真实。" active="/about/">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>关于本站</span></nav>
+      <span class="kicker">About Qingnang</span>
+      <h1 class="page-title">一间开放的<span class="accent">个人医学书房</span></h1>
+      <p class="page-lead">“青囊”取自古代医家存放医书的青囊。这里希望把散落在开放教材、官方指南、优质课程与个人思考中的医学知识，整理成一份既能系统阅读、又能顺手查阅的数字案头。</p>
+    </div>
+  </section>
+
+  <section class="container about-grid">
+    <aside class="profile-card">
+      <div class="profile-seal" aria-hidden="true">青</div>
+      <h1>{site.author.name}</h1>
+      <span class="profile-role">{site.author.role} · 本站主理人</span>
+      <p>{site.author.bio}</p>
+      <div class="profile-tags"><span>循证医学</span><span>中医药经典</span><span>医学科普</span><span>数字健康</span><span>持续学习</span></div>
+      <p style="font-size: 12px; color: rgba(248,242,228,.48); margin-top: 22px;">个人介绍、真实姓名、单位与联系方式可在内容配置中更新，网站不以占位信息虚构任何资历。</p>
+    </aside>
+    <div class="about-copy">
+      <h2>为什么做这个网站？</h2>
+      <p>医学知识增长很快，真正稀缺的不是更多链接，而是经过筛选、结构清晰、来源可追溯的入口。对中西医结合医学学习者来说，既需要读《黄帝内经》《伤寒论》这样的经典，也需要理解现代循证指南、临床评分与开放教材。</p>
+      <p>青囊集试图把这些内容放进同一套知识地图：用<span class="accent-jade">电子书</span>打基础，用<span class="accent-jade">指南</span>跟进展，用<span class="accent-jade">临床工具</span>练思维，用<span class="accent-jade">医学视听</span>拓宽视野，再用<span class="accent-jade">个人作品</span>记录自己的输出。</p>
+      <div class="principles">
+        <div class="principle"><span><Icon name="shield" size={18} /></span><strong>合法开放</strong><p>只索引开放许可、合法免费或公版资源，不盗版、不搬运受版权保护的全文。</p></div>
+        <div class="principle"><span><Icon name="book" size={18} /></span><strong>来源可查</strong><p>每本书、每部指南、每个工具都标注来源，便于回到原始文献核对。</p></div>
+        <div class="principle"><span><Icon name="lock" size={18} /></span><strong>隐私优先</strong><p>工具在浏览器本地计算，不收集输入、不设置跟踪广告、不要求登录。</p></div>
+        <div class="principle"><span><Icon name="checkCircle" size={18} /></span><strong>内容真实</strong><p>不虚构个人履历、论文与病例；尚未完成的内容明确标注为筹备中。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container about-section">
+    <div class="about-block" id="editorial">
+      <h2><Icon name="book" size={25} /> 选材与版权原则</h2>
+      <p>医学知识站的生命力在于可信和克制。本站对四类内容采用不同的整理方式：</p>
+      <ul>
+        <li><strong>医学电子书：</strong>只选择 OpenStax、OpenRN 等采用 CC 开放许可的教材，NCBI Bookshelf 等官方免费在线资源，以及进入公版的中医古籍。现代教材的 PDF 与全文不转存到本站服务器，读者通过官方或出版方平台获取。</li>
+        <li><strong>医学指南：</strong>按标题、发布机构、地区、专科与年份建立索引，摘要由本站用中性语言概括，推荐意见须以原文及最新版为准；链接优先使用期刊官网、DOI 或指南发布机构官方地址。</li>
+        <li><strong>医学视听：</strong>仅列出公开频道的名称、简介与链接，不下载、不搬运、不二次上传视频课程。</li>
+        <li><strong>个人作品：</strong>只发布站主真实创作或确认授权的作品；临床病例必须去标识化并遵循伦理与隐私规范。</li>
+      </ul>
+    </div>
+    <div class="about-block" id="disclaimer">
+      <h2><Icon name="shield" size={25} /> 医学免责声明</h2>
+      <p><strong>{medicalDisclaimer}</strong></p>
+      <p>{toolsDisclaimer} 任何临床评分、eGFR、校正钙、QTc 等计算结果都基于特定公式与假设，可能不适用于儿童、妊娠、危重症、极端体型或特殊人群；不同实验室、指南版本与药物说明书也可能采用不同切点。</p>
+      <p>本站不提供在线问诊、处方、用药调整或急诊服务。若出现胸痛、呼吸困难、意识障碍、严重出血等急危症状，请立即拨打当地急救电话或前往最近医院。</p>
+    </div>
+    <div class="about-block" id="privacy">
+      <h2><Icon name="lock" size={25} /> 隐私与技术说明</h2>
+      <p>本站是纯静态网站，没有账户系统、评论系统、广告脚本或第三方统计跟踪。所有计算工具与站内搜索均在浏览器本地执行；电子书、指南和视频的“官方入口”是外部链接，离开本站后的隐私政策由目标网站决定。</p>
+      <p>站点使用 Astro 静态生成，适合零成本部署到 Cloudflare Pages 免费套餐。模板选型阶段对比了 GitHub 上活跃维护的开源项目，包括 AstroPaper、AstroWind 与 Starlight；最终在 Astro 之上实现适合中西医结合内容的中式编辑设计，不依赖外部字体或图片 CDN。</p>
+      <div class="credits"><span>Astro</span><span>TypeScript</span><span>Cloudflare Pages</span><span>开放获取（Open Access）</span><span>循证医学</span><span>FAIR 数据原则</span></div>
+    </div>
+    <div class="about-block" id="credits">
+      <h2><Icon name="spark" size={25} /> 内容来源与致谢</h2>
+      <p>感谢所有坚持开放共享的医学教育者和机构，包括但不限于：</p>
+      <div class="credits">
+        <span>OpenStax · Rice University</span><span>Open RN</span><span>NCBI Bookshelf</span><span>StatPearls</span><span>中国哲学书电子化计划</span><span>World Health Organization</span><span>NICE</span><span>KDIGO</span><span>American Diabetes Association</span><span>GINA</span><span>GOLD</span><span>ESC</span><span>ACC / AHA</span><span>USPSTF</span><span>中华医学会及其专科分会</span><span>中国中西医结合学会及相关指南工作组</span>
+      </div>
+      <p>各资源的著作权与许可归原作者及出版机构所有，本站仅作学习导航与摘要介绍。如发现链接失效、版本更新或内容错误，欢迎通过站主维护的代码仓库反馈。</p>
+    </div>
+  </section>
+</BaseLayout>

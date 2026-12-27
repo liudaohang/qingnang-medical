@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { active?: string }
+const { active = '' } = Astro.props;
+const nav = [...site.nav, { href: '/search/', label: '搜索', en: 'Search' }];
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} 首页`}>
+      <span class="brand-seal" aria-hidden="true">青</span>
+      <span class="brand-copy">
+        <span class="brand-name">{site.name}</span>
+        <span class="brand-sub">QINGNANG · 中西医学</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      {site.nav.map((item) => (
+        <a href={item.href} class:list={[active === item.href && 'active']} aria-current={active === item.href ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="header-tools">
+      <a class="icon-link" href="/search/" aria-label="搜索全站"><Icon name="search" size={19} /></a>
+      <a class="header-cta" href="/tools/"><span>临床工具</span><Icon name="arrow" size={15} /></a>
+    </div>
+  </div>
+  <nav class="mobile-nav container" aria-label="移动端导航">
+    {nav.map((item) => (
+      <a href={item.href} class:list={[active === item.href && 'active']}>{item.label}</a>
+    ))}
+  </nav>
+</header>

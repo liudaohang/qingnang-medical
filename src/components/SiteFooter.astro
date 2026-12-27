@@ -1,0 +1,45 @@
+---
+import { site, medicalDisclaimer } from '../data/site';
+import Icon from './Icon.astro';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="/">
+          <span class="brand-seal" aria-hidden="true">青</span>
+          <span class="brand-copy"><span class="brand-name">{site.name}</span><span class="brand-sub">QINGNANG · 中西医学</span></span>
+        </a>
+        <p>{site.tagline}</p>
+        <p class="footer-quote">“博极医源，精勤不倦。”</p>
+      </div>
+      <div class="footer-col">
+        <h3>知识库</h3>
+        <a href="/books/">医学电子书</a>
+        <a href="/guidelines/">医学指南</a>
+        <a href="/videos/">医学视听</a>
+        <a href="/tools/">临床计算工具</a>
+      </div>
+      <div class="footer-col">
+        <h3>关于</h3>
+        <a href="/works/">个人作品</a>
+        <a href="/about/">关于本站</a>
+        <a href="/about/#editorial">选材与版权原则</a>
+        <a href="/about/#disclaimer">免责声明</a>
+      </div>
+      <div class="footer-col footer-note">
+        <h3>写在最后</h3>
+        <p>医学知识不断更新，本站持续整理开放、权威、可追溯的学习资源。</p>
+        <span class="footer-updated"><Icon name="clock" size={14} /> 内容校对于 {site.updatedAt}</span>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <Icon name="shield" size={18} />
+      <p><strong>医学免责声明：</strong>{medicalDisclaimer}</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 {site.name} · 个人医学知识站</span>
+      <span>开放资源版权归原作者与出版机构 · 仅索引官方或合法开放入口</span>
+    </div>
+  </div>
+</footer>

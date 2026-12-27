@@ -1,0 +1,217 @@
+---
+// @ts-nocheck
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { tools } from '../../scripts/tools.js';
+import { toolsDisclaimer } from '../../data/site';
+
+export function getStaticPaths() {
+  return tools.map((tool) => ({ params: { slug: tool.id }, props: { tool } }));
+}
+const { tool } = Astro.props;
+const related = [
+  ...tools.filter((item) => item.id !== tool.id && item.category === tool.category),
+  ...tools.filter((item) => item.id !== tool.id && item.category !== tool.category),
+].slice(0, 3);
+---
+<BaseLayout title={tool.name} description={`${tool.summary} 公式与来源：${tool.evidence}。本地计算，不上传数据。`} active="/tools/">
+  <div id="toolApp" data-tool={tool.id}>
+    <section class="page-hero tool-detail-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/tools/">医学工具</a><span>/</span><span>{tool.shortName}</span></nav>
+        <div class="page-hero-art">
+          <div>
+            <span class="kicker">{tool.category} · Clinical Calculator</span>
+            <h1 class="page-title">{tool.name}</h1>
+            <p class="page-lead">{tool.summary}</p>
+            <div class="page-meta"><span class="tag tag-jade"><Icon name="clock" size={14} /> {tool.time}</span><span class="tag tag-cinnabar"><Icon name="lock" size={14} /> 浏览器本地计算</span>{tool.keywords.slice(0, 3).map((keyword) => <span class="tag tag-muted">{keyword}</span>)}</div>
+          </div>
+          <div class="page-hero-seal" aria-hidden="true">临证<br>有数<small>{tool.shortName}</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container tool-layout" aria-label="计算器">
+      <div class="tool-form-card">
+        <h2>输入参数</h2>
+        <p class="card-sub">请按实际情况填写，不需要填写姓名等个人信息。带 <span class="accent">*</span> 为必填。</p>
+        <form id="calculatorForm" novalidate={false} autocomplete="off">
+          <div class="form-grid">
+            {tool.fields.map((field) => {
+              if (field.type === 'checkbox') {
+                return (
+                  <div class="field field-check check-field">
+                    <input type="checkbox" id={`field-${field.name}`} name={field.name} />
+                    <label class="check-label" for={`field-${field.name}`}>
+                      <span class="check-box"><Icon name="check" size={13} stroke={2.4} /></span>
+                      <span>{field.label}</span>
+                      {field.hint && <span class="check-hint">{field.hint}</span>}
+                    </label>
+                  </div>
+                );
+              }
+              if (field.type === 'select') {
+                return (
+                  <div class="field">
+                    <label class="field-label" for={`field-${field.name}`}>{field.label} <span class="accent">*</span></label>
+                    <div class="field-control">
+                      <select id={`field-${field.name}`} name={field.name} required>
+                        {field.options.map((option) => <option value={option.value}>{option.label}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                );
+              }
+              return (
+                <div class="field">
+                  <label class="field-label" for={`field-${field.name}`}>{field.label} <span class="accent">*</span></label>
+                  <div class="field-control">
+                    <input type="number" id={`field-${field.name}`} name={field.name} required min={field.min} max={field.max} step={field.step} placeholder={field.placeholder} inputmode="decimal" />
+                    {field.unit && <span class="unit-tag">{field.unit}</span>}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-reset" type="reset">清空重填</button>
+            <button class="btn btn-primary" type="submit"><Icon name="tools" size={18} /> 计算并查看解读</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="tool-result-card" id="resultCard" aria-live="polite">
+        <h2>计算结果</h2>
+        <p class="card-sub">结果与解读会实时显示在这里</p>
+        <div class="result-placeholder" id="resultPlaceholder">
+          <span class="result-placeholder-icon"><Icon name={tool.icon} size={30} /></span>
+          <strong>等待输入参数</strong>
+          <span>填写左侧信息后点击“计算并查看解读”，所有运算均在本机浏览器内完成。</span>
+        </div>
+        <div class="result-content" id="resultContent" hidden>
+          <span class="result-label" id="resultLabel"></span>
+          <div class="result-value"><strong id="resultValue"></strong><span id="resultUnit"></span></div>
+          <p class="result-interp" id="resultInterp"></p>
+          <dl class="result-details" id="resultDetails"></dl>
+          <p class="result-note" id="resultNote"></p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-tinted tool-info-section">
+      <div class="container">
+        <div class="tool-info-grid">
+          <article class="info-card wide">
+            <h3><Icon name="book" size={21} /> 公式、判读与适用边界</h3>
+            <p>{tool.clinicalNote}</p>
+            <p><strong>参考依据：</strong>{tool.evidence}</p>
+            {tool.sources.length > 0 && (
+              <div class="source-links">
+                {tool.sources.map((source) => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} <Icon name="external" size={13} /></a>)}
+              </div>
+            )}
+          </article>
+          <article class="info-card">
+            <h3><Icon name="shield" size={21} /> 隐私与安全</h3>
+            <p>本工具为纯静态网页。你填写的数值只在当前浏览器标签页内参与计算，不会发送到任何服务器，也不会被保存、分析或分享。关闭或刷新页面后输入即清除。</p>
+          </article>
+          <article class="info-card">
+            <h3><Icon name="info" size={21} /> 重要提醒</h3>
+            <p>计算工具无法替代完整的病史采集、体格检查与临床判断。不同指南、实验室方法和人群可能有不同切点；请始终结合原始文献与患者个体情况。</p>
+          </article>
+        </div>
+        <div class="disclaimer-box"><Icon name="info" size={18} /><span><strong>免责声明：</strong>{toolsDisclaimer}</span></div>
+
+        <div class="related-head"><h2>同系列工具</h2><a class="link-more" href="/tools/">查看全部 {tools.length} 个 <Icon name="arrow" size={15} /></a></div>
+        <div class="tool-grid">
+          {related.map((item) => (
+            <a class={`tool-card tone-${item.accent}`} href={`/tools/${item.id}/`}>
+              <span class="tool-icon"><Icon name={item.icon} size={23} /></span>
+              <span class="tool-copy"><span class="tool-cat">{item.category}</span><span class="tool-name">{item.name}</span><span class="tool-summary">{item.summary}</span></span>
+              <span class="tool-arrow"><Icon name="arrow" size={18} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    // @ts-nocheck
+    import { getTool } from '../../scripts/tools.js';
+
+    const root = document.getElementById('toolApp');
+    const tool = root ? getTool(root.dataset.tool) : null;
+    if (root && tool) {
+      const form = root.querySelector('#calculatorForm');
+      const resultCard = root.querySelector('#resultCard');
+      const placeholder = root.querySelector('#resultPlaceholder');
+      const content = root.querySelector('#resultContent');
+      const placeholderTitle = placeholder.querySelector('strong');
+      const placeholderCopy = placeholder.querySelector('span:last-child');
+      const initialCopy = placeholderCopy.textContent;
+
+      const renderResult = (result) => {
+        content.querySelector('#resultLabel').className = `result-label tone-${result.tone}`;
+        content.querySelector('#resultLabel').textContent = result.label;
+        content.querySelector('#resultValue').textContent = result.value;
+        content.querySelector('#resultUnit').textContent = result.unit;
+        content.querySelector('#resultInterp').textContent = result.interpretation;
+        const details = content.querySelector('#resultDetails');
+        details.replaceChildren();
+        (result.details || []).forEach((row) => {
+          const wrapper = document.createElement('div');
+          const dt = document.createElement('dt');
+          const dd = document.createElement('dd');
+          dt.textContent = row.label;
+          dd.textContent = row.value;
+          wrapper.append(dt, dd);
+          details.appendChild(wrapper);
+        });
+        const note = content.querySelector('#resultNote');
+        note.textContent = result.note || '';
+        note.hidden = !result.note;
+        placeholder.hidden = true;
+        content.hidden = false;
+      };
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const values = {};
+        tool.fields.forEach((field) => {
+          const control = form.elements.namedItem(field.name);
+          if (field.type === 'checkbox') values[field.name] = Boolean(control?.checked);
+          else values[field.name] = control?.value;
+        });
+        try {
+          const result = tool.calculate(values);
+          renderResult(result);
+          if (window.matchMedia('(max-width: 960px)').matches) resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (error) {
+          placeholderTitle.textContent = '请检查输入数值';
+          placeholderCopy.textContent = '请确认所有必填项已填写，且数值处于合理范围内。';
+          content.hidden = true;
+          placeholder.hidden = false;
+        }
+      });
+
+      form.addEventListener('reset', () => {
+        window.setTimeout(() => {
+          content.hidden = true;
+          placeholder.hidden = false;
+          placeholderTitle.textContent = '等待输入参数';
+          placeholderCopy.textContent = initialCopy;
+        }, 0);
+      });
+
+      form.addEventListener('input', () => {
+        if (!content.hidden) {
+          content.hidden = true;
+          placeholder.hidden = false;
+          placeholderTitle.textContent = '参数已更改';
+          placeholderCopy.textContent = '请重新点击“计算并查看解读”获取最新结果。';
+        }
+      });
+    }
+  </script>
+</BaseLayout>

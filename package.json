@@ -1,0 +1,28 @@
+{
+  "name": "qingnang-medical-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "青囊集 · 中西医结合医学个人综合网站（电子书、临床工具、医学指南、个人作品、医学视听）",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "npm test && npm run check && npm run build",
+    "deploy": "wrangler pages deploy dist --project-name qingnang-medical --branch main"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.5",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,84 @@
+export interface WorkCategory {
+  id: string;
+  name: string;
+  english: string;
+  description: string;
+  icon: string;
+  coming: string;
+}
+
+export interface WorkItem {
+  slug: string;
+  title: string;
+  category: string;
+  type: string;
+  date: string;
+  status: '已发布' | '持续更新' | '筹备中';
+  summary: string;
+  tags: string[];
+  link?: string;
+  external?: boolean;
+  featured?: boolean;
+}
+
+export const workCategories: WorkCategory[] = [
+  {
+    id: 'clinical',
+    name: '临床札记',
+    english: 'Clinical Notes',
+    description: '记录临床实践中的辨证思路、病例复盘与中西医结合的观察，不展示可识别患者身份的信息。',
+    icon: 'stethoscope',
+    coming: '这一栏将用于沉淀经过脱敏与复核的临床思考。',
+  },
+  {
+    id: 'science',
+    name: '科普文章',
+    english: 'Health Communication',
+    description: '把循证医学证据与中医药知识转写为公众能读懂、能行动的科普内容。',
+    icon: 'book',
+    coming: '欢迎从常见慢病、合理用药与治未病方向开始更新。',
+  },
+  {
+    id: 'research',
+    name: '学术与研究',
+    english: 'Research & Papers',
+    description: '汇集论文、文献综述、研究笔记与学术会议分享，标注发表信息与证据等级。',
+    icon: 'microscope',
+    coming: '这里将展示你的论文、综述、科研项目或学术报告。',
+  },
+  {
+    id: 'teaching',
+    name: '教学与分享',
+    english: 'Teaching & Talks',
+    description: '讲座课件、教学视频、读书报告与面向患者的教育材料。',
+    icon: 'presentation',
+    coming: '可上传有授权的课件、讲座回放或教学文章。',
+  },
+  {
+    id: 'digital',
+    name: '数字项目',
+    english: 'Digital Projects',
+    description: '独立开发或参与的开源工具、知识库与数字健康小项目。',
+    icon: 'code',
+    coming: '这里收录网站、临床小工具与开源代码项目。',
+  },
+];
+
+/**
+ * 仅收录真实存在、可核验的条目。未提供的个人履历、论文与病例不会虚构。
+ */
+export const works: WorkItem[] = [
+  {
+    slug: 'qingnang-medical-portal',
+    title: '青囊集 · 中西医结合医学个人综合知识站',
+    category: 'digital',
+    type: '开源数字项目',
+    date: '2026-12-27',
+    status: '持续更新',
+    summary:
+      '面向中西医结合医学学习者与实践者的个人知识门户，整合开放医学电子书、官方指南导航、可离线使用的临床计算工具、医学视听资源与个人作品分类。采用 Astro 静态生成，适配 Cloudflare Pages 免费托管，所有工具计算均在浏览器本地完成。',
+    tags: ['Astro', 'TypeScript', 'Cloudflare Pages', '医学信息学', '开放获取'],
+    link: '/about/',
+    featured: true,
+  },
+];

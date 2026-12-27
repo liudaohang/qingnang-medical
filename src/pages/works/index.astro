@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { workCategories, works } from '../../data/works';
+const categoryName = Object.fromEntries(workCategories.map((c) => [c.id, c.name]));
+---
+<BaseLayout title="个人作品" description="青囊集个人作品集：临床札记、医学科普、学术研究、教学分享与数字项目五个分类，持续记录中西医结合医学学习与实践。" active="/works/">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>个人作品</span></nav>
+      <div class="page-hero-art">
+        <div>
+          <span class="kicker">Portfolio & Writings</span>
+          <h1 class="page-title">个人<span class="accent">作品集</span></h1>
+          <p class="page-lead">输出是最好的学习。这里按临床札记、科普文章、学术研究、教学分享与数字项目分类整理个人作品，记录从读书到思考、从临床到传播的每一步。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="pen" size={14} /> 5 个作品分类</span><span class="tag tag-jade">持续整理与更新</span><span class="tag tag-muted">不虚构经历与成果</span></div>
+        </div>
+        <div class="page-hero-seal" aria-hidden="true">格物<br>致知<small>PORTFOLIO</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="catalog-section">
+    <div class="container">
+      <div class="work-cat-grid">
+        {workCategories.map((category) => (
+          <div class="work-cat-card">
+            <span class="work-cat-icon"><Icon name={category.icon} size={20} /></span>
+            <strong>{category.name}</strong>
+            <small>{category.english}</small>
+            <p>{category.description}</p>
+          </div>
+        ))}
+      </div>
+      <div class="catalog-toolbar">
+        <div class="toolbar-row">
+          <label class="search-box"><Icon name="search" size={17} /><input id="workSearch" type="search" placeholder="搜索作品标题、类型或标签" aria-label="搜索个人作品" autocomplete="off" /></label>
+          <span class="result-count" id="workCount" aria-live="polite">显示 {works.length} / {works.length} 条</span>
+        </div>
+        <div class="toolbar-row">
+          <span class="filter-label">作品分类</span>
+          <div class="filter-chips" role="group" aria-label="按作品分类筛选">
+            <button class="chip is-active" type="button" data-filter-group="category" data-filter-value="all">全部</button>
+            {workCategories.map((category) => <button class="chip" type="button" data-filter-group="category" data-filter-value={category.id}>{category.name}</button>)}
+          </div>
+        </div>
+      </div>
+      <div class="works-grid" id="workGrid">
+        {works.map((work) => (
+          <article class="work-card" id={work.slug} data-category={work.category} data-search={`${work.title} ${work.type} ${work.summary} ${work.tags.join(' ')} ${categoryName[work.category] || ''}`}>
+            <div class="work-card-top"><span class="tag tag-cinnabar">{categoryName[work.category]}</span><span class="tag tag-gold">{work.type}</span><span class="tag tag-jade">{work.status}</span><span class="tag tag-muted">{work.date}</span></div>
+            <h2 class="work-title">{work.title}</h2>
+            <p class="work-summary">{work.summary}</p>
+            <div class="work-tags">{work.tags.map((tag) => <span>{tag}</span>)}</div>
+            <div class="work-foot"><small style="color: var(--muted-soft); font-size: 11.5px;">真实开源项目 · 持续迭代</small>{work.link && <a class="book-link" href={work.link} target={work.external ? '_blank' : undefined} rel={work.external ? 'noopener noreferrer' : undefined}>{work.external ? '访问项目' : '了解这个项目'} <Icon name={work.external ? 'external' : 'arrow'} size={14} /></a>}</div>
+          </article>
+        ))}
+      </div>
+      <div class="empty-state work-empty" id="emptyState" hidden><strong id="emptyTitle">这一分类还没有公开作品</strong><p id="emptyCopy">内容正在持续整理，后续会陆续发布。</p></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>关于作品的真实性：</strong>本页面只展示真实存在且可核验的项目。尚未提供的个人履历、论文、病例与科普文章不会预先编造或填充；后续由站主在内容配置中补充真实作品、发表信息与授权材料。临床病例分享须充分去标识化并符合隐私与伦理要求。</span></div>
+    </div>
+  </section>
+  <script>
+    // @ts-nocheck
+    import { setupCatalog } from '../../scripts/catalog.js';
+    const messages = {
+      clinical: '这一栏将用于沉淀经过脱敏与复核的临床思考。欢迎从一份规范的病例复盘开始。',
+      science: '欢迎从常见慢病、合理用药与治未病方向开始更新科普文章。',
+      research: '这里将展示你的论文、文献综述、科研项目或学术报告。',
+      teaching: '可上传有授权的课件、讲座回放或教学文章。',
+      digital: '这里收录网站、临床小工具与开源代码项目。',
+    };
+    setupCatalog({ itemSelector: '#workGrid .work-card', searchId: 'workSearch', countId: 'workCount', emptyId: 'emptyState', queryParam: 'category', emptyMessage: '内容正在持续整理，后续会陆续发布。' });
+    const copy = document.getElementById('emptyCopy');
+    const updateMessage = () => {
+      const active = document.querySelector('[data-filter-group="category"].is-active');
+      const value = active?.dataset.filterValue;
+      if (copy && value && value !== 'all') copy.textContent = messages[value] || '';
+    };
+    updateMessage();
+    document.querySelectorAll('[data-filter-group="category"]').forEach((chip) => chip.addEventListener('click', () => window.setTimeout(updateMessage, 0)));
+  </script>
+</BaseLayout>

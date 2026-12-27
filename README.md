@@ -1,0 +1,95 @@
+# 青囊集 · 中西医结合医学个人综合网站
+
+一个免费、静态、可长期维护的医学个人门户：**医学电子书 / 临床计算工具 / 医学指南 / 医学视听 / 个人作品**。
+
+采用 Astro 7 静态生成，不依赖数据库或服务器，适合直接部署到 **Cloudflare Pages 免费套餐**。设计语言为宣纸底色、松柏墨绿、朱砂印章与宋体标题，无外部字体、图片 CDN 或统计脚本。
+
+## 界面预览
+
+以下截图来自本项目的真实 Chrome 渲染，保存在 `docs/screenshots/`：
+
+| 首页 | 临床工具实测 |
+| --- | --- |
+| ![首页](docs/screenshots/home-hero.png) | ![eGFR 工具](docs/screenshots/tool-egfr.png) |
+
+更多截图：`books.png`、`guidelines.png`、`tools.png`、`videos.png`、`works.png`、`search.png`、`mobile-home.png`、`mobile-egfr.png`。
+
+## 内容规模
+
+- **14 本医学电子书**：OpenStax 开放教材 5 本、OpenRN 2 本、NCBI Bookshelf 免费在线参考书 3 本、公版中医经典 4 本。
+- **15 个临床工具**：BMI、BSA、CKD-EPI 2021 eGFR、Cockcroft-Gault、CHA₂DS₂-VASc、HAS-BLED、CURB-65、qSOFA、GCS、HbA1c、血糖、肌酐、白蛋白校正血钙、血浆渗透压、Bazett/Fridericia QTc。
+- **23 部指南与共识**：中国高血压、糖尿病、血脂、心衰、缺血性卒中、脑卒中中西医结合、颈椎病中西医结合，以及 WHO、NICE、KDIGO、ADA、GINA、GOLD、ESC、ACC/AHA、USPSTF。
+- **10 个医学视听资源**：8 个医学 YouTube 公开频道 + 2 个中文开放课程平台。
+- **5 类个人作品**：临床札记、科普文章、学术研究、教学分享、数字项目；当前只展示真实存在的开源网站项目，不虚构履历或成果。
+- **全站本地搜索**：统一检索电子书、指南、工具、视听、作品。
+
+## 本地开发
+
+本机 Node.js 24 位于上级目录 `.tools/bin`：
+
+```sh
+cd medical-portal
+export PATH="$(cd .. && pwd)/.tools/bin:$PATH"
+npm install
+npm run dev        # http://localhost:4321
+npm test           # 临床公式单元测试
+npm run build      # 输出静态站点到 dist/
+npm run preview    # 预览生产构建
+npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
+```
+
+## 修改内容
+
+| 想修改的内容 | 文件 |
+| --- | --- |
+| 站名、作者名、角色、简介、导航 | `src/data/site.ts` |
+| 电子书目录 | `src/data/books.ts` |
+| 指南目录 | `src/data/guidelines.ts` |
+| 医学视听资源 | `src/data/videos.ts` |
+| 个人作品分类与条目 | `src/data/works.ts` |
+| 临床工具字段、公式、参考依据 | `src/scripts/tools.js` |
+| 公式测试 | `tests/tools.test.mjs` |
+| 颜色、间距、响应式样式 | `src/styles/global.css` |
+
+个人站点上线前，请将 `src/data/site.ts` 中的占位名“青囊医者”等替换为真实信息。个人履历、单位、联系方式、论文与病例等需要本人确认后填写；本仓库不包含任何虚构的学术成果或患者数据。
+
+## 内容与版权原则
+
+- 现代医学电子书只链接开放许可或合法免费平台，不转存侵权 PDF；古籍为公版文献，但版本文字可能存在差异。
+- 指南只索引题名、机构、摘要和官方/DOI 入口；摘要为中性介绍，不替代原文。
+- YouTube 仅列公开频道名称、简介与外链，不下载或搬运视频。
+- 工具为纯前端计算，结果仅供学习、教学与临床沟通辅助，不构成医嘱。完整声明见网站“关于本站”。
+
+## 部署到 Cloudflare Pages
+
+### 方式 A：Cloudflare Dashboard 连接 GitHub（推荐）
+
+1. 将本目录推送到 GitHub 仓库（建议 Public，便于免费构建）。
+2. 登录 Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，选择仓库。
+3. Framework preset 选择 **Astro**；Build command `npm run build`；Build output directory `dist`；Node.js 版本可设置环境变量 `NODE_VERSION=24`。
+4. 保存并部署，获得 `https://<项目名>.pages.dev`。
+5. 将项目名、正式域名与 `SITE_URL` 更新到 `astro.config.mjs`、`public/robots.txt` 和 GitHub 仓库变量。
+
+### 方式 B：本地 Wrangler 直接上传
+
+```sh
+npx wrangler login
+npm run build
+npx wrangler pages deploy dist --project-name qingnang-medical
+```
+
+### 方式 C：GitHub Actions 自动部署
+
+仓库包含可直接启用的工作流示例 [`docs/github-actions-deploy.example.yml`](docs/github-actions-deploy.example.yml)。将它复制为 `.github/workflows/deploy.yml`（或在 GitHub 网页中创建），并确保推送令牌具有 `workflow` 权限。然后在 GitHub 仓库 Settings → Secrets and variables → Actions 中添加：
+
+- `CLOUDFLARE_API_TOKEN`：Cloudflare API Token，权限至少为 Account → Cloudflare Pages → Edit。
+- `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 账户 ID。
+- 可选变量 `SITE_URL`：正式站点地址。
+
+推送到 `main` 后会自动测试、构建并部署。
+
+## 开源与致谢
+
+模板调研对比了 GitHub 上持续维护的 AstroPaper、AstroWind、Starlight、Hugo Blox 等项目；医学垂类模板多为低星诊所预约页，不适合长期内容站点。最终采用 Astro 框架自行实现中式整合医学设计，未直接复制第三方主题代码或素材。
+
+第三方教材、指南、视频与古籍版权归原权利人所有；本站仅提供合规导航与原创摘要。代码可自由用于个人学习与非商业部署，正式公开上线前请按实际用途补充许可与作者信息。

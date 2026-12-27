@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { books, bookCategories, bookLicenseLabels } from '../../data/books';
+---
+<BaseLayout title="医学电子书" description="青囊集开放医学电子书导航：OpenStax 开放教材、OpenRN 护理教材、NCBI Bookshelf 免费参考书与公版中医经典。" active="/books/">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学电子书</span></nav>
+      <div class="page-hero-art">
+        <div>
+          <span class="kicker">Open Medical Books</span>
+          <h1 class="page-title">医学电子书<span class="accent">书房</span></h1>
+          <p class="page-lead">读经典，也要读现代教材。这里只收录开放许可、合法免费在线阅读或已进入公版的中医典籍，每本书都标明作者、语言、许可与官方入口。</p>
+          <div class="page-meta"><span class="tag tag-jade"><Icon name="book" size={14} /> {books.length} 本精选</span><span class="tag tag-gold">开放教材与公版古籍</span><span class="tag tag-muted">不托管侵权全文</span></div>
+        </div>
+        <div class="page-hero-seal" aria-hidden="true">开卷<br>有益<small>OPEN BOOKS</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="catalog-section">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="toolbar-row">
+          <label class="search-box"><Icon name="search" size={17} /><input id="catalogSearch" type="search" placeholder="搜索书名、作者、学科，例如：解剖、护理、经典" aria-label="搜索电子书" autocomplete="off" /></label>
+          <span class="result-count" id="bookCount" aria-live="polite">显示 {books.length} / {books.length} 条</span>
+        </div>
+        <div class="toolbar-row">
+          <span class="filter-label">学科分类</span>
+          <div class="filter-chips" role="group" aria-label="按学科分类筛选">
+            <button class="chip is-active" type="button" data-filter-group="category" data-filter-value="all">全部</button>
+            {bookCategories.map((category) => <button class="chip" type="button" data-filter-group="category" data-filter-value={category}>{category}</button>)}
+          </div>
+        </div>
+      </div>
+      <div class="catalog-grid books-grid" id="bookGrid">
+        {books.map((book) => (
+          <article class="book-card" id={book.id} data-category={book.category} data-search={`${book.title} ${book.englishTitle || ''} ${book.author} ${book.summary} ${book.highlights.join(' ')} ${book.category} ${book.license} ${book.language} ${book.audience}`}>
+            <div class={`book-cover palette-${book.palette}`}>
+              <div class="book-cover-top"><span>{book.category}</span><span>{book.year}</span></div>
+              <div class="book-cover-title">{book.title}{book.englishTitle && <span class="book-cover-en">{book.englishTitle}</span>}</div>
+              <div class="book-cover-seal">{book.language === '英文' ? 'OPEN' : book.language === '文言文' ? '古籍' : '开放'}</div>
+            </div>
+            <div class="book-body">
+              <div class="book-badges"><span class="tag tag-jade">{book.language}</span><span class:list={['tag', book.licenseType === 'open' ? 'tag-gold' : book.licenseType === 'public-domain' ? 'tag-cinnabar' : 'tag-muted']}>{bookLicenseLabels[book.licenseType]}</span><span class="tag tag-muted">{book.format}</span></div>
+              <h2 class="book-title">{book.title}</h2>
+              <p class="book-author">{book.author} · {book.year}</p>
+              <p class="book-summary">{book.summary}</p>
+              <ul class="book-highlights">{book.highlights.map((item) => <li><Icon name="check" size={13} /> {item}</li>)}</ul>
+              <div class="book-foot"><small>{book.license}</small><a class="book-link" href={book.url} target="_blank" rel="noopener noreferrer">官方阅读入口 <Icon name="external" size={14} /></a></div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
+      <p class="video-note"><strong>版权与阅读提示：</strong>“开放许可”教材可在其许可范围内阅读与分享；“免费在线”资源版权归原作者或出版机构，请通过官方平台阅读；“公版古籍”多含异体字或版本差异，研读时建议配合权威校勘本与专业讲解。本站不保存、不传播未经授权的现代教材全文。</p>
+    </div>
+  </section>
+  <script>
+    import { setupCatalog } from '../../scripts/catalog.js';
+    setupCatalog({ itemSelector: '#bookGrid .book-card', searchId: 'catalogSearch', countId: 'bookCount', emptyId: 'emptyState', emptyMessage: '换一个关键词或学科分类试试。' });
+  </script>
+</BaseLayout>

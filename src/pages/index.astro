@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, medicalDisclaimer } from '../data/site';
+import { books } from '../data/books';
+import { guidelines } from '../data/guidelines';
+import { videos } from '../data/videos';
+import { workCategories, works } from '../data/works';
+import { tools } from '../scripts/tools.js';
+
+const featuredBooks = ['openstax-anatomy-physiology-2e', 'openrn-nursing-fundamentals', 'ctext-huangdi-neijing']
+  .map((id) => books.find((b) => b.id === id)!)
+  .filter(Boolean);
+const featuredGuidelines = guidelines.filter((g) => g.featured).slice(0, 5);
+const featuredVideos = videos.filter((v) => v.source === 'YouTube').slice(0, 3);
+const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'hba1c', 'gcs']
+  .map((id) => tools.find((t) => t.id === id)!)
+  .filter(Boolean);
+const pillars = [
+  { href: '/books/', title: '医学电子书', en: 'Open Books', count: books.length, unit: '本', tone: 'jade', icon: 'book', desc: '开放获取教材、免费在线参考书与公版中医经典，全部指向官方或合法来源。' },
+  { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、CHA₂DS₂-VASc 等循证计算与检验换算，打开即用、数据不出浏览器。' },
+  { href: '/guidelines/', title: '医学指南', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: '跟进中国、WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南入口。' },
+  { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'amber', icon: 'play', desc: '精选医学 YouTube 频道与中文开放课程，按基础、临床、科研等方向分类。' },
+];
+const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.length, guidelines.length, videos.length];
+---
+<BaseLayout active="/">
+  <section class="home-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-kicker"><i><Icon name="spark" size={13} /></i>INTEGRATIVE MEDICINE · 个人医学知识库</span>
+        <h1 class="hero-title">承岐黄之术，<br>汇<span class="em">中西</span>之智。</h1>
+        <p class="hero-lead">这里是 {site.author.name} 的医学书房——把开放医书、循证指南、临床计算工具与医学视听资源整理成一本站得稳、查得到、用得上的个人知识站。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/books/"><Icon name="book" size={18} /> 开始探索知识库 <Icon name="arrow" size={17} /></a>
+          <a class="btn btn-outline" href="/tools/"><Icon name="tools" size={18} /> 打开临床工具</a>
+        </div>
+        <form class="hero-search" action="/search/" method="get" role="search">
+          <Icon name="search" size={19} />
+          <input type="search" name="q" placeholder="搜索电子书、指南、工具，例如：高血压、eGFR、GCS" aria-label="搜索全站" />
+          <button type="submit">搜索</button>
+        </form>
+        <div class="hero-trending"><span>试一试：</span><a href="/search/?q=高血压">高血压</a><a href="/search/?q=eGFR">eGFR</a><a href="/search/?q=糖尿病">糖尿病</a><a href="/search/?q=中医经典">中医经典</a><a href="/search/?q=心电图">心电图</a></div>
+        <div class="hero-stats" aria-label="内容数量">
+          <div class="hero-stat"><strong>{bookCount}</strong><span>本开放医书</span></div>
+          <div class="hero-stat"><strong>{toolCount}</strong><span>个临床工具</span></div>
+          <div class="hero-stat"><strong>{guidelineCount}</strong><span>部权威指南</span></div>
+          <div class="hero-stat"><strong>{videoCount}</strong><span>个视听资源</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="desk-card">
+          <div class="desk-top"><span class="desk-brand"><i></i>青囊案头 · QINGNANG DESK</span><span class="desk-mark">青囊集</span></div>
+          <div class="desk-quote">博极医源，<br><span>精勤不倦。</span></div>
+          <div class="desk-attrib">孙思邈 ·《大医精诚》</div>
+          <div class="desk-seal" aria-hidden="true">青囊<br>藏书</div>
+          <svg class="desk-pulse" viewBox="0 0 420 34" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 17h86l8-1 6-10 8 22 8-25 9 28 8-18 7 4h64l7-2 5-7 8 17 8-23 9 24 7-14 7 3h58l8-2 6-9 8 19 8-18 8 10h96" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="desk-foot"><div class="desk-pills"><span>读经典</span><span>跟指南</span><span>用工具</span><span>做科普</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 30px;">
+    <div class="container">
+      <div class="pillars">
+        {pillars.map((p) => (
+          <a class={`pillar-card tone-${p.tone}`} href={p.href}>
+            <div class="pillar-top"><span class="pillar-icon"><Icon name={p.icon} size={24} /></span><span class="pillar-count">{p.count}<small>{p.unit}</small></span></div>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+            <span class="pillar-arrow">{p.en} <Icon name="arrow" size={15} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted">
+    <div class="container">
+      <div class="filter-head">
+        <div class="section-head">
+          <span class="kicker">开放医书 · Open Books</span>
+          <h2>把经典与现代教材，<br>放进同一个<span class="accent">书房</span>。</h2>
+          <p>只收录开放许可教材、合法免费在线参考书与公版古籍，并清楚标注来源、语言和许可。</p>
+        </div>
+        <a class="link-more" href="/books/">查看全部 {bookCount} 本 <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="book-grid">
+        {featuredBooks.map((book) => (
+          <article class="book-card">
+            <div class={`book-cover palette-${book.palette}`}>
+              <div class="book-cover-top"><span>{book.category}</span><span>{book.year}</span></div>
+              <div class="book-cover-title">{book.title}{book.englishTitle && <span class="book-cover-en">{book.englishTitle}</span>}</div>
+              <div class="book-cover-seal">{book.language === '英文' ? 'OPEN' : book.language === '文言文' ? '古籍' : '开放'}</div>
+            </div>
+            <div class="book-body">
+              <div class="book-badges"><span class="tag tag-jade">{book.language}</span><span class="tag tag-gold">{book.license}</span></div>
+              <h3 class="book-title">{book.title}</h3>
+              <p class="book-author">{book.author}</p>
+              <p class="book-summary">{book.summary}</p>
+              <div class="book-foot"><small>{book.format}</small><a class="book-link" href={book.url} target="_blank" rel="noopener noreferrer">打开阅读 <Icon name="external" size={14} /></a></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-head">
+        <div class="section-head">
+          <span class="kicker">诊室案头 · Clinical Tools</span>
+          <h2>常用临床计算，<span class="accent-jade">打开就能用</span>。</h2>
+          <p>每个工具都写明公式、适用边界和文献来源。所有计算在浏览器本地完成，不记录、不上传任何健康数据。</p>
+        </div>
+        <a class="link-more" href="/tools/">全部 {toolCount} 个工具 <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="tool-grid">
+        {featuredTools.map((tool) => (
+          <a class={`tool-card tone-${tool.accent}`} href={`/tools/${tool.id}/`}>
+            <span class="tool-icon"><Icon name={tool.icon} size={23} /></span>
+            <span class="tool-copy"><span class="tool-cat">{tool.category}</span><span class="tool-name">{tool.name}</span><span class="tool-summary">{tool.summary}</span></span>
+            <span class="tool-arrow"><Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+      <div class="local-banner"><strong><Icon name="lock" size={16} /> 隐私优先</strong><span>不输入姓名、不存病史、不调用服务器。计算结果仅供医学教育与临床沟通辅助，不构成医嘱。</span><a class="link-more" href="/about/#disclaimer">查看免责声明 <Icon name="arrow" size={14} /></a></div>
+    </div>
+  </section>
+
+  <section class="section section-tinted">
+    <div class="container home-split">
+      <div class="home-panel">
+        <div class="panel-head"><div><h3>指南常读</h3><p>中国最新指南 · 国际权威共识</p></div><a class="link-more" href="/guidelines/">全部指南 <Icon name="arrow" size={15} /></a></div>
+        <div class="compact-list">
+          {featuredGuidelines.map((g, index) => (
+            <a class="compact-item" href={`/guidelines/#${g.id}`}>
+              <span class="compact-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="compact-copy"><strong>{g.title}</strong><small>{g.organization} · {g.year} · {g.access}</small></span>
+              <Icon name="arrow" size={16} />
+            </a>
+          ))}
+        </div>
+        <div class="divider-seal" style="margin-top: 18px;">中西并重 · 循证为纲</div>
+      </div>
+      <div class="home-panel dark">
+        <div class="panel-head"><div><h3>医学视听精选</h3><p>YouTube 优质频道与开放课程，按学习阶段整理</p></div><a class="link-more" href="/videos/">全部视听 <Icon name="arrow" size={15} /></a></div>
+        <div class="video-feature">
+          {featuredVideos.map((v, index) => (
+            <a class="video-row" href={v.url} target="_blank" rel="noopener noreferrer">
+              <span class="video-logo">{['解', '理', '临'][index]}</span>
+              <span><strong>{v.name}</strong><small>{v.focus.join(' · ')} · {v.language}</small></span>
+              <Icon name="external" size={17} />
+            </a>
+          ))}
+        </div>
+        <p style="margin: 20px 0 0; color: rgba(248,242,228,.52); font-size: 12.5px; line-height: 1.85;">本站不托管视频，只提供频道名称、简介和外部链接。YouTube 访问情况取决于你的网络环境。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="works-band">
+        <div>
+          <span class="kicker">个人作品 · Portfolio</span>
+          <h2>学习留下痕迹，<br>思考写成<span class="accent">作品</span>。</h2>
+          <p>临床札记、医学科普、学术研究、教学分享与数字项目，五个分类记录一位中西医结合医学学习者的成长轨迹。</p>
+          <div class="hero-actions"><a class="btn btn-cinnabar" href="/works/"><Icon name="pen" size={18} /> 进入作品集 <Icon name="arrow" size={16} /></a><a class="btn btn-outline" href="/about/">认识本站</a></div>
+        </div>
+        <div class="work-cat-cloud">
+          {workCategories.map((c) => <a class="work-cat-chip" href={`/works/?category=${c.id}`}><Icon name={c.icon} size={19} /> {c.name}<small style="margin-left:auto;color:var(--muted-soft);font-family:var(--font-mono);font-size:9px;">{works.filter((w) => w.category === c.id).length}</small></a>)}
+        </div>
+      </div>
+      <div class="home-disclaimer" style="margin-top: 22px;"><Icon name="shield" size={18} /><span><strong>医学免责声明：</strong>{medicalDisclaimer} 本站为个人学习与知识整理站点，不代表任何医疗机构立场。</span></div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { videos, videoCategories } from '../../data/videos';
+const youtubeCount = videos.filter((v) => v.source === 'YouTube').length;
+---
+<BaseLayout title="医学视听" description="青囊集医学视听精选：Osmosis、Ninja Nerd、Armando Hasudungan、Zero To Finals、Geeky Medics 等医学 YouTube 频道，以及中文开放医学课程平台。" active="/videos/">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学视听</span></nav>
+      <div class="page-hero-art">
+        <div>
+          <span class="kicker">Medical Videos & Open Courses</span>
+          <h1 class="page-title">医学视听<span class="accent">精选集</span></h1>
+          <p class="page-lead">好老师能把复杂的病理生理讲成一条清晰的线。这里按学习方向整理优质的医学 YouTube 频道与中文开放课程平台，帮助你按图索骥，而不是在海量视频里迷失。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="play" size={14} /> {youtubeCount} 个 YouTube 精选</span><span class="tag tag-jade">{videos.length - youtubeCount} 个中文开放课程平台</span><span class="tag tag-muted">仅索引公开频道 · 不搬运视频</span></div>
+        </div>
+        <div class="page-hero-seal" aria-hidden="true">博闻<br>笃行<small>VIDEOS</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="catalog-section">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="toolbar-row">
+          <label class="search-box"><Icon name="search" size={17} /><input id="videoSearch" type="search" placeholder="搜索频道名、方向或关键词，例如：病理、心电图、解剖" aria-label="搜索医学视听资源" autocomplete="off" /></label>
+          <span class="result-count" id="videoCount" aria-live="polite">显示 {videos.length} / {videos.length} 条</span>
+        </div>
+        <div class="toolbar-row">
+          <span class="filter-label">学习方向</span>
+          <div class="filter-chips" role="group" aria-label="按方向筛选">
+            <button class="chip is-active" type="button" data-filter-group="category" data-filter-value="all">全部</button>
+            {videoCategories.map((category) => <button class="chip" type="button" data-filter-group="category" data-filter-value={category}>{category}</button>)}
+          </div>
+        </div>
+      </div>
+      <div class="catalog-grid videos-grid" id="videoGrid">
+        {videos.map((video) => (
+          <article class="video-card" id={video.id} data-category={video.category} data-search={`${video.name} ${video.handle || ''} ${video.category} ${video.description} ${video.focus.join(' ')} ${video.language} ${video.level} ${video.source}`}>
+            <div class="video-head">
+              <span class={`video-avatar tone-${video.palette}`} aria-hidden="true">{video.source === 'YouTube' ? video.name.slice(0, 1) : '课'}</span>
+              <div class="video-heading">
+                <div class="video-source"><span class:list={['tag', video.source === 'YouTube' ? 'tag-cinnabar' : 'tag-jade']}>{video.source}</span><span class="tag tag-gold">{video.category}</span><span class="tag tag-muted">{video.level}</span></div>
+                <h2 class="video-name">{video.name}</h2>
+                {video.handle && <span class="video-handle">{video.handle}</span>}
+              </div>
+            </div>
+            <p class="video-desc">{video.description}</p>
+            <div class="video-focus">{video.focus.map((item) => <span>{item}</span>)}</div>
+            {video.note && <p class="video-note" style="margin-top: 14px;">{video.note}</p>}
+            <div class="video-foot"><span>{video.language} · {video.level}{video.source === 'YouTube' ? ' · 外部频道' : ' · 外部平台'}</span><a class="book-link" href={video.url} target="_blank" rel="noopener noreferrer">{video.source === 'YouTube' ? '访问 YouTube 频道' : '访问课程平台'} <Icon name="external" size={14} /></a></div>
+          </article>
+        ))}
+      </div>
+      <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配资源</strong><p id="emptyCopy">试试更短的关键词或切换学习方向。</p></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>观看提示：</strong>以上均为公开频道或开放课程平台的官方入口，本站不下载、不转存、不嵌入受版权保护的视频，频道内容与可访问性由原平台决定。医学视频用于辅助理解，具体诊疗请以最新指南、教材和临床实际为准。部分海外平台可能需要稳定网络环境。</span></div>
+    </div>
+  </section>
+  <script>
+    import { setupCatalog } from '../../scripts/catalog.js';
+    setupCatalog({ itemSelector: '#videoGrid .video-card', searchId: 'videoSearch', countId: 'videoCount', emptyId: 'emptyState', emptyMessage: '换一个频道关键词或学习方向试试。' });
+  </script>
+</BaseLayout>

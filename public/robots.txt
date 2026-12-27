@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qingnang-medical.pages.dev/sitemap-index.xml
