@@ -7,6 +7,8 @@ export function setupCatalog(config) {
   const count = config.countId ? document.getElementById(config.countId) : null;
   const empty = config.emptyId ? document.getElementById(config.emptyId) : null;
   const emptyTitle = config.emptyId ? document.getElementById('emptyTitle') : null;
+  const more = config.moreId ? document.getElementById(config.moreId) : null;
+  const pageSize = config.pageSize || 0;
   const items = Array.from(document.querySelectorAll(config.itemSelector));
   const chips = Array.from(document.querySelectorAll('[data-filter-group]'));
   const selects = (config.selects || []).map((item) => ({ element: document.getElementById(item.id), attr: item.attr }));
@@ -42,14 +44,32 @@ export function setupCatalog(config) {
     }
     return true;
   };
+  let page = 1;
   const apply = () => {
     let visible = 0;
+    let displayed = 0;
     items.forEach((item) => {
       const show = matches(item);
       item.classList.toggle('filter-hidden', !show);
-      if (show) visible += 1;
+      if (show) {
+        visible += 1;
+        const pageHidden = pageSize > 0 && visible > pageSize * page;
+        item.classList.toggle('page-hidden', pageHidden);
+        if (!pageHidden) displayed += 1;
+      } else {
+        item.classList.remove('page-hidden');
+      }
     });
-    if (count) count.innerHTML = `显示 <strong>${visible}</strong> / ${items.length} 条`;
+    if (count) {
+      count.innerHTML = pageSize > 0
+        ? `匹配 <strong>${visible}</strong> / ${items.length} 条${visible > displayed ? ` · 已展示 ${displayed} 条` : ''}`
+        : `显示 <strong>${visible}</strong> / ${items.length} 条`;
+    }
+    if (more) {
+      const remaining = pageSize > 0 ? Math.max(0, visible - pageSize * page) : 0;
+      more.hidden = remaining === 0;
+      more.textContent = remaining > 0 ? `加载更多（还有 ${remaining} 条）` : '';
+    }
     if (empty) {
       empty.hidden = visible !== 0;
       if (emptyTitle && visible === 0) {
@@ -66,7 +86,10 @@ export function setupCatalog(config) {
     }
   };
 
-  search?.addEventListener('input', apply);
+  search?.addEventListener('input', () => {
+    page = 1;
+    apply();
+  });
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const group = chip.dataset.filterGroup;
@@ -79,10 +102,18 @@ export function setupCatalog(config) {
         const query = params.toString();
         window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
       }
+      page = 1;
       apply();
     });
   });
-  selects.forEach(({ element }) => element?.addEventListener('change', apply));
+  selects.forEach(({ element }) => element?.addEventListener('change', () => {
+    page = 1;
+    apply();
+  }));
+  more?.addEventListener('click', () => {
+    page += 1;
+    apply();
+  });
   apply();
 }
 

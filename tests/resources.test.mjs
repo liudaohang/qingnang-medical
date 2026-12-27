@@ -6,15 +6,15 @@ import { videos, videoCategories } from '../src/data/videos.ts';
 import { works, workCategories } from '../src/data/works.ts';
 
 test('图书总数与古籍来源分层正确', () => {
-  assert.equal(books.length, 281);
+  assert.equal(books.length, 1105);
   assert.equal(books.filter((book) => !book.shelf).length, 10);
   assert.equal(books.filter((book) => book.shelf === '通行读本').length, 4);
   assert.equal(books.filter((book) => book.shelf === '书格影印').length, 37);
-  assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 230);
-  assert.equal(books.filter((book) => book.category === '中医经典').length, 49);
-  assert.equal(books.filter((book) => book.category === '临证各科').length, 177);
-  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 28);
-  assert.equal(books.filter((book) => book.category === '医史与人文').length, 17);
+  assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 1054);
+  assert.equal(books.filter((book) => book.category === '中医经典').length, 148);
+  assert.equal(books.filter((book) => book.category === '临证各科').length, 809);
+  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 88);
+  assert.equal(books.filter((book) => book.category === '医史与人文').length, 50);
   assert.equal(books.filter((book) => book.sourceLabel === '书格 Shuge').length, 37);
   assert.equal(books.filter((book) => book.id.startsWith('zysj-')).length, 225);
 });
@@ -56,8 +56,31 @@ test('书格与海外馆藏条目来自明确机构且链接域名正确', () =>
   assert.equal(overseas.filter((book) => book.sourceLabel === '美国国会图书馆').length, 2);
   assert.equal(overseas.filter((book) => book.sourceLabel === 'Wellcome Collection').length, 2);
   assert.equal(overseas.filter((book) => book.sourceLabel === '哈佛大学图书馆').length, 1);
+  assert.equal(overseas.filter((book) => book.sourceLabel === '早稻田大学图书馆').length, 968);
+  assert.equal(overseas.filter((book) => book.sourceLabel === '柏林国立图书馆').length, 81);
   const wellcome = overseas.filter((book) => book.sourceLabel === 'Wellcome Collection');
   assert.ok(wellcome.every((book) => book.format.includes('单页') && book.summary.includes('并非全本')));
+});
+
+test('早稻田大学新增医学古籍为公版馆藏且不重复', () => {
+  const waseda = books.filter((book) => book.id.startsWith('waseda-'));
+  assert.equal(waseda.length, 824);
+  assert.ok(waseda.every((book) => book.sourceLabel === '早稻田大学图书馆'));
+  assert.ok(waseda.every((book) => book.shelf === '海外馆藏'));
+  assert.ok(waseda.every((book) => /^https:\/\/waseda\.primo\.exlibrisgroup\.com\/discovery\/fulldisplay\?docid=alma\d+&context=L&vid=81SOKEI_WUNI:WINE$/.test(book.url)));
+  assert.ok(waseda.every((book) => book.language === '日文/汉文'));
+  assert.ok(waseda.every((book) => ['free-read', 'public-domain'].includes(book.licenseType)));
+  assert.ok(waseda.every((book) => Array.isArray(book.keywords) && book.keywords.length >= 3));
+  assert.ok(waseda.every((book) => book.highlights.length === 3));
+  assert.ok(waseda.every((book) => book.format.startsWith('数字影像') || book.format.startsWith('馆藏记录')));
+  assert.equal(new Set(waseda.map((book) => book.id)).size, waseda.length);
+  assert.equal(new Set(waseda.map((book) => book.url)).size, waseda.length);
+  assert.equal(new Set(waseda.map((book) => book.title)).size, waseda.length);
+  assert.ok(waseda.some((book) => book.title.includes('医籍考')));
+  assert.ok(waseda.some((book) => book.title.includes('药方选')));
+  assert.ok(waseda.some((book) => book.format.startsWith('馆藏记录')));
+  // 1931 年及以后的现代版权书不纳入电子书库。
+  assert.ok(!waseda.some((book) => /黄帝内经素问译释|金匮要略语释|汉方概论/.test(book.title)));
 });
 
 test('中医世家新增医籍直链原始图书馆并按目录分类正确', () => {

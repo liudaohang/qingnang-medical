@@ -325,6 +325,8 @@ code { font-family: var(--font-mono); }
 .empty-state strong { display: block; font-family: var(--font-serif); font-size: 23px; color: var(--ink); margin-bottom: 6px; }
 .empty-state p { margin: 0; font-size: 13.5px; }
 .filter-hidden { display: none !important; }
+.page-hidden { display: none !important; }
+.load-more { display: block; margin: 28px auto 0; }
 
 /* Video cards */
 .video-card { display: flex; flex-direction: column; padding: 25px 25px 21px; border-radius: 23px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); transition: transform .22s var(--ease), box-shadow .22s; }

@@ -1,5 +1,6 @@
 import { shugeBooks } from './shuge-books.ts';
 import { zysjBooks } from './zysj-books.ts';
+import { wasedaBooks } from './waseda-books.ts';
 
 export type BookCategory =
   | '基础医学'
@@ -18,7 +19,7 @@ export interface Book {
   englishTitle?: string;
   author: string;
   year: string;
-  language: '中文' | '英文' | '中英对照' | '文言文' | '德文';
+  language: '中文' | '英文' | '中英对照' | '文言文' | '日文/汉文' | '德文';
   category: BookCategory;
   license: string;
   licenseType: 'open' | 'free-read' | 'public-domain';
@@ -35,6 +36,8 @@ export interface Book {
   coverMark?: string;
   /** 封面上的短标题，避免长版本名在窄卡片上出现孤字换行 */
   coverTitle?: string;
+  /** 由馆藏主题、题名与分类提取的检索关联词（不直接显示在卡片上） */
+  keywords?: string[];
 }
 
 /**
@@ -548,7 +551,7 @@ const foundationalBooks: Book[] = [
   },
 ];
 
-export const books: Book[] = [...foundationalBooks, ...shugeBooks, ...zysjBooks];
+export const books: Book[] = [...foundationalBooks, ...shugeBooks, ...zysjBooks, ...wasedaBooks];
 
 export const bookCategories: BookCategory[] = [
   '中医经典',

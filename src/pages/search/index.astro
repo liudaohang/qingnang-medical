@@ -8,7 +8,7 @@ import { works, workCategories } from '../../data/works';
 import { tools } from '../../scripts/tools.js';
 
 const index = [
-  ...books.map((b) => ({ type: 'book', typeLabel: '医学电子书', title: b.title, description: b.summary, url: `/books/#${b.id}`, meta: `${b.category} · ${b.language} · ${b.license}`, text: `${b.title} ${b.englishTitle || ''} ${b.author} ${b.summary} ${b.highlights.join(' ')} ${b.category} ${b.language} ${b.license} ${b.audience}` })),
+  ...books.map((b) => ({ type: 'book', typeLabel: '医学电子书', title: b.title, description: b.summary, url: `/books/#${b.id}`, meta: `${b.category} · ${b.language} · ${b.license}`, text: `${b.title} ${b.englishTitle || ''} ${b.author} ${b.summary} ${b.highlights.join(' ')} ${(b.keywords || []).join(' ')} ${b.category} ${b.language} ${b.license} ${b.audience}` })),
   ...guidelines.map((g) => ({ type: 'guideline', typeLabel: '医学指南', title: g.title, description: g.summary, url: `/guidelines/#${g.id}`, meta: `${g.region} · ${g.organization} · ${g.year} · ${g.specialty}`, text: `${g.title} ${g.issuer} ${g.organization} ${g.summary} ${g.keywords.join(' ')} ${g.specialty} ${g.region} ${g.year} ${g.access}` })),
   ...tools.map((t) => ({ type: 'tool', typeLabel: '医学工具', title: t.name, description: t.summary, url: `/tools/${t.id}/`, meta: `${t.category} · ${t.shortName}`, text: `${t.name} ${t.shortName} ${t.category} ${t.summary} ${t.keywords.join(' ')} ${t.evidence}` })),
   ...videos.map((v) => ({ type: 'video', typeLabel: '医学视听', title: v.name, description: v.description, url: `/videos/#${v.id}`, meta: `${v.source} · ${v.category} · ${v.language}`, text: `${v.name} ${v.handle || ''} ${v.category} ${v.description} ${v.focus.join(' ')} ${v.language} ${v.level} ${v.source}` })),
