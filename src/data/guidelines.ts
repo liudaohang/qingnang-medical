@@ -10,7 +10,7 @@ export type GuidelineSpecialty =
   | '中西医结合'
   | '全科与预防'
   | '肿瘤';
-export type GuidelineAccess = '期刊全文' | 'DOI 入口' | '官方全文' | '官方指南库' | '官方订购页';
+export type GuidelineAccess = '期刊全文' | 'DOI 入口' | '官方全文' | '官方指南库' | '免费全文';
 
 export interface Guideline {
   id: string;

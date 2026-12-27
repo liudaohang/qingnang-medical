@@ -205,13 +205,16 @@ test('早期海外馆藏条目直链原始图书馆并按学科分类正确', ()
 });
 
 test('指南、视听与作品目录保持完整', () => {
-  assert.equal(guidelines.length, 48);
-  assert.equal(guidelines.filter((item) => item.region === '中国').length, 28);
+  assert.equal(guidelines.length, 38);
+  assert.equal(guidelines.filter((item) => item.region === '中国').length, 18);
   assert.equal(guidelines.filter((item) => item.specialty === '中西医结合').length, 2);
-  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤').length, 25);
-  assert.equal(guidelines.filter((item) => item.organization === 'CSCO').length, 18);
-  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤' && /2025|2026/.test(item.year)).length, 25);
-  assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => item.url.startsWith('https://')));
+  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤').length, 15);
+  assert.equal(guidelines.filter((item) => item.organization === 'CSCO').length, 9);
+  assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => item.access === '免费全文'));
+  assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => /^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC\d+\/$/.test(item.url)));
+  assert.ok(guidelines.every((item) => item.access !== '官方订购页'));
+  assert.ok(guidelines.every((item) => !/(pmphmall|onlineshowproductinfo|jd\.com|dangdang\.com|tmall\.com|taobao\.com)/i.test(item.url)));
+  assert.ok(guidelines.every((item) => !/(购买|预订|预定|订购|预购|商城|商品)/.test(JSON.stringify(item))));
   assert.ok(guidelines.every((item) => guidelineSpecialties.includes(item.specialty) && item.url.startsWith('http')));
   assert.equal(videos.length, 21);
   const videoCategoryCounts = Object.fromEntries(videoCategories.map((category) => [

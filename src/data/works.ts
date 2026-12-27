@@ -96,13 +96,13 @@ export const works: WorkItem[] = [
   },
   {
     slug: 'qingnang-oncology-guidelines-index',
-    title: '青囊传承 · 2025–2026 肿瘤指南与共识索引',
+    title: '青囊传承 · 肿瘤指南与免费全文索引',
     category: 'digital',
     type: '医学指南索引',
     date: '2026-12-28',
     status: '持续更新',
     summary:
-      '面向肿瘤科医生与医学学习者的指南导航，重点整理中国临床肿瘤学会（CSCO）2025版与2026版指南，并纳入ASCO、ESMO、NCCN及中文肿瘤共识。',
+      '面向肿瘤科医生与医学学习者的指南导航，重点整理中国临床肿瘤学会（CSCO）官方专家可在 PMC 免费阅读的英文全文与更新解读，并纳入 ASCO、ESMO、NCCN 及中文肿瘤共识；CSCO 条目均为公开阅读入口。',
     tags: ['CSCO', '肿瘤指南', '指南共识', 'ASCO', 'ESMO', 'NCCN'],
     link: '/guidelines/',
     featured: true,
