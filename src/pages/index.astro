@@ -23,6 +23,8 @@ const pillars = [
   { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'amber', icon: 'play', desc: '精选医学 YouTube 频道与中文开放课程，按基础、临床、科研等方向分类。' },
 ];
 const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.length, guidelines.length, videos.length];
+const shugeCount = books.filter((book) => book.sourceLabel === '书格 Shuge').length;
+const overseasCount = books.filter((book) => book.shelf === '海外馆藏').length;
 ---
 <BaseLayout active="/">
   <section class="home-hero">
@@ -104,7 +106,7 @@ const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.
           </article>
         ))}
       </div>
-      <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 新增 · 中医古籍数字馆</strong><span>书格 7 部高清影印善本 + 海外图书馆 5 项中医经典馆藏，每项均附版本介绍、馆藏机构和直达原平台的链接。</span><a class="link-more" href="/books/">进入医学电子书书房 <Icon name="arrow" size={15} /></a></div>
+      <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 新增 · 中医古籍数字馆</strong><span>现已收录书格 {shugeCount} 部高清影印医籍，以及海外图书馆 {overseasCount} 项中医经典馆藏。从伤寒、内经、温病到本草图谱、方书、食疗、医史法医，每项均附版本介绍、馆藏机构或原平台直达链接。</span><a class="link-more" href="/books/">进入医学电子书书房 <Icon name="arrow" size={15} /></a></div>
     </div>
   </section>
 

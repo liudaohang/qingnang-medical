@@ -6,12 +6,16 @@ import { videos, videoCategories } from '../src/data/videos.ts';
 import { works, workCategories } from '../src/data/works.ts';
 
 test('图书总数与古籍来源分层正确', () => {
-  assert.equal(books.length, 26);
+  assert.equal(books.length, 56);
   assert.equal(books.filter((book) => !book.shelf).length, 10);
   assert.equal(books.filter((book) => book.shelf === '通行读本').length, 4);
-  assert.equal(books.filter((book) => book.shelf === '书格影印').length, 7);
+  assert.equal(books.filter((book) => book.shelf === '书格影印').length, 37);
   assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 5);
-  assert.equal(books.filter((book) => book.category === '中医经典').length, 16);
+  assert.equal(books.filter((book) => book.category === '中医经典').length, 14);
+  assert.equal(books.filter((book) => book.category === '临证各科').length, 9);
+  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 16);
+  assert.equal(books.filter((book) => book.category === '医史与人文').length, 7);
+  assert.equal(books.filter((book) => book.sourceLabel === '书格 Shuge').length, 37);
 });
 
 test('全部图书字段完整、ID 唯一且为 https 链接', () => {
@@ -30,6 +34,15 @@ test('书格与海外馆藏条目来自明确机构且链接域名正确', () =>
   const shuge = books.filter((book) => book.shelf === '书格影印');
   assert.ok(shuge.every((book) => book.sourceLabel === '书格 Shuge'));
   assert.ok(shuge.every((book) => /^https:\/\/(www|old)\.shuge\.org\//.test(book.url)));
+  assert.equal(new Set(shuge.map((book) => book.title)).size, shuge.length, '同一书格古籍不得重复收录');
+  // 新增书格条目必须使用当前 www.shuge.org 的 /view/ 详情页。
+  const currentShuge = shuge.filter((book) => book.id !== 'shuge-ben-cao-gang-mu'
+    && book.id !== 'shuge-huangdi-neijing-suwen'
+    && book.id !== 'shuge-xin-kan-ling-shu'
+    && book.id !== 'shuge-he-jia-shi-shang-han-lun'
+    && book.id !== 'shuge-bei-ji-qian-jin-yao-fang');
+  assert.equal(currentShuge.length, 32);
+  assert.ok(currentShuge.every((book) => /^https:\/\/www\.shuge\.org\/view\/[a-z0-9_]+\/$/.test(book.url)));
   const overseas = books.filter((book) => book.shelf === '海外馆藏');
   const hosts = new Set(overseas.map((book) => new URL(book.url).hostname));
   assert.deepEqual([...hosts].sort(), ['id.lib.harvard.edu', 'wellcomecollection.org', 'www.loc.gov']);

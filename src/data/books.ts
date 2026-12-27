@@ -1,4 +1,14 @@
-export type BookCategory = '基础医学' | '临床与护理' | '药理与用药' | '中医经典' | '综合参考';
+import { shugeBooks } from './shuge-books.ts';
+
+export type BookCategory =
+  | '基础医学'
+  | '临床与护理'
+  | '药理与用药'
+  | '中医经典'
+  | '临证各科'
+  | '本草与食疗'
+  | '医史与人文'
+  | '综合参考';
 export type BookShelf = '通行读本' | '书格影印' | '海外馆藏';
 
 export interface Book {
@@ -7,7 +17,7 @@ export interface Book {
   englishTitle?: string;
   author: string;
   year: string;
-  language: '中文' | '英文' | '中英对照' | '文言文';
+  language: '中文' | '英文' | '中英对照' | '文言文' | '德文';
   category: BookCategory;
   license: string;
   licenseType: 'open' | 'free-read' | 'public-domain';
@@ -30,7 +40,7 @@ export interface Book {
  * 仅索引可合法公开阅读的开放教材、免费在线参考书与公版古籍。
  * 不托管未经授权的现代教材全文或 PDF。
  */
-export const books: Book[] = [
+const foundationalBooks: Book[] = [
   {
     id: 'openstax-anatomy-physiology-2e',
     title: '解剖学与生理学（第 2 版）',
@@ -268,7 +278,7 @@ export const books: Book[] = [
     author: '佚名 · 传世药物学经典',
     year: '约成书于东汉',
     language: '文言文',
-    category: '中医经典',
+    category: '本草与食疗',
     license: '公版古籍',
     licenseType: 'public-domain',
     format: '中国哲学书电子化计划在线全文',
@@ -288,7 +298,7 @@ export const books: Book[] = [
     author: '明·李时珍 撰',
     year: '1596（明万历二十四年）',
     language: '文言文',
-    category: '中医经典',
+    category: '本草与食疗',
     license: '公版古籍 · 书格影印',
     licenseType: 'public-domain',
     format: '高清影印本 · 书格页面提供下载入口',
@@ -368,18 +378,18 @@ export const books: Book[] = [
   },
   {
     id: 'shuge-mai-jing',
-    title: '脉经（明吴勉学翻宋刻本）',
-    author: '西晋·王叔和 撰；明·吴勉学 翻刻',
-    year: '1601（明万历二十九年）',
+    title: '脉经（明翻刻宋何大任本）',
+    author: '西晋·王叔和 撰',
+    year: '明代翻刻本',
     language: '文言文',
     category: '中医经典',
     license: '公版古籍 · 书格影印',
     licenseType: 'public-domain',
     format: '高清影印本 · 书格页面提供下载入口',
-    url: 'https://old.shuge.org/ebook/mai-jing/',
+    url: 'https://www.shuge.org/view/mai_jing/',
     summary:
-      '《脉经》为西晋王叔和所撰、现存最早的脉学专著，共十卷九十八篇，系统整理二十四脉，并联系脏腑、经络、病证、治则与预后。书格所收为明万历二十九年新安吴勉学翻刻宋本，前有林亿、王叔和序。',
-    highlights: ['现存最早的脉学专著', '十卷九十八篇、二十四脉体系', '明万历二十九年吴勉学翻宋刻本'],
+      '《脉经》为西晋王叔和所撰、现存最早的脉学专著，共十卷九十八篇，系统整理二十四脉，并选录《内经》《难经》《伤寒论》《金匮要略》及扁鹊、华佗等脉学论述，联系脏腑、经络、病证、治则与预后。书格收录明代翻刻宋嘉定时期何大任本，属现存重要版本系统。',
+    highlights: ['现存最早的脉学专著', '十卷九十八篇、二十四脉体系', '明代翻刻宋嘉定何大任本'],
     audience: '中医诊断学、脉学与经典文献学习者',
     palette: 'violet',
     shelf: '书格影印',
@@ -393,7 +403,7 @@ export const books: Book[] = [
     author: '唐·孙思邈 著；宋·林亿等 校正',
     year: '清光绪四年（1878）黄学熙刊本',
     language: '文言文',
-    category: '中医经典',
+    category: '临证各科',
     license: '公版古籍 · 书格影印',
     licenseType: 'public-domain',
     format: '高清影印本 · 书格页面提供下载入口',
@@ -436,7 +446,7 @@ export const books: Book[] = [
     author: '明·李时珍 撰',
     year: '1784（清乾隆四十九年）',
     language: '文言文',
-    category: '中医经典',
+    category: '本草与食疗',
     license: '公版古籍 · 美国国会图书馆',
     licenseType: 'public-domain',
     format: '数字馆藏 · 在线浏览',
@@ -457,7 +467,7 @@ export const books: Book[] = [
     author: '明·倪朱谟 选集；沈琯 校',
     year: '1645（清顺治二年）',
     language: '文言文',
-    category: '中医经典',
+    category: '本草与食疗',
     license: '公版古籍 · 美国国会图书馆',
     licenseType: 'public-domain',
     format: '数字馆藏 · 在线浏览',
@@ -478,7 +488,7 @@ export const books: Book[] = [
     author: '明·李时珍 撰；胡承龙 刊',
     year: '1590（明万历十八年）',
     language: '文言文',
-    category: '中医经典',
+    category: '本草与食疗',
     license: '公共领域标记 · Wellcome Collection',
     licenseType: 'public-domain',
     format: '单页木刻书影 · 在线高清图像',
@@ -499,7 +509,7 @@ export const books: Book[] = [
     author: '明·李时珍 撰；李建元 绘',
     year: '1590（明万历十八年）金陵初刻本',
     language: '文言文',
-    category: '中医经典',
+    category: '本草与食疗',
     license: '公共领域标记 · Wellcome Collection',
     licenseType: 'public-domain',
     format: '单页木刻插图 · 在线高清图像',
@@ -537,7 +547,18 @@ export const books: Book[] = [
   },
 ];
 
-export const bookCategories: BookCategory[] = ['基础医学', '临床与护理', '药理与用药', '中医经典', '综合参考'];
+export const books: Book[] = [...foundationalBooks, ...shugeBooks];
+
+export const bookCategories: BookCategory[] = [
+  '中医经典',
+  '临证各科',
+  '本草与食疗',
+  '医史与人文',
+  '基础医学',
+  '临床与护理',
+  '药理与用药',
+  '综合参考',
+];
 
 export const bookLicenseLabels: Record<Book['licenseType'], string> = {
   open: '开放许可',

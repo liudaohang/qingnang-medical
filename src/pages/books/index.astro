@@ -8,7 +8,7 @@ const shugeCount = books.filter((book) => book.shelf === '书格影印').length;
 const overseasCount = books.filter((book) => book.shelf === '海外馆藏').length;
 const linkLabel = (book: Book) => book.shelf === '海外馆藏' ? '查看馆藏原文' : book.shelf === '书格影印' ? '前往书格查看' : '官方阅读入口';
 ---
-<BaseLayout title="医学电子书" description="青囊集医学电子书书房：OpenStax、OpenRN、NCBI Bookshelf 开放教材，以及书格高清影印中医善本、美国国会图书馆、Wellcome Collection 与哈佛燕京图书馆的中医古籍数字馆藏。" active="/books/">
+<BaseLayout title="医学电子书" description="青囊集医学电子书书房：现代开放医学教材，以及书格 37 部高清影印中医医籍与美国国会图书馆、Wellcome Collection、哈佛燕京图书馆的中医古籍数字馆藏。" active="/books/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学电子书</span></nav>
@@ -47,7 +47,7 @@ const linkLabel = (book: Book) => book.shelf === '海外馆藏' ? '查看馆藏�
           </div>
         </div>
       </div>
-      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 新增 · 中医古籍数字馆</strong><span>书格 7 部高清影印善本（《本草纲目》金陵初刻本、《黄帝内经素问》《灵枢》、《伤寒论》古钞本、《脉经》《备急千金要方》《御纂医宗金鉴》），以及海外图书馆 {overseasCount} 项数字馆藏。可使用上方“古籍来源”筛选。</span></div>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 新增 · 中医古籍数字馆</strong><span>书格 {shugeCount} 部高清影印医籍，涵盖伤寒内经、温病、临证方书、针灸急救、本草食疗与图谱、医史法医；另有海外图书馆 {overseasCount} 项数字馆藏。全部附版本介绍与原文链接，可按上方“古籍来源”和“学科分类”组合筛选。</span></div>
       <div class="catalog-grid books-grid" id="bookGrid">
         {books.map((book) => (
           <article class="book-card" id={book.id} data-category={book.category} data-shelf={book.shelf || ''} data-search={`${book.title} ${book.englishTitle || ''} ${book.author} ${book.year} ${book.summary} ${book.highlights.join(' ')} ${book.category} ${book.license} ${book.language} ${book.audience} ${book.sourceLabel || ''} ${book.shelf || ''}`}>
