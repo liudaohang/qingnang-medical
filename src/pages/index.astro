@@ -17,7 +17,7 @@ const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'h
   .map((id) => tools.find((t) => t.id === id)!)
   .filter(Boolean);
 const pillars = [
-  { href: '/books/', title: '医学电子书', en: 'Open Books', count: books.length, unit: '本', tone: 'jade', icon: 'book', desc: '开放获取教材、免费在线参考书与公版中医经典，全部指向官方或合法来源。' },
+  { href: '/books/', title: '医学电子书', en: 'Open Books', count: books.length, unit: '本', tone: 'jade', icon: 'book', desc: '开放教材、公版通行读本，新增书格高清影印中医善本与海外图书馆数字馆藏。' },
   { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、CHA₂DS₂-VASc 等循证计算与检验换算，打开即用、数据不出浏览器。' },
   { href: '/guidelines/', title: '医学指南', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: '跟进中国、WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南入口。' },
   { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'amber', icon: 'play', desc: '精选医学 YouTube 频道与中文开放课程，按基础、临床、科研等方向分类。' },
@@ -42,7 +42,7 @@ const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.
         </form>
         <div class="hero-trending"><span>试一试：</span><a href="/search/?q=高血压">高血压</a><a href="/search/?q=eGFR">eGFR</a><a href="/search/?q=糖尿病">糖尿病</a><a href="/search/?q=中医经典">中医经典</a><a href="/search/?q=心电图">心电图</a></div>
         <div class="hero-stats" aria-label="内容数量">
-          <div class="hero-stat"><strong>{bookCount}</strong><span>本开放医书</span></div>
+          <div class="hero-stat"><strong>{bookCount}</strong><span>部医学图书</span></div>
           <div class="hero-stat"><strong>{toolCount}</strong><span>个临床工具</span></div>
           <div class="hero-stat"><strong>{guidelineCount}</strong><span>部权威指南</span></div>
           <div class="hero-stat"><strong>{videoCount}</strong><span>个视听资源</span></div>
@@ -82,7 +82,7 @@ const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.
         <div class="section-head">
           <span class="kicker">开放医书 · Open Books</span>
           <h2>把经典与现代教材，<br>放进同一个<span class="accent">书房</span>。</h2>
-          <p>只收录开放许可教材、合法免费在线参考书与公版古籍，并清楚标注来源、语言和许可。</p>
+          <p>从现代开放教材到中医善本：新增书格高清影印古籍，以及美国国会图书馆、Wellcome Collection、哈佛燕京图书馆公开的中医经典数字馆藏。</p>
         </div>
         <a class="link-more" href="/books/">查看全部 {bookCount} 本 <Icon name="arrow" size={16} /></a>
       </div>
@@ -91,7 +91,7 @@ const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.
           <article class="book-card">
             <div class={`book-cover palette-${book.palette}`}>
               <div class="book-cover-top"><span>{book.category}</span><span>{book.year}</span></div>
-              <div class="book-cover-title">{book.title}{book.englishTitle && <span class="book-cover-en">{book.englishTitle}</span>}</div>
+              <div class="book-cover-title">{book.coverTitle || book.title}{book.englishTitle && <span class="book-cover-en">{book.englishTitle}</span>}</div>
               <div class="book-cover-seal">{book.language === '英文' ? 'OPEN' : book.language === '文言文' ? '古籍' : '开放'}</div>
             </div>
             <div class="book-body">
@@ -104,6 +104,7 @@ const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.
           </article>
         ))}
       </div>
+      <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 新增 · 中医古籍数字馆</strong><span>书格 7 部高清影印善本 + 海外图书馆 5 项中医经典馆藏，每项均附版本介绍、馆藏机构和直达原平台的链接。</span><a class="link-more" href="/books/">进入医学电子书书房 <Icon name="arrow" size={15} /></a></div>
     </div>
   </section>
 

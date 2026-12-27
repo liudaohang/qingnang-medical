@@ -228,6 +228,8 @@ code { font-family: var(--font-mono); }
 .tool-card:hover .tool-arrow { color: var(--cinnabar); transform: translateX(3px); }
 .local-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; padding: 15px 20px; border-radius: 16px; background: rgba(225, 240, 232, 0.65); border: 1px solid #c5ded1; color: #285846; font-size: 12.8px; }
 .local-banner strong { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.rare-banner { margin-top: 0; margin-bottom: 24px; background: rgba(247, 232, 203, 0.62); border-color: #e1cda5; color: #725319; }
+.rare-banner strong { color: #7d3f22; }
 
 /* Guidelines */
 .guideline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
