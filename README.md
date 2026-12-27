@@ -153,6 +153,7 @@ npx wrangler pages deploy dist --project-name qingnang-medical
 
 - 在 Cloudflare Pages 项目 → Custom domains 中添加 `www.qncc.net`。
 - 若 `qncc.net` 托管在 Cloudflare，按提示添加 DNS 记录即可；若域名/DNS 在外部注册商，请在注册商处把 `www` 设为 CNAME，指向 `qingnang-medical.pages.dev`，并等待证书签发。
+- `www.qncc.net` 已接入 Cloudflare Pages 并启用 HTTPS；裸域 `qncc.net` 通过西部数码免费 URL 转发指向 `https://www.qncc.net`（HTTP 301）。西部数码免费转发不提供裸域 HTTPS，因此对外入口以 `https://www.qncc.net/` 为准。
 - 站点默认将 canonical、OG、sitemap 与 robots 指向 `https://www.qncc.net`，因此自定义域名生效后再对外发布这个地址；`qingnang-medical.pages.dev` 仅作为当前部署与回退入口。
 - 上线后可用以下命令核对 DNS、canonical 与 sitemap：
 
