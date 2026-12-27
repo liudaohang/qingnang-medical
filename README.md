@@ -11,7 +11,7 @@
 - **GitHub 仓库**：<https://github.com/liudaohang/qingnang-medical>
 - **Cloudflare Pages 项目**：`qingnang-medical`（Direct Upload，由 Wrangler 部署）
 
-当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、一级目录与馆藏机构统计校订，并继续完成移动端优先改版和内容扩充：新增湖南药事服务网 234 条、肿瘤界 72 条近三年完整中文指南与共识全文、CSCO 官方期刊 PMC 英文全文与更新、8 部西医开放教材、2 部通行古籍、2 个营养与衰弱工具和 3 个数字项目；医学视听收紧为 3 门全免费公开课程，已移除 18 门带付费认证项目的课程（含学堂在线 3 门）；同时新增“规培资源”一级目录，按培训内容和操作视频整理 28 项官方公开资源。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
+当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、一级目录与馆藏机构统计校订，并继续完成移动端优先改版和内容扩充：新增湖南药事服务网 234 条、肿瘤界 72 条近三年完整中文指南与共识全文、CSCO 官方期刊 PMC 英文全文与更新、8 部西医开放教材、2 部通行古籍、2 个营养与衰弱工具和 3 个数字项目；医学视听收紧为 3 门全免费公开课程，已移除 18 门带付费认证项目的课程（含学堂在线 3 门）；同时新增“规培资源”一级目录，按培训内容和操作视频整理 58 项官方公开资源，其中新增桂林医科大学临床基本技能操作系列 30 个公开视频。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
 
 ## 界面预览
 
@@ -21,7 +21,7 @@
 | --- | --- |
 | ![首页](docs/screenshots/home-hero.png) | ![eGFR 工具](docs/screenshots/tool-egfr.png) |
 
-更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`guidelines-hnys.png`、`guidelines-zhongliujie.png`、`guidelines-oncology.png`、`guidelines-csco.png`、`tools.png`、`tools-oncology.png`、`tools-nutrition.png`、`videos.png`、`videos-tcm.png`、`residency.png`、`residency-videos.png`、`residency-downloads.png`、`home-directories.png`、`home-videos.png`、`works.png`、`search.png`、`home-tablet-portrait.png`、`mobile-home.png`、`mobile-menu.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`、`mobile-residency.png`、`mobile-videos.png`、`mobile-books.png`、`mobile-guidelines.png`、`mobile-guidelines-hnys.png`、`mobile-guidelines-zhongliujie.png`。手机端展示 960px 全屏导航与 390×844 视口下的阅读效果。
+更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`guidelines-hnys.png`、`guidelines-zhongliujie.png`、`guidelines-oncology.png`、`guidelines-csco.png`、`tools.png`、`tools-oncology.png`、`tools-nutrition.png`、`videos.png`、`videos-tcm.png`、`residency.png`、`residency-glmu.png`、`residency-videos.png`、`residency-downloads.png`、`home-directories.png`、`home-videos.png`、`works.png`、`search.png`、`home-tablet-portrait.png`、`mobile-home.png`、`mobile-menu.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`、`mobile-residency.png`、`mobile-videos.png`、`mobile-books.png`、`mobile-guidelines.png`、`mobile-guidelines-hnys.png`、`mobile-guidelines-zhongliujie.png`。手机端展示 960px 全屏导航与 390×844 视口下的阅读效果。
 
 ## 内容规模
 
@@ -60,7 +60,7 @@
   - MNA-SF 微型营养评估简表、FRAIL 衰弱量表。
 - **344 部指南与共识**：中国 323 部、国际 21 部，肿瘤方向 123 部，覆盖心血管、内分泌与代谢、肾脏、呼吸、神经、精神心理、消化、感染、风湿免疫、血液、骨科、泌尿、外科、麻醉与重症、妇产科、儿科、皮肤、眼科、耳鼻喉、药学、中西医结合、全科与预防等 23 个专科方向。包括 CSCO 官方期刊 PMC 英文全文或更新 9 条，以及两条来源可核验的中文全文集合：肿瘤界 72 条、湖南药事服务网 234 条；中文全文共 306 条，均逐条链接至来源全文页并标注期刊。湖南药事服务网部分从“指南•规范•共识”栏目第 1–61 页逐篇核验，只纳入近三年标题明确为指南或共识且载有完整 PDF 或完整正文的条目；旧版、指南解读、精简版、多指南合集、法规及与现有目录重复的条目均不纳入。另纳入 ASCO、ESMO、NCCN 以及常见恶性肿瘤联合筛查、HER-2低/超低表达乳腺癌中文共识。全部条目均为公开阅读入口，不加入商城或付费页面。
 - **3 门全免费医学视听课程**：全部来自中国大学MOOC，为南京医科大学《外科学总论》《护理学基础01》和南京中医药大学《伤寒论》。只保留课程本身可完整免费学习、且课程页面没有付费认证或付费升级项目的课程；已剔除全部学堂在线课程（均有付费认证），以及其他 15 门带付费认证项目的课程。原有 YouTube 频道已全部移除。
-- **28 项规培资源**：培训内容 13 项、操作视频 15 个，分为“培训内容 / 操作视频”二级目录。培训内容包含国家卫生健康委住培管理办法与招收考核办法、中国医师协会 2022 年版内容与标准/基地标准/教学活动指南、全科教学查房与教学门诊规范、住培基地临床技能培训中心工作指南、国家中医药管理局中医医师规范化培训实施办法与 2023 版培训标准，以及协和医院、华西医院公开培训视频；操作视频全部来自人民卫生出版社电子音像出版社官方账号，涵盖心肺复苏、除颤、拆线换药、导尿、腰椎穿刺、胸腔穿刺、清创缝合、全身体格检查和耳鼻咽喉专科操作。9 项政策、标准与教学资料中 7 项提供 PDF 或 Word 下载，其余可在线阅读；全部资源均为中文，可在国内直接访问。
+- **58 项规培资源**：培训内容 13 项、操作视频 45 个，分为“培训内容 / 操作视频”二级目录。培训内容包含国家卫生健康委住培管理办法与招收考核办法、中国医师协会 2022 年版内容与标准/基地标准/教学活动指南、全科教学查房与教学门诊规范、住培基地临床技能培训中心工作指南、国家中医药管理局中医医师规范化培训实施办法与 2023 版培训标准，以及协和医院、华西医院公开培训视频。操作视频新增桂林医科大学临床医学院教学资源库 30 个：技能操作视频 4 个（下肢开放性骨折夹板固定、上肢骨折夹板固定、创伤止血包扎、电除颤），基本技能操作 26 个（从乳腺及腋窝淋巴结检查到教学查房，含三页全部视频）；另有人民卫生出版社电子音像出版社官方账号 15 个，涵盖心肺复苏、除颤、拆线换药、导尿、腰椎穿刺、胸腔穿刺、清创缝合、全身体格检查和耳鼻咽喉专科操作。9 项政策、标准与教学资料中 7 项提供 PDF 或 Word 下载，其余可在线阅读；全部资源均为中文，可在国内直接访问。
 - **5 类个人作品、4 个数字项目**：临床札记、科普文章、学术研究、教学分享、数字项目；当前公开知识站、中医古籍馆藏目录、临床指南与共识全文索引、临床计算与肿瘤评估工具集，不虚构履历或成果。
 - **全站本地搜索**：统一检索中医古籍、西医书籍、指南共识、工具、规培资源、视听与作品；图书索引包含早稻田与柏林条目的题名、作者、摘要、馆藏主题/丛书、馆藏机构与 `keywords` 关联词，检索“柏林国立图书馆”“Slg. Unschuld”可定位柏林馆藏。图书结果按“中医古籍”或“西医书籍”标注。
 - **古籍来源与学科筛选**：中医古籍页可按学科、书名/作者/馆藏检索，并按“通行读本 / 书格影印 / 海外馆藏”与“原藏机构”筛选；医学图书总览可按全书 8 类学科筛选。全库 1,868 条，桌面端每页显示 60 条、手机端每页显示 24 条，可使用“加载更多”按页展开；搜索与筛选仍作用于全库。原藏机构按书格页面标注与各馆直接来源逐馆统计，哈佛大学图书馆 4 条、美国国会图书馆 5 条、柏林国立图书馆 835 条。Wellcome 两项为单页数字图像，已明确注明并非全本。

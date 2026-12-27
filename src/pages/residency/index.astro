@@ -17,7 +17,7 @@ const linkLabel = (access: string) => {
   return '阅读并下载';
 };
 ---
-<BaseLayout title="规培资源" description="青囊传承规培资源：按培训内容和操作视频整理国家卫健委、国家中医药管理局、中国医师协会公开政策标准与教学指南，可在线阅读或下载 PDF，并提供华西、协和培训视频和人卫电子音像出版社官方心肺复苏、导尿、穿刺、清创缝合及耳鼻咽喉操作视频。" active="/residency/">
+<BaseLayout title="规培资源" description="青囊传承规培资源：按培训内容和操作视频整理国家卫健委、国家中医药管理局、中国医师协会公开政策标准与教学指南，可在线阅读或下载 PDF，并提供桂林医科大学临床基本技能操作系列、华西与协和培训视频，以及人卫电子音像出版社官方操作视频。" active="/residency/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>规培资源</span></nav>
@@ -25,7 +25,7 @@ const linkLabel = (access: string) => {
         <div>
           <span class="kicker">Residency Training Resources</span>
           <h1 class="page-title">规培学习<span class="accent">资源库</span></h1>
-          <p class="page-lead">面向住院医师、带教老师和基地管理者，按“培训内容”和“操作视频”整理国内可访问的正规资源。既有国家卫生健康委、国家中医药管理局、中国医师协会公开的政策标准、培训细则和教学指南，也有华西医院、北京协和医院及人卫电子音像出版社官方账号的培训与操作视频。资源均注明发布机构、公开平台和访问方式，可在线阅读、下载或直接播放。</p>
+          <p class="page-lead">面向住院医师、带教老师和基地管理者，按“培训内容”和“操作视频”整理国内可访问的正规资源。既有国家卫生健康委、国家中医药管理局、中国医师协会公开的政策标准、培训细则和教学指南，也有桂林医科大学临床医学院教学资源库的临床基本技能操作系列，以及华西医院、北京协和医院及人卫电子音像出版社官方账号的培训与操作视频。资源均注明发布机构、公开平台和访问方式，可在线阅读、下载或直接播放。</p>
           <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="presentation" size={14} /> {residency.length} 项规培资源</span><span class="tag tag-jade">培训内容 {trainingCount}</span><span class="tag tag-gold">操作视频 {operationCount}</span><span class="tag tag-sky">可下载 {downloadCount}</span><span class="tag tag-muted">全部中文 · 官方公开入口</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">规培<br>有径<small>RESIDENCY</small></div>
@@ -68,7 +68,7 @@ const linkLabel = (access: string) => {
         ))}
       </div>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配资源</strong><p id="emptyCopy">试试更短的关键词或切换资源类型。</p></div>
-      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>阅读与观看提示：</strong>规培政策、标准与教学指南版权归国家卫生健康委员会、国家中医药管理局、中国医师协会及公开文件所在单位所有；操作视频版权归人民卫生出版社电子音像出版社、北京协和医院、中国医学论坛报、四川大学华西医院等原权利人所有。本站只索引官方公开页面和公开文件，不转存、不下载、不二次上传。部分国家机构页面可能触发访问校验，个别课程可能需要注册或登录，视频页可能显示平台广告、推荐或弹幕；政策、标准和指南会修订，请以发布机构当前最新版本为准。操作视频仅供医学教学，不能替代带教指导、模拟训练和患者个体化评估，开展临床操作须遵守所在机构规范。</span></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>阅读与观看提示：</strong>规培政策、标准与教学指南版权归国家卫生健康委员会、国家中医药管理局、中国医师协会及公开文件所在单位所有；操作视频版权归人民卫生出版社电子音像出版社、桂林医科大学临床医学院、北京协和医院、中国医学论坛报、四川大学华西医院等原权利人所有。本站只索引官方公开页面和公开文件，不转存、不下载、不二次上传。部分国家机构页面可能触发访问校验，个别课程可能需要注册或登录，视频页可能显示平台广告、推荐或弹幕；政策、标准和指南会修订，请以发布机构当前最新版本为准。操作视频仅供医学教学，不能替代带教指导、模拟训练和患者个体化评估，开展临床操作须遵守所在机构规范。</span></div>
     </div>
   </section>
   <script>
