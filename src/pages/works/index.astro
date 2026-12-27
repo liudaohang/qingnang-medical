@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import { workCategories, works } from '../../data/works';
 const categoryName = Object.fromEntries(workCategories.map((c) => [c.id, c.name]));
 ---
-<BaseLayout title="个人作品" description="青囊传承个人作品集：临床札记、医学科普、学术研究、教学分享与数字项目五个分类，持续记录中西医结合医学学习与实践。" active="/works/">
+<BaseLayout title="个人作品" description="青囊传承个人作品集：临床札记、医学科普、学术研究、教学分享与数字项目五个分类，已公开青囊传承知识站、中医古籍馆藏目录、肿瘤指南与共识索引和临床工具集等数字项目。" active="/works/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>个人作品</span></nav>
@@ -12,7 +12,7 @@ const categoryName = Object.fromEntries(workCategories.map((c) => [c.id, c.name]
         <div>
           <span class="kicker">Portfolio & Writings</span>
           <h1 class="page-title">个人<span class="accent">作品集</span></h1>
-          <p class="page-lead">输出是最好的学习。这里按临床札记、科普文章、学术研究、教学分享与数字项目分类整理个人作品，记录从读书到思考、从临床到传播的每一步。</p>
+          <p class="page-lead">输出是最好的学习。这里按临床札记、科普文章、学术研究、教学分享与数字项目分类整理个人作品，记录从读书到思考、从临床到传播的每一步。目前已公开 {works.length} 个可实际访问的数字项目，包括青囊传承知识站、中医古籍馆藏目录、2025–2026 肿瘤指南与共识索引，以及临床计算和肿瘤评估工具集。</p>
           <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="pen" size={14} /> 5 个作品分类</span><span class="tag tag-jade">持续整理与更新</span><span class="tag tag-muted">不虚构经历与成果</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">格物<br>致知<small>PORTFOLIO</small></div>
@@ -56,7 +56,7 @@ const categoryName = Object.fromEntries(workCategories.map((c) => [c.id, c.name]
         ))}
       </div>
       <div class="empty-state work-empty" id="emptyState" hidden><strong id="emptyTitle">这一分类还没有公开作品</strong><p id="emptyCopy">内容正在持续整理，后续会陆续发布。</p></div>
-      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>关于作品的真实性：</strong>本页面只展示真实存在且可核验的项目。尚未提供的个人履历、论文、病例与科普文章不会预先编造或填充；后续由站主在内容配置中补充真实作品、发表信息与授权材料。临床病例分享须充分去标识化并符合隐私与伦理要求。</span></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>关于作品的真实性：</strong>本页面只展示真实存在且可核验的项目。站主的专业资料以医院官方专家页和公开医疗平台为准，见“关于本站”；尚未提供的论文、病例与科普文章不会预先编造或填充。临床病例分享须充分去标识化并符合隐私与伦理要求。</span></div>
     </div>
   </section>
   <script>

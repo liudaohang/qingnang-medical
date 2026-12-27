@@ -4,6 +4,7 @@
  */
 
 import { oncologyTools } from './oncology-tools.js';
+import { nutritionTools } from './nutrition-tools.js';
 
 const num = (value) => Number(value);
 const fmt = (value, digits = 1) => Number(value).toFixed(digits);
@@ -680,8 +681,9 @@ export const tools = [
     },
   },
   ...oncologyTools,
+  ...nutritionTools,
 ];
 
-export const toolCategories = ['体格与营养', '肾功能与用药', '心血管评估', '呼吸与急诊', '神经评估', '检验换算', '肿瘤评估'];
+export const toolCategories = ['体格与营养', '肾功能与用药', '心血管评估', '呼吸与急诊', '神经评估', '检验换算', '肿瘤评估', '营养与衰弱'];
 
 export const getTool = (id) => tools.find((tool) => tool.id === id);

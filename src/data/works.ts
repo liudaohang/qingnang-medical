@@ -81,4 +81,43 @@ export const works: WorkItem[] = [
     link: '/about/',
     featured: true,
   },
+  {
+    slug: 'qingnang-classics-catalog',
+    title: '青囊传承 · 中医古籍馆藏目录',
+    category: 'digital',
+    type: '开放馆藏索引',
+    date: '2026-12-28',
+    status: '持续更新',
+    summary:
+      '整合通行读本、书格影印与海外馆藏的中医古籍目录，按学科、版本类型和原藏机构检索，保留同一著作在不同图书馆的版本记录。',
+    tags: ['中医古籍', '馆藏目录', '书格', '早稻田大学图书馆', '柏林国立图书馆'],
+    link: '/classics/',
+    featured: true,
+  },
+  {
+    slug: 'qingnang-oncology-guidelines-index',
+    title: '青囊传承 · 2025–2026 肿瘤指南与共识索引',
+    category: 'digital',
+    type: '医学指南索引',
+    date: '2026-12-28',
+    status: '持续更新',
+    summary:
+      '面向肿瘤科医生与医学学习者的指南导航，重点整理中国临床肿瘤学会（CSCO）2025版与2026版指南，并纳入ASCO、ESMO、NCCN及中文肿瘤共识。',
+    tags: ['CSCO', '肿瘤指南', '指南共识', 'ASCO', 'ESMO', 'NCCN'],
+    link: '/guidelines/',
+    featured: true,
+  },
+  {
+    slug: 'qingnang-clinical-tools',
+    title: '青囊传承 · 临床计算与肿瘤评估工具集',
+    category: 'digital',
+    type: '开放临床工具',
+    date: '2026-12-28',
+    status: '持续更新',
+    summary:
+      '浏览器本地运行的临床计算工具集，覆盖体格与营养、肾功能与用药、心血管与呼吸评估、肿瘤预后与治疗评估，以及新加入的肿瘤营养与衰弱筛查工具。',
+    tags: ['临床计算', '肿瘤评估', '营养筛查', '衰弱评估', '浏览器本地计算'],
+    link: '/tools/',
+    featured: true,
+  },
 ];

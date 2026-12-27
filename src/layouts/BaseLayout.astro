@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Icon from '../components/Icon.astro';
 import { site, medicalDisclaimer } from '../data/site';
 
 interface Props {
@@ -18,7 +19,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.qncc.ne
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="author" content={site.author.name} />
     <meta name="theme-color" content="#103f36" />
@@ -41,6 +42,53 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.qncc.ne
       <slot />
     </main>
     <SiteFooter />
+    <button class="to-top" id="toTop" type="button" aria-label="返回页面顶部"><Icon name="arrow" size={18} /></button>
     <p class="sr-only" data-medical-disclaimer>{medicalDisclaimer}</p>
+    <script>
+      const toTop = document.getElementById('toTop');
+      if (toTop) {
+        let ticking = false;
+        const update = () => {
+          toTop.classList.toggle('is-visible', window.scrollY > 620);
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }, { passive: true });
+        update();
+        toTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
+      }
+      const mobileLeadQuery = window.matchMedia('(max-width: 700px)');
+      document.querySelectorAll<HTMLElement>('.page-hero .page-lead').forEach((lead) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'page-lead-toggle';
+        button.hidden = true;
+        lead.insertAdjacentElement('afterend', button);
+        const refresh = () => {
+          lead.classList.remove('is-collapsible', 'is-expanded');
+          button.hidden = true;
+          button.setAttribute('aria-expanded', 'false');
+          button.textContent = '展开全文';
+          if (!mobileLeadQuery.matches) return;
+          const lineHeight = Number.parseFloat(getComputedStyle(lead).lineHeight) || 28;
+          if (lead.scrollHeight > lineHeight * 6.2) {
+            lead.classList.add('is-collapsible');
+            button.hidden = false;
+          }
+        };
+        button.addEventListener('click', () => {
+          const expanded = lead.classList.toggle('is-expanded');
+          button.setAttribute('aria-expanded', String(expanded));
+          button.textContent = expanded ? '收起全文' : '展开全文';
+        });
+        mobileLeadQuery.addEventListener('change', refresh);
+        refresh();
+      });
+    </script>
   </body>
 </html>

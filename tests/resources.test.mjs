@@ -6,16 +6,22 @@ import { videos, videoCategories } from '../src/data/videos.ts';
 import { works, workCategories } from '../src/data/works.ts';
 
 test('图书总数与古籍来源分层正确', () => {
-  assert.equal(books.length, 1858);
-  assert.equal(books.filter((book) => !book.shelf).length, 10);
-  assert.equal(books.filter((book) => book.shelf === '通行读本').length, 4);
+  assert.equal(books.length, 1868);
+  assert.equal(books.filter((book) => !book.shelf).length, 18);
+  assert.equal(books.filter((book) => book.shelf === '通行读本').length, 6);
   assert.equal(books.filter((book) => book.shelf === '书格影印').length, 37);
   assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 1807);
-  assert.equal(books.filter((book) => book.category === '中医经典').length, 178);
+  assert.equal(books.filter((book) => book.category === '中医经典').length, 180);
   assert.equal(books.filter((book) => book.category === '临证各科').length, 1443);
   assert.equal(books.filter((book) => book.category === '本草与食疗').length, 137);
   assert.equal(books.filter((book) => book.category === '医史与人文').length, 90);
+  assert.equal(books.filter((book) => book.category === '基础医学').length, 5);
+  assert.equal(books.filter((book) => book.category === '临床与护理').length, 8);
+  assert.equal(books.filter((book) => book.category === '药理与用药').length, 2);
+  assert.equal(books.filter((book) => book.category === '综合参考').length, 3);
+  assert.equal(books.filter((book) => book.sourceLabel === '中国哲学书电子化计划').length, 6);
   assert.equal(books.filter((book) => book.sourceLabel === '书格 Shuge').length, 37);
+  assert.equal(books.filter((book) => book.id.startsWith('openrn-')).length, 10);
   assert.equal(books.filter((book) => book.id.startsWith('zysj-')).length, 225);
   assert.equal(books.filter((book) => !book.shelf).length
     + books.filter((book) => book.shelf).length, books.length);
@@ -199,12 +205,18 @@ test('早期海外馆藏条目直链原始图书馆并按学科分类正确', ()
 });
 
 test('指南、视听与作品目录保持完整', () => {
-  assert.equal(guidelines.length, 23);
-  assert.equal(guidelines.filter((item) => item.region === '中国').length, 7);
+  assert.equal(guidelines.length, 48);
+  assert.equal(guidelines.filter((item) => item.region === '中国').length, 28);
   assert.equal(guidelines.filter((item) => item.specialty === '中西医结合').length, 2);
+  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤').length, 25);
+  assert.equal(guidelines.filter((item) => item.organization === 'CSCO').length, 18);
+  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤' && /2025|2026/.test(item.year)).length, 25);
+  assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => item.url.startsWith('https://')));
   assert.ok(guidelines.every((item) => guidelineSpecialties.includes(item.specialty) && item.url.startsWith('http')));
-  assert.equal(videos.length, 10);
+  assert.equal(videos.length, 13);
+  assert.equal(videos.filter((item) => item.category === '肿瘤与血液').length, 3);
   assert.ok(videos.every((item) => videoCategories.includes(item.category) && item.url.startsWith('https://')));
   assert.equal(workCategories.length, 5);
-  assert.ok(works.length >= 1 && works.every((item) => workCategories.some((category) => category.id === item.category)));
+  assert.equal(works.length, 4);
+  assert.ok(works.every((item) => workCategories.some((category) => category.id === item.category)));
 });

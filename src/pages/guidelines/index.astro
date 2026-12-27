@@ -4,8 +4,10 @@ import Icon from '../../components/Icon.astro';
 import { guidelines, guidelineRegions, guidelineSpecialties } from '../../data/guidelines';
 const chinaCount = guidelines.filter((g) => g.region === '中国').length;
 const intlCount = guidelines.length - chinaCount;
+const cscoCount = guidelines.filter((g) => g.organization === 'CSCO').length;
+const oncologyCount = guidelines.filter((g) => g.specialty === '肿瘤').length;
 ---
-<BaseLayout title="指南共识" description="青囊传承指南共识导航：中国高血压、糖尿病、血脂、心衰、卒中及中西医结合指南，以及 WHO、NICE、KDIGO、ADA、GINA、GOLD 等国际权威指南与共识官方入口。" active="/guidelines/">
+<BaseLayout title="指南共识" description="青囊传承指南共识导航：新增 2025–2026 年肿瘤指南与共识，重点收录中国临床肿瘤学会（CSCO）18 部指南，并涵盖高血压、糖尿病、心衰、卒中、中西医结合及 WHO、NICE、KDIGO、ADA、GINA、GOLD 等国际指南。" active="/guidelines/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>指南共识</span></nav>
@@ -13,8 +15,8 @@ const intlCount = guidelines.length - chinaCount;
         <div>
           <span class="kicker">Clinical Guidelines</span>
           <h1 class="page-title">指南与<span class="accent">共识</span></h1>
-          <p class="page-lead">指南是临床决策的起点，而不是终点。这里汇集中国最新临床指南、中西医结合共识以及国际权威机构指南的官方或出版方入口，并标注发布机构、版本年份与适用主题。</p>
-          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="guideline" size={14} /> {guidelines.length} 部指南与共识</span><span class="tag tag-gold">中国 {chinaCount} 部</span><span class="tag tag-sky">国际 {intlCount} 部</span><span class="tag tag-muted">链接至官方 / DOI</span></div>
+          <p class="page-lead">指南是临床决策的起点，而不是终点。这里汇集中国最新临床指南、中西医结合共识以及国际权威机构指南的官方或出版方入口，并标注发布机构、版本年份与适用主题。近期新增 CSCO 2025–2026 肿瘤指南、ASCO、ESMO、NCCN 更新及中文肿瘤共识，可在“专科方向”中选择“肿瘤”查看。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="guideline" size={14} /> {guidelines.length} 部指南与共识</span><span class="tag tag-gold">中国 {chinaCount} 部</span><span class="tag tag-sky">国际 {intlCount} 部</span><span class="tag tag-violet">CSCO {cscoCount} 部</span><span class="tag tag-muted">肿瘤 {oncologyCount} 部</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">循证<br>为纲<small>GUIDELINES</small></div>
       </div>
@@ -24,7 +26,7 @@ const intlCount = guidelines.length - chinaCount;
     <div class="container">
       <div class="catalog-toolbar">
         <div class="toolbar-row">
-          <label class="search-box"><Icon name="search" size={17} /><input id="guidelineSearch" type="search" placeholder="搜索疾病、机构或关键词，例如：高血压、KDIGO、卒中" aria-label="搜索指南共识" autocomplete="off" /></label>
+          <label class="search-box"><Icon name="search" size={17} /><input id="guidelineSearch" type="search" placeholder="搜索疾病、机构或关键词，例如：CSCO、肺癌、KDIGO" aria-label="搜索指南共识" autocomplete="off" /></label>
           <span class="result-count" id="guidelineCount" aria-live="polite">显示 {guidelines.length} / {guidelines.length} 条</span>
         </div>
         <div class="toolbar-row">
@@ -40,6 +42,7 @@ const intlCount = guidelines.length - chinaCount;
           </select>
         </div>
       </div>
+      <div class="local-banner rare-banner tumor-banner"><strong><Icon name="spark" size={16} /> 新增 · 2025–2026 肿瘤指南与共识</strong><span>已新增 {oncologyCount} 条肿瘤相关指南与共识，其中 CSCO 2025/2026 指南 {cscoCount} 条，并纳入 ASCO、ESMO、NCCN 及中文乳腺癌、肿瘤筛查和营养指南。<button class="inline-filter-button" id="showOncology" type="button">只看肿瘤指南</button></span></div>
       <div class="catalog-grid guidelines-grid" id="guidelineGrid">
         {guidelines.map((g) => (
           <article class="guideline-card" id={g.id} data-region={g.region} data-specialty={g.specialty} data-search={`${g.title} ${g.issuer} ${g.organization} ${g.specialty} ${g.summary} ${g.keywords.join(' ')} ${g.year} ${g.language}`}>
@@ -53,16 +56,25 @@ const intlCount = guidelines.length - chinaCount;
             <h2 class="guideline-title">{g.title}</h2>
             <p class="guideline-summary">{g.summary}</p>
             <div class="guideline-keywords">{g.keywords.map((keyword) => <span>{keyword}</span>)}</div>
-            <div class="guideline-foot"><span>{g.language} · 官方或出版方链接</span><a class="book-link" href={g.url} target="_blank" rel="noopener noreferrer">查看原文 <Icon name="external" size={14} /></a></div>
+            <div class="guideline-foot"><span>{g.language} · 官方或出版方链接</span><a class="book-link" href={g.url} target="_blank" rel="noopener noreferrer">{g.access === '官方订购页' ? '查看官方订购页' : '查看原文'} <Icon name="external" size={14} /></a></div>
           </article>
         ))}
       </div>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配指南</strong><p id="emptyCopy">试试更短的关键词，或切换地区与专科。</p></div>
-      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>阅读提示：</strong>本站仅整理指南题名、发布机构与摘要性说明，不替代原文。指南会随新证据更新，部分旧版可能已被替代；临床使用时请核对最新版本、适用人群、推荐强度与本地规范。中西医结合相关内容应以规范开展的中西医结合诊疗和执业范围为准。</span></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>阅读提示：</strong>本站仅整理指南题名、发布机构与摘要性说明，不替代原文。指南会随新证据更新，部分旧版可能已被替代；临床使用时请核对最新版本、适用人群、推荐强度与本地规范。CSCO 与部分中文指南条目链接至人民卫生出版社或 CSCO 官方订购页，电子书/纸书可能需要购买，本站不提供受版权保护的全文。中西医结合相关内容应以规范开展的中西医结合诊疗和执业范围为准。</span></div>
     </div>
   </section>
   <script>
     import { setupCatalog } from '../../scripts/catalog.js';
     setupCatalog({ itemSelector: '#guidelineGrid .guideline-card', searchId: 'guidelineSearch', countId: 'guidelineCount', emptyId: 'emptyState', selects: [{ id: 'specialtyFilter', attr: 'specialty' }], emptyMessage: '换一个关键词、地区或专科方向试试。' });
+    const showOncology = document.getElementById('showOncology');
+    showOncology?.addEventListener('click', () => {
+      const select = document.getElementById('specialtyFilter') as HTMLSelectElement | null;
+      if (select) {
+        select.value = '肿瘤';
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      document.querySelector('.catalog-toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   </script>
 </BaseLayout>

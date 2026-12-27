@@ -9,7 +9,7 @@ const near = (actual, expected, tolerance = 0.06) => {
 };
 
 test('工具目录结构完整且 ID 唯一', () => {
-  assert.equal(tools.length, 23);
+  assert.equal(tools.length, 25);
   assert.equal(new Set(tools.map((tool) => tool.id)).size, tools.length);
   for (const tool of tools) {
     assert.ok(tool.id && tool.name && tool.shortName && tool.summary && tool.evidence && tool.clinicalNote);
@@ -44,6 +44,8 @@ test('所有工具对示例输入返回统一结果结构', () => {
     'child-pugh': { bilirubin: '40', albumin: '30', inr: '2.0', ascites: 'mild', encephalopathy: 'none' },
     ipi: { age: '70', ldh: true, ecog: '2', stage: true, extranodal: true },
     damico: { tstage: 't2c', psa: '25', gleason: '8' },
+    'mna-sf': { intake: '2', weightloss: '3', mobility: '2', stress: '2', neuro: '2', height: '170', weight: '65' },
+    frail: { fatigue: 'no', resistance: 'no', ambulation: 'no', illness: 'no', weightloss: 'no' },
   };
   for (const tool of tools) {
     const result = tool.calculate(samples[tool.id]);
@@ -285,4 +287,38 @@ test("D'Amico：T 分期、PSA、Gleason 与低/中/高危", () => {
   assert.equal(calc('damico', { tstage: 't1_t2a', psa: '25', gleason: '6' }).value, '高危');
   assert.equal(calc('damico', { tstage: 't1_t2a', psa: '5', gleason: '8' }).value, '高危');
   assert.equal(calc('damico', { tstage: 't1_t2a', psa: '8', gleason: '6' }).tone, 'good');
+});
+
+test('MNA-SF：六项评分、BMI 转换与三级判读', () => {
+  const normal = calc('mna-sf', { intake: '2', weightloss: '3', mobility: '2', stress: '2', neuro: '2', height: '170', weight: '65' });
+  assert.equal(normal.value, '13');
+  assert.equal(normal.label, '正常营养状态');
+  assert.equal(normal.tone, 'good');
+  const risk = calc('mna-sf', { intake: '1', weightloss: '2', mobility: '1', stress: '2', neuro: '2', height: '170', weight: '60' });
+  assert.equal(risk.value, '9');
+  assert.equal(risk.label, '有营养不良风险');
+  assert.equal(risk.tone, 'watch');
+  const malnourished = calc('mna-sf', { intake: '0', weightloss: '0', mobility: '0', stress: '0', neuro: '0', height: '170', weight: '50' });
+  assert.equal(malnourished.value, '0');
+  assert.equal(malnourished.label, '提示营养不良');
+  assert.equal(malnourished.tone, 'alert');
+  assert.ok(malnourished.details.some((item) => item.label === 'BMI' && item.value.includes('0/3 分')));
+  const bmi23 = calc('mna-sf', { intake: '2', weightloss: '3', mobility: '2', stress: '2', neuro: '2', height: '170', weight: '67' });
+  assert.equal(bmi23.value, '14', 'BMI 23.2 应获得满分 3 分');
+});
+
+test('FRAIL：五项衰弱筛查、分值与分型', () => {
+  const robust = calc('frail', { fatigue: 'no', resistance: 'no', ambulation: 'no', illness: 'no', weightloss: 'no' });
+  assert.equal(robust.value, '0');
+  assert.equal(robust.label, '健壮');
+  assert.equal(robust.tone, 'good');
+  const prefrail = calc('frail', { fatigue: 'yes', resistance: 'no', ambulation: 'no', illness: 'no', weightloss: 'no' });
+  assert.equal(prefrail.value, '1');
+  assert.equal(prefrail.label, '衰弱前期');
+  assert.equal(prefrail.tone, 'watch');
+  const frail = calc('frail', { fatigue: 'yes', resistance: 'yes', ambulation: 'yes', illness: 'no', weightloss: 'no' });
+  assert.equal(frail.value, '3');
+  assert.equal(frail.label, '衰弱');
+  assert.equal(frail.tone, 'alert');
+  assert.equal(calc('frail', { fatigue: 'yes', resistance: 'yes', ambulation: 'yes', illness: 'yes', weightloss: 'yes' }).value, '5');
 });

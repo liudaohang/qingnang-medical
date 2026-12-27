@@ -21,12 +21,72 @@ const nav = [...site.nav, { href: '/search/', label: '搜索', en: 'Search' }];
     </nav>
     <div class="header-tools">
       <a class="icon-link" href="/search/" aria-label="搜索全站"><Icon name="search" size={19} /></a>
+      <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-controls="mobileDrawer" aria-expanded="false">
+        <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
       <a class="header-cta" href="/tools/"><span>临床工具</span><Icon name="arrow" size={15} /></a>
     </div>
   </div>
-  <nav class="mobile-nav container" aria-label="移动端导航">
+</header>
+<div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="站点导航" hidden>
+  <div class="mobile-drawer-top container">
+    <a class="brand" href="/" aria-label={`${site.name} 首页`}>
+      <span class="brand-seal" aria-hidden="true">青</span>
+      <span class="brand-copy">
+        <span class="brand-name">{site.name}</span>
+        <span class="brand-sub">QINGNANG · 中西医学</span>
+      </span>
+    </a>
+    <button class="mobile-drawer-close" type="button" aria-label="关闭导航菜单"><span aria-hidden="true">×</span></button>
+  </div>
+  <nav class="mobile-drawer-nav container" aria-label="移动端导航">
     {nav.map((item) => (
-      <a href={item.href} class:list={[active === item.href && 'active']}>{item.label}</a>
+      <a href={item.href} class:list={[active === item.href && 'active']} aria-current={active === item.href ? 'page' : undefined}>
+        <span>{item.label}</span><small>{item.en}</small>
+      </a>
     ))}
   </nav>
-</header>
+  <div class="mobile-drawer-foot container">
+    <span class="kicker">青囊传承 · 随身书房</span>
+    <p>中医古籍、西医书籍、指南共识、临床工具与医学视听，在手机上也能顺着目录慢慢读。</p>
+    <span class="mobile-drawer-sign">承岐黄之术，汇中西之智。</span>
+  </div>
+</div>
+<script>
+  const toggle = document.querySelector('.nav-toggle') as HTMLButtonElement | null;
+  const drawer = document.getElementById('mobileDrawer') as HTMLElement | null;
+  const closeButton = drawer?.querySelector('.mobile-drawer-close') as HTMLButtonElement | null;
+  if (toggle && drawer && closeButton) {
+    const setOpen = (open: boolean, restoreFocus = true) => {
+      drawer.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+      document.documentElement.classList.toggle('drawer-open', open);
+      if (open) {
+        closeButton.focus();
+      } else if (restoreFocus) {
+        toggle.focus();
+      }
+    };
+    toggle.addEventListener('click', () => setOpen(drawer.hidden));
+    closeButton.addEventListener('click', () => setOpen(false));
+    drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false, false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !drawer.hidden) setOpen(false);
+      if (event.key !== 'Tab' || drawer.hidden) return;
+      const focusable = [...drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    window.matchMedia('(min-width: 961px)').addEventListener('change', (event) => {
+      if (event.matches && !drawer.hidden) setOpen(false, false);
+    });
+  }
+</script>

@@ -3,8 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { videos, videoCategories } from '../../data/videos';
 const youtubeCount = videos.filter((v) => v.source === 'YouTube').length;
+const oncologyVideoCount = videos.filter((v) => v.category === '肿瘤与血液').length;
 ---
-<BaseLayout title="医学视听" description="青囊传承医学视听精选：Osmosis、Ninja Nerd、Armando Hasudungan、Zero To Finals、Geeky Medics 等医学 YouTube 频道，以及中文开放医学课程平台。" active="/videos/">
+<BaseLayout title="医学视听" description="青囊传承医学视听精选：Osmosis、Ninja Nerd、Geeky Medics 等医学 YouTube 频道，新增 ASCO、ecancer、OncLive 等肿瘤与血液方向频道，以及中文开放医学课程平台。" active="/videos/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学视听</span></nav>
@@ -12,8 +13,8 @@ const youtubeCount = videos.filter((v) => v.source === 'YouTube').length;
         <div>
           <span class="kicker">Medical Videos & Open Courses</span>
           <h1 class="page-title">医学视听<span class="accent">精选集</span></h1>
-          <p class="page-lead">好老师能把复杂的病理生理讲成一条清晰的线。这里按学习方向整理优质的医学 YouTube 频道与中文开放课程平台，帮助你按图索骥，而不是在海量视频里迷失。</p>
-          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="play" size={14} /> {youtubeCount} 个 YouTube 精选</span><span class="tag tag-jade">{videos.length - youtubeCount} 个中文开放课程平台</span><span class="tag tag-muted">仅索引公开频道 · 不搬运视频</span></div>
+          <p class="page-lead">好老师能把复杂的病理生理讲成一条清晰的线。这里按学习方向整理优质的医学 YouTube 频道与中文开放课程平台，新增 ASCO、ecancer、OncLive 等肿瘤与血液方向频道，帮助你按图索骥，而不是在海量视频里迷失。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="play" size={14} /> {youtubeCount} 个 YouTube 精选</span><span class="tag tag-jade">{videos.length - youtubeCount} 个中文开放课程平台</span><span class="tag tag-violet">肿瘤与血液 {oncologyVideoCount}</span><span class="tag tag-muted">仅索引公开频道 · 不搬运视频</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">博闻<br>笃行<small>VIDEOS</small></div>
       </div>

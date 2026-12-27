@@ -8,7 +8,11 @@ export function setupCatalog(config) {
   const empty = config.emptyId ? document.getElementById(config.emptyId) : null;
   const emptyTitle = config.emptyId ? document.getElementById('emptyTitle') : null;
   const more = config.moreId ? document.getElementById(config.moreId) : null;
-  const pageSize = config.pageSize || 0;
+  const requestedPageSize = config.pageSize || 0;
+  // 手机端首屏少展开一些长书目，减少滚动距离；搜索与筛选仍作用于全部条目。
+  const pageSize = requestedPageSize && window.matchMedia('(max-width: 700px)').matches
+    ? Math.min(config.mobilePageSize || 24, requestedPageSize)
+    : requestedPageSize;
   const items = Array.from(document.querySelectorAll(config.itemSelector));
   const chips = Array.from(document.querySelectorAll('[data-filter-group]'));
   const selects = (config.selects || []).map((item) => ({ element: document.getElementById(item.id), attr: item.attr }));

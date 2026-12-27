@@ -1,4 +1,4 @@
-export type VideoCategory = '基础与病理' | '解剖与影像' | '临床技能' | '内科与临床思维' | '科研与期刊' | '中文开放课程';
+export type VideoCategory = '基础与病理' | '解剖与影像' | '临床技能' | '内科与临床思维' | '肿瘤与血液' | '科研与期刊' | '中文开放课程';
 
 export interface VideoResource {
   id: string;
@@ -129,6 +129,45 @@ export const videos: VideoResource[] = [
     palette: 'coral',
   },
   {
+    id: 'youtube-asco',
+    name: 'ASCOcancer',
+    source: 'YouTube',
+    handle: '@ascocancer',
+    url: 'https://www.youtube.com/@ascocancer',
+    category: '肿瘤与血液',
+    language: '英文',
+    level: '进阶',
+    description: '美国临床肿瘤学会官方视频频道，发布年会、指南更新、继续教育和专家访谈，适合关注肿瘤学最新证据与临床实践的医务人员。',
+    focus: ['肿瘤指南', 'ASCO年会', '临床研究'],
+    palette: 'sky',
+  },
+  {
+    id: 'youtube-ecancer',
+    name: 'ecancer',
+    source: 'YouTube',
+    handle: '@ecancerorg',
+    url: 'https://www.youtube.com/@ecancerorg',
+    category: '肿瘤与血液',
+    language: '英文',
+    level: '进阶',
+    description: 'ecancer 是面向医疗专业人员的肿瘤教育平台，频道汇集国际会议、临床试验更新、专家访谈与教学视频。',
+    focus: ['肿瘤教育', '国际会议', '临床试验'],
+    palette: 'violet',
+  },
+  {
+    id: 'youtube-onclive',
+    name: 'OncLive',
+    source: 'YouTube',
+    handle: '@onclivetv',
+    url: 'https://www.youtube.com/@onclivetv',
+    category: '肿瘤与血液',
+    language: '英文',
+    level: '进阶',
+    description: '肿瘤学临床新闻与专家访谈频道，内容覆盖肺癌、乳腺癌、消化道肿瘤、血液肿瘤等领域的诊疗进展。',
+    focus: ['肿瘤资讯', '专家访谈', '临床进展'],
+    palette: 'amber',
+  },
+  {
     id: 'icourse163-medicine',
     name: '中国大学 MOOC · 医学课程',
     source: '开放课程平台',
@@ -161,6 +200,7 @@ export const videoCategories: VideoCategory[] = [
   '解剖与影像',
   '临床技能',
   '内科与临床思维',
+  '肿瘤与血液',
   '科研与期刊',
   '中文开放课程',
 ];

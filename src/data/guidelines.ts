@@ -1,3 +1,5 @@
+import { oncologyGuidelines } from './oncology-guidelines.ts';
+
 export type GuidelineRegion = '中国' | '国际';
 export type GuidelineSpecialty =
   | '心血管'
@@ -6,7 +8,9 @@ export type GuidelineSpecialty =
   | '呼吸'
   | '神经'
   | '中西医结合'
-  | '全科与预防';
+  | '全科与预防'
+  | '肿瘤';
+export type GuidelineAccess = '期刊全文' | 'DOI 入口' | '官方全文' | '官方指南库' | '官方订购页';
 
 export interface Guideline {
   id: string;
@@ -17,7 +21,7 @@ export interface Guideline {
   year: string;
   specialty: GuidelineSpecialty;
   language: '中文' | '英文';
-  access: '期刊全文' | 'DOI 入口' | '官方全文' | '官方指南库';
+  access: GuidelineAccess;
   url: string;
   summary: string;
   keywords: string[];
@@ -356,6 +360,7 @@ export const guidelines: Guideline[] = [
     summary: '美国预防服务工作组发布的癌症筛查、慢病筛查、行为咨询与预防用药建议，按证据等级标注推荐强度。',
     keywords: ['USPSTF', '疾病筛查', '预防医学', '证据分级'],
   },
+  ...oncologyGuidelines,
 ];
 
 export const guidelineRegions: GuidelineRegion[] = ['中国', '国际'];
@@ -367,4 +372,5 @@ export const guidelineSpecialties: GuidelineSpecialty[] = [
   '神经',
   '中西医结合',
   '全科与预防',
+  '肿瘤',
 ];

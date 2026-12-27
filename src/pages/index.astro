@@ -11,8 +11,14 @@ import { tools } from '../scripts/tools.js';
 const featuredBooks = ['openstax-anatomy-physiology-2e', 'openrn-nursing-fundamentals', 'ctext-huangdi-neijing']
   .map((id) => books.find((b) => b.id === id)!)
   .filter(Boolean);
-const featuredGuidelines = guidelines.filter((g) => g.featured).slice(0, 5);
-const featuredVideos = videos.filter((v) => v.source === 'YouTube').slice(0, 3);
+const featuredGuidelines = [
+  ...guidelines.filter((g) => g.featured && g.organization === 'CSCO'),
+  ...guidelines.filter((g) => g.featured && g.organization !== 'CSCO'),
+].slice(0, 5);
+const featuredVideos = [
+  ...videos.filter((v) => v.source === 'YouTube' && v.category === '肿瘤与血液').slice(0, 1),
+  ...videos.filter((v) => v.source === 'YouTube' && v.featured && v.category !== '肿瘤与血液').slice(0, 2),
+];
 const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'calvert-carboplatin', 'ecog', 'khorana', 'mascc', 'albi']
   .map((id) => tools.find((t) => t.id === id)!)
   .filter(Boolean);
@@ -21,9 +27,9 @@ const westernCount = books.filter((book) => !book.shelf).length;
 const pillars = [
   { href: '/classics/', title: '中医古籍', en: 'Chinese Classics', count: ancientCount, unit: '部', tone: 'jade', icon: 'book', desc: '通行读本、书格高清影印善本，以及早稻田、柏林、哈佛、美国国会图书馆等海外馆藏；按学科与馆藏类型细分，标注原藏馆。' },
   { href: '/western/', title: '西医书籍', en: 'Western Books', count: westernCount, unit: '部', tone: 'amber', icon: 'book', desc: '解剖、微生物、护理、药理与临床方法等现代开放教材及合法免费在线参考书。' },
-  { href: '/guidelines/', title: '指南共识', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: '跟进中国、WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南与共识入口。' },
-  { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert、ECOG、Khorana 等）与检验换算，打开即用、数据不出浏览器。' },
-  { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'violet', icon: 'play', desc: '精选医学 YouTube 频道与中文开放课程，按基础、临床、科研等方向分类。' },
+  { href: '/guidelines/', title: '指南共识', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: '新增 CSCO 2025–2026 肿瘤指南与中西医共识；同时跟进 WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南。' },
+  { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert、ECOG、Khorana 等）、MNA-SF/FRAIL 与检验换算，打开即用、数据不出浏览器。' },
+  { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'violet', icon: 'play', desc: '精选医学 YouTube 频道与中文开放课程，新增 ASCO、ecancer、OncLive 等肿瘤与血液方向频道。' },
   { href: '/works/', title: '个人作品', en: 'Works', count: works.length, unit: '项', tone: 'jade', icon: 'pen', desc: '临床札记、医学科普、学术研究、教学分享与数字项目，持续记录学习与实践。' },
 ];
 const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.length, guidelines.length, videos.length];
@@ -46,14 +52,14 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
       <div class="hero-copy">
         <span class="hero-kicker"><i><Icon name="spark" size={13} /></i>INTEGRATIVE MEDICINE · 个人医学知识库</span>
         <h1 class="hero-title">承岐黄之术，<br>汇<span class="em">中西</span>之智。</h1>
-        <p class="hero-lead">这里是三甲医院高级医师 {site.author.name} 的医学书房——业余时间手工搭建，用来记录零散但有用的医学资源，也希望帮助更多医学爱好者学习；把中医古籍、西医开放教材、指南共识、临床计算工具与医学视听资源整理成一本站得稳、查得到、用得上的个人知识站。</p>
+        <p class="hero-lead">这里是三甲医院副主任中医师、肿瘤专科医生 {site.author.name} 的医学书房——业余时间手工搭建，用来记录零散但有用的医学资源，也希望帮助更多医学爱好者学习；把中医古籍、西医开放教材、指南共识、临床计算工具与医学视听资源整理成一本站得稳、查得到、用得上的个人知识站。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/books/"><Icon name="book" size={18} /> 开始探索知识库 <Icon name="arrow" size={17} /></a>
           <a class="btn btn-outline" href="/tools/"><Icon name="tools" size={18} /> 打开临床工具</a>
         </div>
         <form class="hero-search" action="/search/" method="get" role="search">
           <Icon name="search" size={19} />
-          <input type="search" name="q" placeholder="搜索电子书、指南、工具，例如：高血压、eGFR、GCS" aria-label="搜索全站" />
+          <input type="search" name="q" placeholder="搜索书籍、指南、工具" aria-label="搜索全站" />
           <button type="submit">搜索</button>
         </form>
         <div class="hero-trending"><span>试一试：</span><a href="/search/?q=高血压">高血压</a><a href="/search/?q=eGFR">eGFR</a><a href="/search/?q=糖尿病">糖尿病</a><a href="/search/?q=中医经典">中医经典</a><a href="/search/?q=心电图">心电图</a></div>
@@ -151,7 +157,7 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
   <section class="section section-tinted">
     <div class="container home-split">
       <div class="home-panel">
-        <div class="panel-head"><div><h3>指南常读</h3><p>中国最新指南 · 国际权威共识</p></div><a class="link-more" href="/guidelines/">全部指南 <Icon name="arrow" size={15} /></a></div>
+        <div class="panel-head"><div><h3>指南常读</h3><p>CSCO 2025–2026 肿瘤指南 · 国际权威共识</p></div><a class="link-more" href="/guidelines/">全部指南 <Icon name="arrow" size={15} /></a></div>
         <div class="compact-list">
           {featuredGuidelines.map((g, index) => (
             <a class="compact-item" href={`/guidelines/#${g.id}`}>
@@ -185,7 +191,7 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
         <div>
           <span class="kicker">个人作品 · Portfolio</span>
           <h2>学习留下痕迹，<br>思考写成<span class="accent">作品</span>。</h2>
-          <p>临床札记、医学科普、学术研究、教学分享与数字项目，五个分类记录一位中西医结合医学学习者的成长轨迹。</p>
+          <p>临床札记、医学科普、学术研究、教学分享与数字项目，五个分类记录一位肿瘤中西医结合医生的学习、临床与传播。</p>
           <div class="hero-actions"><a class="btn btn-cinnabar" href="/works/"><Icon name="pen" size={18} /> 进入作品集 <Icon name="arrow" size={16} /></a><a class="btn btn-outline" href="/about/">认识本站</a></div>
         </div>
         <div class="work-cat-cloud">

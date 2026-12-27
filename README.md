@@ -11,7 +11,7 @@
 - **GitHub 仓库**：<https://github.com/liudaohang/qingnang-medical>
 - **Cloudflare Pages 项目**：`qingnang-medical`（Direct Upload，由 Wrangler 部署）
 
-当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、中医古籍 / 西医书籍一级目录与馆藏机构统计校订。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
+当前版本于 2026-12-28 完成站点更名（青囊传承）、`www.qncc.net` 元数据切换、一级目录与馆藏机构统计校订，并继续完成移动端优先改版和内容扩充：新增 CSCO 2025–2026 肿瘤指南、8 部西医开放教材、2 部通行古籍、2 个营养与衰弱工具、3 个肿瘤专业视听频道和 3 个数字项目。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
 
 ## 界面预览
 
@@ -21,13 +21,13 @@
 | --- | --- |
 | ![首页](docs/screenshots/home-hero.png) | ![eGFR 工具](docs/screenshots/tool-egfr.png) |
 
-更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`tools.png`、`tools-oncology.png`、`videos.png`、`works.png`、`search.png`、`mobile-home.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`。
+更多截图：`classics.png`、`classics-harvard.png`、`western.png`、`books.png`、`books-shuge.png`、`books-baoying.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`guidelines-oncology.png`、`guidelines-csco.png`、`tools.png`、`tools-oncology.png`、`tools-nutrition.png`、`videos.png`、`videos-oncology.png`、`works.png`、`search.png`、`home-tablet-portrait.png`、`mobile-home.png`、`mobile-menu.png`、`mobile-egfr.png`、`mobile-classics.png`、`mobile-western.png`、`mobile-books.png`、`mobile-guidelines.png`。手机端展示 960px 全屏导航与 390×844 视口下的阅读效果。
 
 ## 内容规模
 
-- **1,858 部医学图书与古籍影像**（10 部现代开放教材与参考书 + 1,848 部中医古籍/馆藏影像；全库分类：中医经典 178、临证各科 1,443、本草与食疗 137、医史与人文 90、基础医学 4、临床与护理 3、药理与用药 1、综合参考 2）：
-  - 现代开放教材与在线参考书 10 部：OpenStax 5 部、OpenRN 2 部、NCBI Bookshelf 3 部；
-  - 公版通行读本 4 部：《黄帝内经》《伤寒论》《金匮要略》《神农本草经》全文（中国哲学书电子化计划）；
+- **1,868 部医学图书与古籍影像**（18 部现代开放教材与参考书 + 1,850 部中医古籍/馆藏影像；全库分类：中医经典 180、临证各科 1,443、本草与食疗 137、医史与人文 90、基础医学 5、临床与护理 8、药理与用药 2、综合参考 3）：
+  - 现代开放教材与在线参考书 18 部：OpenStax 5 部、OpenRN 10 部、NCBI Bookshelf 3 部；本轮新增 OpenRN 的护理技能（第2版）、精神心理健康与社区护理（第2版）、高级护理技能、护理管理与专业概念（第2版）、护理健康促进、医学术语（第2版）、护理药物剂量计算和呼吸治疗 8 部；
+  - 公版通行读本 6 部：《黄帝内经》《伤寒论》《金匮要略》《神农本草经》《难经》《脉经》全文（中国哲学书电子化计划）；
   - **书格高清影印医籍 37 部**：
     - 中医经典 10 部：原有《重广补注黄帝内经素问》《新刊黄帝内经灵枢》《和家氏伤寒论》《脉经》《御纂医宗金鉴》5 部，新增《图注八十一难经》《注解伤寒论》《瘟疫论》《瘟疫明辨》《类经》5 部；
     - 临证各科 9 部：《备急千金要方》《医心方》《外台秘要方》《葛仙翁肘后备急方》《备急灸方》《新刊续添是斋百一选方》《杨氏家藏方》《魏氏家藏方》《鸡峰普济方》；
@@ -52,16 +52,18 @@
     - 条目以 Slg. Unschuld 旧藏为主（723 条馆藏号以 `Slg. Unschuld` 开头）；另有 30 条来自馆内其他旧藏，包括 `Libri sin.` 等早期印本、日本兰方/本草文献与德国藏本。453 条有著者或其他责任者著录，300 条责任者未详，185 条年代不详；全部条目直达柏林国立图书馆 `werkansicht/?PPN=PPN...` 数字馆藏原页。
     - **跨馆同名全部保留**：与既有书格、早稻田等库中同名的柏林藏本，使用“（柏林国立图书馆藏本）”区分，共 14 条；柏林本馆内多个 PPN 的同名著作使用“（柏林国立图书馆 PPN...）”区分，共 138 条。示例《湯頭歌訣》PPN3346231356 已在既有 81 条柏林馆藏中（resolver 链接 `SBB000060C500000000`），同一馆藏记录不再重复；本次仍收录其 PPN1853817066、PPN1879523205 等其他柏林馆藏。
     - 祝由、天医、符咒类中明确涉及治病、方药、跌打损伤的条目保留在“医史与人文”，并在摘要中标明属传统医学民俗与医史文献、不得作为现代诊疗依据；道士科仪、纯符录、历书、乐书等不纳入。
-    - 机构/馆藏分层：海外馆藏合计 1,807 部（早稻田 968、柏林 834、原海外机构 5），另有书格高清影印医籍 37 部、通行读本 4 部、现代开放教材与参考书 10 部，全库 1,858 部。
+    - 机构/馆藏分层：海外馆藏合计 1,807 部（早稻田 968、柏林 834、原海外机构 5），另有书格高清影印医籍 37 部、通行读本 6 部、现代开放教材与参考书 18 部，全库 1,868 部。
     - 馆藏机构统计（按书目条目、纳入书格页面标注的原藏馆，一条可对应多个馆）：早稻田大学图书馆 968、柏林国立图书馆 835、日本内阁文库 12、京都大学图书馆 5、美国国会图书馆 5、宫内厅书陵部 4、哈佛大学图书馆 4、台北故宫博物院 4、Wellcome Collection 3、台北国家图书馆 2、香港中文大学图书馆 2，另有 8 家机构各 1 条，共 19 家；馆藏标注合计 1,852 条。页面“馆藏机构”筛选与计数即按此口径。
   - **原海外图书馆中医经典数字馆藏 5 项**：美国国会图书馆《本草纲目》《本草汇言》、Wellcome Collection《本草纲目》金陵初刻本卷首书影与蛇类木刻插图、哈佛燕京图书馆《重广补注黄帝内经素问》。
-- **23 个临床工具**：BMI、BSA、CKD-EPI 2021 eGFR、Cockcroft-Gault、CHA₂DS₂-VASc、HAS-BLED、CURB-65、qSOFA、GCS、HbA1c、血糖、肌酐、白蛋白校正血钙、血浆渗透压、Bazett/Fridericia QTc，以及新增的肿瘤评估 8 个：
+- **25 个临床工具**：BMI、BSA、CKD-EPI 2021 eGFR、Cockcroft-Gault、CHA₂DS₂-VASc、HAS-BLED、CURB-65、qSOFA、GCS、HbA1c、血糖、肌酐、白蛋白校正血钙、血浆渗透压、Bazett/Fridericia QTc，肿瘤评估 8 个，以及营养与衰弱 2 个：
   - 卡铂 Calvert 剂量、ECOG 体能状态、Khorana 静脉血栓风险、MASCC 发热性中性粒细胞减少风险、ALBI 肝功能分级、Child-Pugh 肝功能分级、IPI 国际预后指数、D'Amico 前列腺癌风险分层。
-- **23 部指南与共识**：中国高血压、糖尿病、血脂、心衰、缺血性卒中、脑卒中中西医结合、颈椎病中西医结合，以及 WHO、NICE、KDIGO、ADA、GINA、GOLD、ESC、ACC/AHA、USPSTF。
-- **10 个医学视听资源**：8 个医学 YouTube 公开频道 + 2 个中文开放课程平台。
-- **5 类个人作品**：临床札记、科普文章、学术研究、教学分享、数字项目；当前只展示真实存在的开源网站项目，不虚构履历或成果。
+  - MNA-SF 微型营养评估简表、FRAIL 衰弱量表。
+- **48 部指南与共识**：在心血管、内分泌、肾脏、呼吸、神经、中西医结合与国际指南基础上，新增 25 条 2025–2026 年肿瘤指南与共识，其中 CSCO 2025/2026 指南 18 条（肺癌、乳腺癌、结直肠癌、胃癌、肝癌、淋巴瘤、宫颈癌、卵巢癌、免疫检查点抑制剂、癌痛、肿瘤营养、止吐等）；另纳入 ASCO、ESMO、NCCN 2025/2026 更新，以及常见恶性肿瘤联合筛查、HER-2低/超低表达乳腺癌和 CACA 肿瘤营养指南等中文共识/指南。
+- **13 个医学视听资源**：11 个医学 YouTube 公开频道 + 2 个中文开放课程平台；新增 ASCOcancer、ecancer、OncLive 三个肿瘤与血液方向频道。
+- **5 类个人作品、4 个数字项目**：临床札记、科普文章、学术研究、教学分享、数字项目；当前公开知识站、中医古籍馆藏目录、2025–2026 肿瘤指南与共识索引、临床计算与肿瘤评估工具集，不虚构履历或成果。
 - **全站本地搜索**：统一检索中医古籍、西医书籍、指南共识、工具、视听与作品；图书索引包含早稻田与柏林条目的题名、作者、摘要、馆藏主题/丛书、馆藏机构与 `keywords` 关联词，检索“柏林国立图书馆”“Slg. Unschuld”可定位柏林馆藏。图书结果按“中医古籍”或“西医书籍”标注。
-- **古籍来源与学科筛选**：中医古籍页可按学科、书名/作者/馆藏检索，并按“通行读本 / 书格影印 / 海外馆藏”与“原藏机构”筛选；医学图书总览可按全书 8 类学科筛选。全库 1,858 条，每页显示 60 条，可使用“加载更多”按页展开；搜索与筛选仍作用于全库。原藏机构按书格页面标注与各馆直接来源逐馆统计，哈佛大学图书馆 4 条、美国国会图书馆 5 条、柏林国立图书馆 835 条。Wellcome 两项为单页数字图像，已明确注明并非全本。
+- **古籍来源与学科筛选**：中医古籍页可按学科、书名/作者/馆藏检索，并按“通行读本 / 书格影印 / 海外馆藏”与“原藏机构”筛选；医学图书总览可按全书 8 类学科筛选。全库 1,868 条，桌面端每页显示 60 条、手机端每页显示 24 条，可使用“加载更多”按页展开；搜索与筛选仍作用于全库。原藏机构按书格页面标注与各馆直接来源逐馆统计，哈佛大学图书馆 4 条、美国国会图书馆 5 条、柏林国立图书馆 835 条。Wellcome 两项为单页数字图像，已明确注明并非全本。
+- **移动端阅读优化**：960px 以下使用全屏导航抽屉，避免顶部横向滚动导航；手机端筛选标签改为横向滑动条，长书目首屏仅展开 24 条；首页移除装饰性右侧卡片、栏目卡片改为双列，正文和表单字号适配触屏，输入控件使用 16px 字号避免 iOS 自动放大；固定“返回顶部”按钮适配安全区。桌面端保留完整多栏导航与宽屏布局。
 - **书格书目采集**：遵守书格 `robots.txt`（不访问禁止自动抓取的 `/?s=*` 搜索地址，请求间隔 10 秒），通过其公开 `sitemap.xml`、WordPress REST API 读取 774 条资源集合元数据，并逐词检索 `本草、医、针刺、针灸、方剂、备急、家藏、青囊、伤寒、金匮、内经、岐黄、经络、病案、诸病源候论、医林改错、医学、肿瘤、解剖、草药、中草药、中西医、外科、儿科、妇科、内科、皮肤科`（“外科”重复一次已合并）。对仅偶然出现关键词的军事、艺术、文学、类书等未误收；同书不同版本或重复结果按详情页和书名合并，原已收录的《脉经》《御纂医宗金鉴》更新链接不重复新增。
 - **早稻田大学书目采集**：遵守早稻田 Primo 的 `robots.txt`：直接请求只使用允许的 `/discovery/browse` 与 `/discovery/fulldisplay` 页面，未直接访问禁止的 `/discovery/search` 或 `/primaws` 接口；请求间隔 10 秒。用“請求記号浏览”枚举 ヤ09 的 1,093 条与 文庫31 E1426–E1611 的 168 条；对文庫31 的 154 条候选逐条读取 Primo 馆藏详情，另 14 条已在库。用 Japan Search 公共 API 的 `scroll` 接口取回 2,741 条 ヤ09 卷级元数据（其中早稻田 2,735 条），用于补入责任者、主题/丛书、形态与 PDF 文件数。最终排除已收录 142 条（ヤ09 128、文庫31 14）、非医学 14 条（《环机》及梅品、花彙、草木圖説、博物新編、古今智惠枕等）、兽医 2 条（《馬經大全》）、1931 年及以后现代版权书 279 条（ヤ09），新增 824 条。原始抓取与匹配数据位于 `.tools/waseda-research/`，生成脚本为 `../.tools/generate_waseda.py`，输出 `src/data/waseda-books.ts`（824 条）。
 - **柏林国立图书馆书目采集**：使用该馆官方 OAI-PMH（`https://oai.sbb.berlin/oai`）的 `medizin` 集合，先抓取 3,194 条 `oai_dc` 记录（其中东亚馆藏 924 条），按 SBB resolver 排除已收录的 81 条；对 843 个唯一 PPN 逐条调用 `GetRecord&metadataPrefix=mets`，流式读取响应前部的 MODS 详目（约 6 KB，不读取完整影像清单），解析题名、责任者角色、年代、形态、馆藏号与授权。请求间隔约 0.18 秒，843 条全部成功。医学筛选结合题名、馆藏 `genre`（如 Veterinary medicine、Apotropaic healing、Gynecology、Materia medica）与个别存疑条目的页面影像判读，并对纯符咒/占卜/宗教科仪/历书/音乐等作排除。原始抓取、MODS 与排除清单位于 `.tools/sbb-research/`，生成脚本为 `../.tools/generate_sbb.py`，输出 `src/data/sbb-books.ts`（753 条）。
@@ -92,6 +94,7 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 | 西医书籍一级目录 | `src/pages/western/index.astro` |
 | 医学图书总览 | `src/pages/books/index.astro` |
 | 指南共识一级目录 | `src/pages/guidelines/index.astro` |
+| 2025–2026 肿瘤指南与共识增补（25 条，CSCO 18 条） | `src/data/oncology-guidelines.ts` |
 | 书格新增医籍（37 部中的 30 部） | `src/data/shuge-books.ts` |
 | 早期海外馆藏医籍（225 部） | `src/data/zysj-books.ts` |
 | 早稻田新增医学古籍（824 部，自动生成） | `src/data/waseda-books.ts` |
@@ -104,12 +107,15 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 | 个人作品分类与条目 | `src/data/works.ts` |
 | 临床工具字段、公式、参考依据 | `src/scripts/tools.js` |
 | 肿瘤评估工具字段、公式、参考依据（8 个） | `src/scripts/oncology-tools.js` |
+| 营养与衰弱工具：MNA-SF、FRAIL | `src/scripts/nutrition-tools.js` |
 | 公式测试 | `tests/tools.test.mjs` |
 | 站点品牌、导航与图书馆藏测试 | `tests/site.test.mjs`、`tests/resources.test.mjs` |
 | 构建后标题、canonical、OG 与 sitemap 校验 | `scripts/check-dist.mjs` |
+| 移动端全屏导航抽屉 | `src/components/SiteHeader.astro` |
+| 手机端每页条数、回到顶部与视口设置 | `src/scripts/catalog.js`、`src/layouts/BaseLayout.astro` |
 | 颜色、间距、响应式样式 | `src/styles/global.css` |
 
-站点作者为三甲医院高级医师，以笔名“青囊医者”运行，业余时间手工搭建并维护本站，用来记录零散但有用的医学资源，也希望能帮助更多医学爱好者学习。作者的真实姓名、单位和个人联系方式不公开；本仓库不包含任何虚构的学术成果或患者数据。
+站点作者为刘平庄，广州医科大学附属中医医院（广州市中医医院、广州市针灸医院）肿瘤一区副主任中医师，广州中医药大学中西医结合专业硕士生导师、广州医科大学中西医临床学院副教授。作者业余时间手工搭建并维护本站，用来记录零散但有用的医学资源，也希望能帮助更多医学爱好者学习。专业资料可核对医院官方专家页与百度健康医生主页；本站不包含任何虚构的学术成果或患者数据。
 
 ## 内容与版权原则
 
