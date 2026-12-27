@@ -13,12 +13,12 @@ const featuredBooks = ['openstax-anatomy-physiology-2e', 'openrn-nursing-fundame
   .filter(Boolean);
 const featuredGuidelines = guidelines.filter((g) => g.featured).slice(0, 5);
 const featuredVideos = videos.filter((v) => v.source === 'YouTube').slice(0, 3);
-const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'hba1c', 'gcs']
+const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'calvert-carboplatin', 'ecog', 'khorana', 'mascc', 'albi']
   .map((id) => tools.find((t) => t.id === id)!)
   .filter(Boolean);
 const pillars = [
   { href: '/books/', title: '医学电子书', en: 'Open Books', count: books.length, unit: '本', tone: 'jade', icon: 'book', desc: '开放教材、公版通行读本、书格高清影印善本，以及中医世家、早稻田大学图书馆与柏林国立图书馆的原始馆藏目录。' },
-  { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、CHA₂DS₂-VASc 等循证计算与检验换算，打开即用、数据不出浏览器。' },
+  { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert、ECOG、Khorana 等）与检验换算，打开即用、数据不出浏览器。' },
   { href: '/guidelines/', title: '医学指南', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: '跟进中国、WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南入口。' },
   { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'amber', icon: 'play', desc: '精选医学 YouTube 频道与中文开放课程，按基础、临床、科研等方向分类。' },
 ];
@@ -124,7 +124,7 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
         <div class="section-head">
           <span class="kicker">诊室案头 · Clinical Tools</span>
           <h2>常用临床计算，<span class="accent-jade">打开就能用</span>。</h2>
-          <p>每个工具都写明公式、适用边界和文献来源。所有计算在浏览器本地完成，不记录、不上传任何健康数据。</p>
+          <p>从体格评估、器官功能到肿瘤治疗与预后分层，每个工具都写明公式、适用边界和文献来源。所有计算在浏览器本地完成，不记录、不上传任何健康数据。</p>
         </div>
         <a class="link-more" href="/tools/">全部 {toolCount} 个工具 <Icon name="arrow" size={16} /></a>
       </div>

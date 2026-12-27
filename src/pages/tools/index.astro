@@ -3,8 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { tools, toolCategories } from '../../scripts/tools.js';
 import { toolsDisclaimer } from '../../data/site';
+const oncologyToolCount = tools.filter((tool) => tool.category === '肿瘤评估').length;
 ---
-<BaseLayout title="医学工具" description="青囊集临床计算工具：BMI、体表面积、CKD-EPI 2021 eGFR、Cockcroft-Gault、CHA₂DS₂-VASc、HAS-BLED、CURB-65、qSOFA、GCS、HbA1c、血糖、肌酐、校正血钙、血浆渗透压与 QTc，全部在浏览器本地计算。" active="/tools/">
+<BaseLayout title="医学工具" description="青囊集临床计算工具：BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert 卡铂剂量、ECOG、Khorana、MASCC、ALBI、Child-Pugh、IPI、D'Amico）、检验换算等，全部在浏览器本地计算。" active="/tools/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学工具</span></nav>
@@ -12,8 +13,8 @@ import { toolsDisclaimer } from '../../data/site';
         <div>
           <span class="kicker">Clinical Calculators</span>
           <h1 class="page-title">临床计算<span class="accent-jade">案头工具箱</span></h1>
-          <p class="page-lead">从体格评估到器官功能、风险评分与检验换算，每个工具都写明公式、适用边界与文献来源。打开网页即可计算，不安装 App，不记录输入，所有运算只发生在你的浏览器里。</p>
-          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="tools" size={14} /> {tools.length} 个实用工具</span><span class="tag tag-jade"><Icon name="lock" size={14} /> 本地计算 · 不上传数据</span><span class="tag tag-gold">附公式与来源</span></div>
+          <p class="page-lead">从体格评估、器官功能、急症风险评分到肿瘤治疗与预后评估，每个工具都写明公式、适用边界与文献来源。打开网页即可计算，不安装 App，不记录输入，所有运算只发生在你的浏览器里。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="tools" size={14} /> {tools.length} 个实用工具</span><span class="tag tag-jade"><Icon name="lock" size={14} /> 本地计算 · 不上传数据</span><span class="tag tag-gold">附公式与来源</span><span class="tag tag-sky">肿瘤评估 {oncologyToolCount}</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">临证<br>有数<small>CLINICAL TOOLS</small></div>
       </div>
@@ -23,7 +24,7 @@ import { toolsDisclaimer } from '../../data/site';
     <div class="container">
       <div class="catalog-toolbar">
         <div class="toolbar-row">
-          <label class="search-box"><Icon name="search" size={17} /><input id="toolSearch" type="search" placeholder="搜索工具或临床场景，例如：eGFR、房颤、换算、QT" aria-label="搜索医学工具" autocomplete="off" /></label>
+          <label class="search-box"><Icon name="search" size={17} /><input id="toolSearch" type="search" placeholder="搜索工具或临床场景，例如：eGFR、房颤、卡铂、ECOG、Khorana" aria-label="搜索医学工具" autocomplete="off" /></label>
           <span class="result-count" id="toolCount" aria-live="polite">显示 {tools.length} / {tools.length} 条</span>
         </div>
         <div class="toolbar-row">
@@ -34,6 +35,7 @@ import { toolsDisclaimer } from '../../data/site';
           </div>
         </div>
       </div>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 新增 · 肿瘤评估工具</strong><span>新增卡铂 Calvert 剂量、ECOG 体能状态、Khorana 静脉血栓风险、MASCC 发热性中性粒细胞减少风险、ALBI 与 Child-Pugh 肝功能分级、IPI 国际预后指数、D'Amico 前列腺癌风险分层共 {oncologyToolCount} 个工具。可在上方点击“肿瘤评估”分类，或搜索“卡铂”“ECOG”“Khorana”等。所有结果仅供教学、临床沟通与风险分层参考，不替代肿瘤专科医生、药师和多学科团队判断。</span></div>
       <div class="catalog-grid tools-grid" id="toolGrid">
         {tools.map((tool) => (
           <a class={`tool-card tone-${tool.accent}`} href={`/tools/${tool.id}/`} data-category={tool.category} data-search={`${tool.name} ${tool.shortName} ${tool.category} ${tool.summary} ${tool.keywords.join(' ')} ${tool.evidence}`}>

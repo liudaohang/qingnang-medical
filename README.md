@@ -10,7 +10,7 @@
 - **GitHub 仓库**：<https://github.com/liudaohang/qingnang-medical>
 - **Cloudflare Pages 项目**：`qingnang-medical`（Direct Upload，由 Wrangler 部署）
 
-当前线上版本于 2026-12-28 完成柏林国立图书馆馆藏扩容后部署，并经真实 Chrome 对正式域名完成回归测试。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
+当前线上版本于 2026-12-28 完成柏林国立图书馆馆藏与肿瘤评估工具扩容后部署，并经真实 Chrome 对正式域名完成回归测试。项目当前未在 Cloudflare Dashboard 中连接 Git 自动构建；修改代码后运行 `npm run verify && npm run deploy` 即可重新发布，或按下方方式 A 在 Dashboard 中连接 GitHub 实现推送即部署。
 
 ## 界面预览
 
@@ -20,7 +20,7 @@
 | --- | --- |
 | ![首页](docs/screenshots/home-hero.png) | ![eGFR 工具](docs/screenshots/tool-egfr.png) |
 
-更多截图：`books.png`、`books-shuge.png`、`books-zysjw.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`tools.png`、`videos.png`、`works.png`、`search.png`、`mobile-home.png`、`mobile-egfr.png`。
+更多截图：`books.png`、`books-shuge.png`、`books-zysjw.png`、`books-waseda.png`、`books-sbb.png`、`books-bencao.png`、`books-medical-humanities.png`、`books-overseas.png`、`guidelines.png`、`tools.png`、`tools-oncology.png`、`videos.png`、`works.png`、`search.png`、`mobile-home.png`、`mobile-egfr.png`。
 
 ## 内容规模
 
@@ -53,7 +53,8 @@
     - 祝由、天医、符咒类中明确涉及治病、方药、跌打损伤的条目保留在“医史与人文”，并在摘要中标明属传统医学民俗与医史文献、不得作为现代诊疗依据；道士科仪、纯符录、历书、乐书等不纳入。
     - 机构/馆藏分层：海外馆藏合计 1,807 部（早稻田 968、柏林 834、原海外机构 5），另有书格高清影印医籍 37 部、通行读本 4 部、现代开放教材与参考书 10 部，全库 1,858 部。
   - **原海外图书馆中医经典数字馆藏 5 项**：美国国会图书馆《本草纲目》《本草汇言》、Wellcome Collection《本草纲目》金陵初刻本卷首书影与蛇类木刻插图、哈佛燕京图书馆《重广补注黄帝内经素问》。
-- **15 个临床工具**：BMI、BSA、CKD-EPI 2021 eGFR、Cockcroft-Gault、CHA₂DS₂-VASc、HAS-BLED、CURB-65、qSOFA、GCS、HbA1c、血糖、肌酐、白蛋白校正血钙、血浆渗透压、Bazett/Fridericia QTc。
+- **23 个临床工具**：BMI、BSA、CKD-EPI 2021 eGFR、Cockcroft-Gault、CHA₂DS₂-VASc、HAS-BLED、CURB-65、qSOFA、GCS、HbA1c、血糖、肌酐、白蛋白校正血钙、血浆渗透压、Bazett/Fridericia QTc，以及新增的肿瘤评估 8 个：
+  - 卡铂 Calvert 剂量、ECOG 体能状态、Khorana 静脉血栓风险、MASCC 发热性中性粒细胞减少风险、ALBI 肝功能分级、Child-Pugh 肝功能分级、IPI 国际预后指数、D'Amico 前列腺癌风险分层。
 - **23 部指南与共识**：中国高血压、糖尿病、血脂、心衰、缺血性卒中、脑卒中中西医结合、颈椎病中西医结合，以及 WHO、NICE、KDIGO、ADA、GINA、GOLD、ESC、ACC/AHA、USPSTF。
 - **10 个医学视听资源**：8 个医学 YouTube 公开频道 + 2 个中文开放课程平台。
 - **5 类个人作品**：临床札记、科普文章、学术研究、教学分享、数字项目；当前只展示真实存在的开源网站项目，不虚构履历或成果。
@@ -96,6 +97,7 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 | 医学视听资源 | `src/data/videos.ts` |
 | 个人作品分类与条目 | `src/data/works.ts` |
 | 临床工具字段、公式、参考依据 | `src/scripts/tools.js` |
+| 肿瘤评估工具字段、公式、参考依据（8 个） | `src/scripts/oncology-tools.js` |
 | 公式测试 | `tests/tools.test.mjs` |
 | 颜色、间距、响应式样式 | `src/styles/global.css` |
 
@@ -109,6 +111,7 @@ npm run verify     # 单元测试 + Astro 类型检查 + 生产构建
 - 指南只索引题名、机构、摘要和官方/DOI 入口；摘要为中性介绍，不替代原文。
 - YouTube 仅列公开频道名称、简介与外链，不下载或搬运视频。
 - 工具为纯前端计算，结果仅供学习、教学与临床沟通辅助，不构成医嘱。完整声明见网站“关于本站”。
+- 肿瘤评估工具（Calvert 卡铂剂量、ECOG、Khorana、MASCC、ALBI、Child-Pugh、IPI、D'Amico）仅供教学、风险分层与临床沟通参考，不构成化疗、抗凝或其他个体化治疗处方；实际诊疗须由肿瘤专科医生、药师与多学科团队结合原始病历和现行规范判断。
 
 ## 部署到 Cloudflare Pages
 

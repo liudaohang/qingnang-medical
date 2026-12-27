@@ -3,6 +3,8 @@
  * 所有 calculate 均为纯函数，只在浏览器本地计算，不上传任何输入。
  */
 
+import { oncologyTools } from './oncology-tools.js';
+
 const num = (value) => Number(value);
 const fmt = (value, digits = 1) => Number(value).toFixed(digits);
 const adultNote = '仅适用于成人；儿童、孕妇、运动员及特殊体型人群需选用相应标准。';
@@ -677,8 +679,9 @@ export const tools = [
       };
     },
   },
+  ...oncologyTools,
 ];
 
-export const toolCategories = ['体格与营养', '肾功能与用药', '心血管评估', '呼吸与急诊', '神经评估', '检验换算'];
+export const toolCategories = ['体格与营养', '肾功能与用药', '心血管评估', '呼吸与急诊', '神经评估', '检验换算', '肿瘤评估'];
 
 export const getTool = (id) => tools.find((tool) => tool.id === id);

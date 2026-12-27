@@ -9,7 +9,7 @@ const near = (actual, expected, tolerance = 0.06) => {
 };
 
 test('工具目录结构完整且 ID 唯一', () => {
-  assert.equal(tools.length, 15);
+  assert.equal(tools.length, 23);
   assert.equal(new Set(tools.map((tool) => tool.id)).size, tools.length);
   for (const tool of tools) {
     assert.ok(tool.id && tool.name && tool.shortName && tool.summary && tool.evidence && tool.clinicalNote);
@@ -36,6 +36,14 @@ test('所有工具对示例输入返回统一结果结构', () => {
     'corrected-calcium': { calcium: '2.0', albumin: '30' },
     'plasma-osmolality': { sodium: '140', glucose: '5.5', urea: '5' },
     qtc: { qt: '400', hr: '75' },
+    'calvert-carboplatin': { auc: '6', gfr: '150', mode: 'cap' },
+    ecog: { ecog: '2' },
+    khorana: { cancer: 'very_high', height: '170', weight: '105', platelet: '400', hemoglobin: '90', leukocyte: '12', esa: false },
+    mascc: { burden: 'mild', no_hypotension: true, no_copd: true, tumor_type: 'solid', prior_fungal: false, no_dehydration: true, outpatient: true, age: '45' },
+    albi: { bilirubin: '30', albumin: '35' },
+    'child-pugh': { bilirubin: '40', albumin: '30', inr: '2.0', ascites: 'mild', encephalopathy: 'none' },
+    ipi: { age: '70', ldh: true, ecog: '2', stage: true, extranodal: true },
+    damico: { tstage: 't2c', psa: '25', gleason: '8' },
   };
   for (const tool of tools) {
     const result = tool.calculate(samples[tool.id]);
@@ -154,4 +162,127 @@ test('血肌酐、校正血钙、血浆渗透压与 QTc', () => {
   const qtc60 = calc('qtc', { qt: '400', hr: '60' });
   assert.equal(qtc60.value, '400.0');
   near(qtc.value, 447.21, 0.05);
+});
+
+test('Calvert 卡铂剂量：公式、GFR 封顶与输出单位', () => {
+  const capped = calc('calvert-carboplatin', { auc: '6', gfr: '150', mode: 'cap' });
+  assert.equal(capped.value, '900');
+  assert.equal(capped.unit, 'mg');
+  assert.ok(capped.details.find((item) => item.label === '采用的有效 GFR').value.includes('125'));
+  assert.equal(calc('calvert-carboplatin', { auc: '5', gfr: '60', mode: 'cap' }).value, '425');
+  const raw = calc('calvert-carboplatin', { auc: '6', gfr: '150', mode: 'raw' });
+  assert.equal(raw.value, '1050');
+  assert.equal(calc('calvert-carboplatin', { auc: '6', gfr: '150' }).value, '900', '未指定口径时按 FDA 封顶口径');
+  const normal = calc('calvert-carboplatin', { auc: '6', gfr: '100', mode: 'raw' });
+  assert.equal(normal.value, '750');
+  assert.equal(normal.details.find((item) => item.label === '未封顶剂量').value, '750 mg');
+});
+
+test('ECOG：0–5 级、语意与色调', () => {
+  assert.equal(calc('ecog', { ecog: '0' }).value, '0');
+  assert.equal(calc('ecog', { ecog: '0' }).tone, 'good');
+  const grade2 = calc('ecog', { ecog: '2' });
+  assert.equal(grade2.value, '2');
+  assert.equal(grade2.label, 'ECOG 2 · 能走动和自理，不能工作');
+  assert.equal(grade2.tone, 'watch');
+  assert.equal(calc('ecog', { ecog: '4' }).tone, 'alert');
+  assert.equal(calc('ecog', { ecog: '5' }).tone, 'alert');
+  assert.ok(calc('ecog', { ecog: '3' }).interpretation.includes('有限自理'));
+});
+
+test('Khorana：肿瘤部位、阈值、BMI 与风险分组', () => {
+  const high = calc('khorana', { cancer: 'very_high', height: '170', weight: '105', platelet: '400', hemoglobin: '90', leukocyte: '12', esa: false });
+  assert.equal(high.value, '6');
+  assert.equal(high.label, 'Khorana 6 分 · 高危');
+  assert.equal(high.tone, 'alert');
+  const low = calc('khorana', { cancer: 'other', height: '170', weight: '65', platelet: '200', hemoglobin: '130', leukocyte: '7', esa: false });
+  assert.equal(low.value, '0');
+  assert.equal(low.label, 'Khorana 0 分 · 低危');
+  assert.equal(low.tone, 'good');
+  const intermediate = calc('khorana', { cancer: 'high', height: '170', weight: '65', platelet: '200', hemoglobin: '130', leukocyte: '7', esa: false });
+  assert.equal(intermediate.value, '1');
+  assert.equal(intermediate.tone, 'watch');
+  const threshold = calc('khorana', { cancer: 'other', height: '170', weight: '65', platelet: '349', hemoglobin: '100', leukocyte: '11', esa: false });
+  assert.equal(threshold.value, '0', '349、100、11 均未达到计分阈值');
+  const esa = calc('khorana', { cancer: 'other', height: '170', weight: '65', platelet: '200', hemoglobin: '130', leukocyte: '7', esa: true });
+  assert.equal(esa.value, '1');
+});
+
+test('MASCC：评分、实体瘤/血液肿瘤规则与低危阈值', () => {
+  const low = calc('mascc', { burden: 'mild', no_hypotension: true, no_copd: true, tumor_type: 'solid', prior_fungal: false, no_dehydration: true, outpatient: true, age: '45' });
+  assert.equal(low.value, '26');
+  assert.equal(low.label, '低危（MASCC ≥21 分）');
+  assert.equal(low.tone, 'good');
+  const notLow = calc('mascc', { burden: 'moderate', no_hypotension: true, no_copd: true, tumor_type: 'heme', prior_fungal: true, no_dehydration: true, outpatient: true, age: '45' });
+  assert.equal(notLow.value, '20');
+  assert.equal(notLow.label, '非低危（MASCC <21 分）');
+  assert.equal(notLow.tone, 'watch');
+  const hemeNoFungal = calc('mascc', { burden: 'severe', no_hypotension: false, no_copd: false, tumor_type: 'heme', prior_fungal: false, no_dehydration: false, outpatient: false, age: '70' });
+  assert.equal(hemeNoFungal.value, '4');
+  const solidPriorFungal = calc('mascc', { burden: 'severe', no_hypotension: false, no_copd: false, tumor_type: 'solid', prior_fungal: true, no_dehydration: false, outpatient: false, age: '70' });
+  assert.equal(solidPriorFungal.value, '4', '实体瘤即使有既往真菌感染仍计 4 分');
+});
+
+test('ALBI：公式、分级与标准单位', () => {
+  const grade1 = calc('albi', { bilirubin: '10', albumin: '42' });
+  assert.equal(grade1.value, '-2.91');
+  assert.equal(grade1.label, 'ALBI 1级');
+  assert.equal(grade1.tone, 'good');
+  const grade2 = calc('albi', { bilirubin: '30', albumin: '35' });
+  assert.equal(grade2.value, '-2.00');
+  assert.equal(grade2.label, 'ALBI 2级');
+  assert.equal(grade2.tone, 'watch');
+  const grade3 = calc('albi', { bilirubin: '100', albumin: '25' });
+  assert.equal(grade3.value, '-0.80');
+  assert.equal(grade3.label, 'ALBI 3级');
+  assert.equal(grade3.tone, 'alert');
+  assert.ok(grade2.details.some((item) => item.value.includes('log10')));
+});
+
+test('Child-Pugh：五项评分、分界值与 A/B/C 分级', () => {
+  const a = calc('child-pugh', { bilirubin: '20', albumin: '40', inr: '1.2', ascites: 'none', encephalopathy: 'none' });
+  assert.equal(a.value, '5');
+  assert.equal(a.label, 'Child-Pugh A级');
+  assert.equal(a.tone, 'good');
+  const b = calc('child-pugh', { bilirubin: '40', albumin: '30', inr: '2.0', ascites: 'mild', encephalopathy: 'none' });
+  assert.equal(b.value, '9');
+  assert.equal(b.label, 'Child-Pugh B级');
+  assert.equal(b.tone, 'watch');
+  const c = calc('child-pugh', { bilirubin: '60', albumin: '25', inr: '2.5', ascites: 'moderate', encephalopathy: 'moderate' });
+  assert.equal(c.value, '15');
+  assert.equal(c.label, 'Child-Pugh C级');
+  assert.equal(c.tone, 'alert');
+  const edge = calc('child-pugh', { bilirubin: '51', albumin: '35', inr: '2.3', ascites: 'none', encephalopathy: 'none' });
+  assert.equal(edge.value, '8', '51 μmol/L、35 g/L、INR 2.3 分别对应 2、2、2 分');
+});
+
+test('IPI：五项因素、0–5 分组与原始生存率', () => {
+  const low = calc('ipi', { age: '50', ldh: false, ecog: '0', stage: false, extranodal: false });
+  assert.equal(low.value, '0');
+  assert.equal(low.label, 'IPI 0 分 · 低危');
+  assert.equal(low.tone, 'good');
+  const lowIntermediate = calc('ipi', { age: '70', ldh: true, ecog: '0', stage: false, extranodal: false });
+  assert.equal(lowIntermediate.value, '2');
+  assert.equal(lowIntermediate.label, 'IPI 2 分 · 低-中危');
+  const highIntermediate = calc('ipi', { age: '70', ldh: true, ecog: '2', stage: false, extranodal: false });
+  assert.equal(highIntermediate.value, '3');
+  assert.equal(highIntermediate.tone, 'alert');
+  const high = calc('ipi', { age: '70', ldh: true, ecog: '2', stage: true, extranodal: true });
+  assert.equal(high.value, '5');
+  assert.equal(high.label, 'IPI 5 分 · 高危');
+  assert.ok(high.details.some((item) => item.label === '原始研究 5 年总生存率' && item.value === '26%'));
+  assert.equal(calc('ipi', { age: '60', ldh: false, ecog: '1', stage: false, extranodal: false }).value, '0');
+});
+
+test("D'Amico：T 分期、PSA、Gleason 与低/中/高危", () => {
+  assert.equal(calc('damico', { tstage: 't1_t2a', psa: '8', gleason: '6' }).value, '低危');
+  assert.equal(calc('damico', { tstage: 't1_t2a', psa: '10', gleason: '6' }).value, '低危');
+  assert.equal(calc('damico', { tstage: 't2b', psa: '8', gleason: '6' }).value, '中危');
+  assert.equal(calc('damico', { tstage: 't1_t2a', psa: '8', gleason: '7' }).value, '中危');
+  assert.equal(calc('damico', { tstage: 't1_t2a', psa: '15', gleason: '6' }).value, '中危');
+  assert.equal(calc('damico', { tstage: 't1_t2a', psa: '20', gleason: '6' }).value, '中危');
+  assert.equal(calc('damico', { tstage: 't2c', psa: '5', gleason: '6' }).value, '高危');
+  assert.equal(calc('damico', { tstage: 't1_t2a', psa: '25', gleason: '6' }).value, '高危');
+  assert.equal(calc('damico', { tstage: 't1_t2a', psa: '5', gleason: '8' }).value, '高危');
+  assert.equal(calc('damico', { tstage: 't1_t2a', psa: '8', gleason: '6' }).tone, 'good');
 });
