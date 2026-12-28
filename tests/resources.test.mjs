@@ -6,21 +6,21 @@ import { videos, videoCategories } from '../src/data/videos.ts';
 import { works, workCategories } from '../src/data/works.ts';
 
 test('图书总数与古籍来源分层正确', () => {
-  assert.equal(books.length, 1178);
-  assert.equal(books.filter((book) => book.language === '文言文').length, 1177);
+  assert.equal(books.length, 1208);
+  assert.equal(books.filter((book) => book.language === '文言文').length, 1207);
   assert.equal(books.filter((book) => book.language === '中文').length, 1);
   assert.ok(books.every((book) => ['文言文', '中文'].includes(book.language)));
   assert.ok(books.every((book) => /[\u3400-\u9fff]/.test(book.title)), '中文书库不得混入外文原题');
   assert.equal(books.filter((book) => !book.shelf).length, 0);
-  assert.equal(books.filter((book) => book.shelf === '书格影印').length, 36);
+  assert.equal(books.filter((book) => book.shelf === '书格影印').length, 66);
   assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 1142);
-  assert.equal(books.filter((book) => book.category === '中医经典').length, 121);
-  assert.equal(books.filter((book) => book.category === '临证各科').length, 872);
-  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 131);
-  assert.equal(books.filter((book) => book.category === '医史与人文').length, 54);
+  assert.equal(books.filter((book) => book.category === '中医经典').length, 130);
+  assert.equal(books.filter((book) => book.category === '临证各科').length, 884);
+  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 139);
+  assert.equal(books.filter((book) => book.category === '医史与人文').length, 55);
   assert.equal(books.filter((book) => !['中医经典', '临证各科', '本草与食疗', '医史与人文'].includes(book.category)).length, 0);
   assert.equal(books.filter((book) => book.sourceLabel === '中国哲学书电子化计划').length, 0);
-  assert.equal(books.filter((book) => book.sourceLabel === '书格 Shuge').length, 36);
+  assert.equal(books.filter((book) => book.sourceLabel === '书格 Shuge').length, 66);
   assert.equal(books.filter((book) => book.sourceLabel === '墨尔本大学图书馆').length, 28);
   assert.equal(books.filter((book) => book.sourceLabel === '不列颠哥伦比亚大学图书馆').length, 7);
   assert.equal(books.filter((book) => book.id.startsWith('openrn-') || book.id.startsWith('openstax-') || book.id.startsWith('ncbi-')).length, 0);
@@ -44,15 +44,20 @@ test('全部图书字段完整、ID 唯一且为 https 链接', () => {
 
 test('中医古籍只保留可下载的图书馆影印内容，并为每本书提供题名封面', () => {
   const classics = books.filter((book) => book.shelf);
-  assert.equal(classics.length, 1178);
+  assert.equal(classics.length, 1208);
   assert.ok(classics.every((book) => book.coverTitle?.trim()));
   assert.ok(classics.every((book) => book.format.includes('下载')));
   assert.ok(!classics.some((book) => /ctext\.org|中国哲学书电子化计划/i.test(JSON.stringify(book))));
   assert.ok(!books.some((book) => book.id.startsWith('ctext-')));
 
   const shuge = classics.filter((book) => book.sourceLabel === '书格 Shuge');
-  assert.equal(shuge.length, 36);
-  assert.ok(shuge.every((book) => book.format === '高清影印本 · 书格页面提供下载入口'));
+  assert.equal(shuge.length, 66);
+  const legacyShuge = shuge.filter((book) => !book.id.startsWith('shuge-m-'));
+  const storageShuge = shuge.filter((book) => book.id.startsWith('shuge-m-'));
+  assert.equal(legacyShuge.length, 36);
+  assert.ok(legacyShuge.every((book) => book.format === '高清影印本 · 书格页面提供下载入口'));
+  assert.equal(storageShuge.length, 30);
+  assert.ok(storageShuge.every((book) => book.format === '古籍影印本 · 书格存储整本 PDF 下载'));
 
   const waseda = classics.filter((book) => book.sourceLabel === '早稻田大学图书馆');
   assert.equal(waseda.length, 144);
@@ -114,10 +119,14 @@ test('新增美国国会图书馆与巴伐利亚国立图书馆可下载古籍�
 test('书格与海外馆藏条目来自明确机构且链接域名正确', () => {
   const shuge = books.filter((book) => book.shelf === '书格影印');
   assert.ok(shuge.every((book) => book.sourceLabel === '书格 Shuge'));
-  assert.ok(shuge.every((book) => /^https:\/\/(www|old)\.shuge\.org\//.test(book.url)));
+  const legacyShuge = shuge.filter((book) => !book.id.startsWith('shuge-m-'));
+  const storageShuge = shuge.filter((book) => book.id.startsWith('shuge-m-'));
+  assert.ok(legacyShuge.every((book) => /^https:\/\/(www|old)\.shuge\.org\//.test(book.url)));
+  assert.equal(storageShuge.length, 30);
+  assert.ok(storageShuge.every((book) => /^https:\/\/shuge\.hanjihebi\.com\/p\//.test(book.url)));
   assert.equal(new Set(shuge.map((book) => book.title)).size, shuge.length, '同一书格古籍不得重复收录');
   // 新增书格条目必须使用当前 www.shuge.org 的 /view/ 详情页。
-  const currentShuge = shuge.filter((book) => book.id !== 'shuge-ben-cao-gang-mu'
+  const currentShuge = legacyShuge.filter((book) => book.id !== 'shuge-ben-cao-gang-mu'
     && book.id !== 'shuge-huangdi-neijing-suwen'
     && book.id !== 'shuge-xin-kan-ling-shu'
     && book.id !== 'shuge-he-jia-shi-shang-han-lun'
@@ -148,13 +157,18 @@ test('书格与海外馆藏条目来自明确机构且链接域名正确', () =>
 
 test('书格条目逐馆记录原藏机构，馆藏统计不再低估哈佛与国会图书馆', () => {
   const shuge = books.filter((book) => book.sourceLabel === '书格 Shuge');
-  assert.equal(shuge.length, 36);
-  assert.ok(shuge.every((book) => Array.isArray(book.holdings) && book.holdings.length >= 1));
-  assert.ok(shuge.every((book) => new Set(book.holdings).size === book.holdings.length));
-  assert.ok(shuge.every((book) => book.holdings.every((name) => name && name !== '书格 Shuge')));
+  assert.equal(shuge.length, 66);
+  const legacyShuge = shuge.filter((book) => !book.id.startsWith('shuge-m-'));
+  const storageShuge = shuge.filter((book) => book.id.startsWith('shuge-m-'));
+  assert.equal(legacyShuge.length, 36);
+  assert.ok(legacyShuge.every((book) => Array.isArray(book.holdings) && book.holdings.length >= 1));
+  assert.ok(legacyShuge.every((book) => new Set(book.holdings).size === book.holdings.length));
+  assert.ok(legacyShuge.every((book) => book.holdings.every((name) => name && name !== '书格 Shuge')));
+  assert.equal(storageShuge.filter((book) => book.holdings?.length).length, 3);
+  assert.ok(storageShuge.every((book) => !book.holdings || book.holdings.every((name) => name && name !== '书格 Shuge')));
 
   const counts = Object.fromEntries(countBookHoldings(books));
-  assert.equal(Object.keys(counts).length, 20);
+  assert.equal(Object.keys(counts).length, 22);
   assert.equal(counts['巴伐利亚国立图书馆'], 73);
   assert.equal(counts['美国国会图书馆'], 67);
   assert.equal(counts['墨尔本大学图书馆'], 28);
@@ -166,10 +180,12 @@ test('书格条目逐馆记录原藏机构，馆藏统计不再低估哈佛与�
   assert.equal(counts['日本内阁文库'], 12);
   assert.equal(counts['京都大学图书馆'], 5);
   assert.equal(counts['宫内厅书陵部'], 4);
-  assert.equal(counts['台北故宫博物院'], 4);
+  assert.equal(counts['台北故宫博物院'], 5);
+  assert.equal(counts['南京中医药大学图书馆'], 1);
+  assert.equal(counts['韩国国家图书馆'], 1);
   assert.equal(counts['台北国家图书馆'], 2);
   assert.equal(counts['香港中文大学图书馆'], 2);
-  assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), 1186);
+  assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), 1189);
 
   const byId = (id) => books.find((book) => book.id === id);
   assert.deepEqual(byId('shuge-huangdi-neijing-suwen')?.holdings, ['哈佛大学图书馆', '台北国家图书馆']);
