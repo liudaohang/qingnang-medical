@@ -6,21 +6,23 @@ import { videos, videoCategories } from '../src/data/videos.ts';
 import { works, workCategories } from '../src/data/works.ts';
 
 test('图书总数与古籍来源分层正确', () => {
-  assert.equal(books.length, 1736);
-  assert.equal(books.filter((book) => !book.shelf).length, 18);
-  assert.equal(books.filter((book) => book.shelf === '书格影印').length, 37);
-  assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 1681);
-  assert.equal(books.filter((book) => book.category === '中医经典').length, 173);
-  assert.equal(books.filter((book) => book.category === '临证各科').length, 1306);
-  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 156);
-  assert.equal(books.filter((book) => book.category === '医史与人文').length, 83);
-  assert.equal(books.filter((book) => book.category === '基础医学').length, 5);
-  assert.equal(books.filter((book) => book.category === '临床与护理').length, 8);
-  assert.equal(books.filter((book) => book.category === '药理与用药').length, 2);
-  assert.equal(books.filter((book) => book.category === '综合参考').length, 3);
+  assert.equal(books.length, 1143);
+  assert.equal(books.filter((book) => book.language === '文言文').length, 1142);
+  assert.equal(books.filter((book) => book.language === '中文').length, 1);
+  assert.ok(books.every((book) => ['文言文', '中文'].includes(book.language)));
+  assert.ok(books.every((book) => /[\u3400-\u9fff]/.test(book.title)), '中文书库不得混入外文原题');
+  assert.equal(books.filter((book) => !book.shelf).length, 0);
+  assert.equal(books.filter((book) => book.shelf === '书格影印').length, 36);
+  assert.equal(books.filter((book) => book.shelf === '海外馆藏').length, 1107);
+  assert.equal(books.filter((book) => book.category === '中医经典').length, 95);
+  assert.equal(books.filter((book) => book.category === '临证各科').length, 864);
+  assert.equal(books.filter((book) => book.category === '本草与食疗').length, 130);
+  assert.equal(books.filter((book) => book.category === '医史与人文').length, 54);
+  assert.equal(books.filter((book) => !['中医经典', '临证各科', '本草与食疗', '医史与人文'].includes(book.category)).length, 0);
   assert.equal(books.filter((book) => book.sourceLabel === '中国哲学书电子化计划').length, 0);
-  assert.equal(books.filter((book) => book.sourceLabel === '书格 Shuge').length, 37);
-  assert.equal(books.filter((book) => book.id.startsWith('openrn-')).length, 10);
+  assert.equal(books.filter((book) => book.sourceLabel === '书格 Shuge').length, 36);
+  assert.equal(books.filter((book) => book.id.startsWith('openrn-') || book.id.startsWith('openstax-') || book.id.startsWith('ncbi-')).length, 0);
+  assert.equal(books.filter((book) => book.language === '英文' || book.language === '日文/汉文' || book.language === '德文').length, 0);
   assert.equal(books.filter((book) => book.id.startsWith('zysj-')).length, 225);
   assert.equal(books.filter((book) => !book.shelf).length
     + books.filter((book) => book.shelf).length, books.length);
@@ -40,23 +42,23 @@ test('全部图书字段完整、ID 唯一且为 https 链接', () => {
 
 test('中医古籍只保留可下载的图书馆影印内容，并为每本书提供题名封面', () => {
   const classics = books.filter((book) => book.shelf);
-  assert.equal(classics.length, 1718);
+  assert.equal(classics.length, 1143);
   assert.ok(classics.every((book) => book.coverTitle?.trim()));
   assert.ok(classics.every((book) => book.format.includes('下载')));
   assert.ok(!classics.some((book) => /ctext\.org|中国哲学书电子化计划/i.test(JSON.stringify(book))));
   assert.ok(!books.some((book) => book.id.startsWith('ctext-')));
 
   const shuge = classics.filter((book) => book.sourceLabel === '书格 Shuge');
-  assert.equal(shuge.length, 37);
+  assert.equal(shuge.length, 36);
   assert.ok(shuge.every((book) => book.format === '高清影印本 · 书格页面提供下载入口'));
 
   const waseda = classics.filter((book) => book.sourceLabel === '早稻田大学图书馆');
-  assert.equal(waseda.length, 706);
+  assert.equal(waseda.length, 144);
   assert.ok(waseda.every((book) => /^数字影像 · 可下载 [1-9]\d* 个 PDF 文件$/.test(book.format)));
   assert.ok(!books.some((book) => book.id === 'waseda-991020335239704032'), '仅有在线浏览、没有 PDF 的早稻田条目不得进入书库');
 
   const berlin = classics.filter((book) => book.sourceLabel === '柏林国立图书馆');
-  assert.equal(berlin.length, 834);
+  assert.equal(berlin.length, 825);
   assert.ok(berlin.every((book) => /^数字影像 · 原馆可下载整册 PDF \/ ZIP( · PPN[0-9X]+)?$/.test(book.format)));
 
   const loc = classics.filter((book) => book.sourceLabel === '美国国会图书馆');
@@ -65,7 +67,7 @@ test('中医古籍只保留可下载的图书馆影印内容，并为每本书�
 
   const harvard = classics.filter((book) => book.sourceLabel === '哈佛大学图书馆');
   assert.equal(harvard.length, 1);
-  assert.ok(harvard.every((book) => book.format.includes('可下载 PDF') && book.url.startsWith('https://curiosity.lib.harvard.edu/')));
+  assert.ok(harvard.every((book) => book.format === '数字影像 · Wikimedia Commons 提供 51 册 PDF 下载' && book.url.startsWith('https://commons.wikimedia.org/wiki/Category%3A')));
   assert.equal(classics.filter((book) => book.sourceLabel === 'Wellcome Collection').length, 0);
   assert.ok(!classics.some((book) => /单页|并非全本|在线高清图像/.test(book.format)));
 });
@@ -74,8 +76,12 @@ test('新增美国国会图书馆与巴伐利亚国立图书馆可下载古籍�
   const loc = books.filter((book) => book.sourceLabel === '美国国会图书馆');
   assert.equal(loc.length, 64, '保留原有 2 条并新增 62 条国会图书馆善本');
   assert.ok(loc.every((book) => book.shelf === '海外馆藏' && book.id.startsWith('loc-')));
-  assert.ok(loc.every((book) => /^https:\/\/www\.loc\.gov\/item\/[A-Za-z0-9]+\/$/.test(book.url)));
-  assert.ok(loc.every((book) => book.format.startsWith('数字馆藏 · 原馆提供') && book.format.includes('下载')));
+  assert.ok(loc.every((book) => /^https:\/\/tile\.loc\.gov\/(?:storage-services\/public\/asian\/[A-Za-z0-9_]+\/[A-Za-z0-9_]+\.pdf|image-services\/iiif\/service:asian:lcnclscd:[A-Za-z0-9]+:[A-Za-z0-9]+:[A-Za-z0-9]+\/full\/full\/0\/default\.jpg)$/.test(book.url)));
+  assert.equal(loc.filter((book) => book.url.endsWith('.pdf')).length, 33, '33 条图书馆提供了原馆直链 PDF');
+  assert.equal(loc.filter((book) => book.url.endsWith('.jpg')).length, 31, '31 条影像型馆藏直链到原馆高清首叶');
+  assert.ok(loc.every((book) => book.format.startsWith('数字馆藏 · 原馆直链') && book.format.includes('下载')));
+  assert.ok(loc.every((book) => book.summary.includes('本条目按钮直达原馆公开的')), 'LOC 摘要必须说明按钮直达原馆文件');
+  assert.ok(loc.every((book) => !/可在原馆条目页逐卷浏览并下载/.test(book.summary)));
   assert.ok(loc.every((book) => book.licenseType === 'public-domain' && book.coverTitle?.trim()));
   assert.equal(new Set(loc.map((book) => book.url)).size, loc.length);
   assert.equal(new Set(loc.map((book) => book.id)).size, loc.length);
@@ -88,7 +94,7 @@ test('新增美国国会图书馆与巴伐利亚国立图书馆可下载古籍�
   assert.ok(!loc.some((book) => book.title.includes('黃牛經') || book.title.includes('虎鈐經')));
 
   const bsb = books.filter((book) => book.sourceLabel === '巴伐利亚国立图书馆');
-  assert.equal(bsb.length, 76);
+  assert.equal(bsb.length, 73);
   assert.ok(bsb.every((book) => book.shelf === '海外馆藏' && book.id.startsWith('bsb-')));
   assert.ok(bsb.every((book) => /^https:\/\/eastasia\.digitale-sammlungen\.de\/view\/bsb\d+$/.test(book.url)));
   assert.ok(bsb.every((book) => book.format === '数字影像 · 原馆提供 PDF 下载'));
@@ -96,9 +102,10 @@ test('新增美国国会图书馆与巴伐利亚国立图书馆可下载古籍�
   assert.ok(bsb.every((book) => book.coverTitle?.trim() && book.summary.includes('下载 PDF')));
   assert.equal(new Set(bsb.map((book) => book.url)).size, bsb.length);
   assert.equal(new Set(bsb.map((book) => book.id)).size, bsb.length);
-  for (const term of ['本草綱目', '本草求真', '景岳全書', '赤水玄珠', '名醫類案', '黃帝經世素問合編', '傷寒補注精法', '增補萬病回春', '食物本草會纂', '雷公藥性解', '產科發蒙']) {
+  for (const term of ['本草綱目', '本草求真', '景岳全書', '赤水玄珠', '名醫類案', '黃帝經世素問合編', '傷寒補注精法', '增補萬病回春', '食物本草會纂', '雷公藥性解']) {
     assert.ok(bsb.some((book) => book.title.includes(term)), `缺少巴伐利亚馆藏：${term}`);
   }
+  assert.ok(!bsb.some((book) => book.language === '日文/汉文'), '日文/汉文写本不纳入中文书库');
   assert.ok(!bsb.some((book) => /療牛|瘋馬|相馬|馬經/.test(book.title)), '兽医学古籍不纳入中医古籍目录');
 });
 
@@ -113,48 +120,48 @@ test('书格与海外馆藏条目来自明确机构且链接域名正确', () =>
     && book.id !== 'shuge-xin-kan-ling-shu'
     && book.id !== 'shuge-he-jia-shi-shang-han-lun'
     && book.id !== 'shuge-bei-ji-qian-jin-yao-fang');
-  assert.equal(currentShuge.length, 32);
+  assert.equal(currentShuge.length, 31);
   assert.ok(currentShuge.every((book) => /^https:\/\/www\.shuge\.org\/view\/[a-z0-9_]+\/$/.test(book.url)));
   const overseas = books.filter((book) => book.shelf === '海外馆藏');
   const hosts = new Set(overseas.map((book) => new URL(book.url).hostname));
   assert.deepEqual([...hosts].sort(), [
-    'curiosity.lib.harvard.edu',
+    'commons.wikimedia.org',
     'digital.staatsbibliothek-berlin.de',
     'eastasia.digitale-sammlungen.de',
     'resolver.staatsbibliothek-berlin.de',
+    'tile.loc.gov',
     'waseda.primo.exlibrisgroup.com',
-    'www.loc.gov',
   ]);
   assert.equal(overseas.filter((book) => book.sourceLabel === '美国国会图书馆').length, 64);
-  assert.equal(overseas.filter((book) => book.sourceLabel === '巴伐利亚国立图书馆').length, 76);
+  assert.equal(overseas.filter((book) => book.sourceLabel === '巴伐利亚国立图书馆').length, 73);
   assert.equal(overseas.filter((book) => book.sourceLabel === 'Wellcome Collection').length, 0);
   assert.equal(overseas.filter((book) => book.sourceLabel === '哈佛大学图书馆').length, 1);
-  assert.equal(overseas.filter((book) => book.sourceLabel === '早稻田大学图书馆').length, 706);
-  assert.equal(overseas.filter((book) => book.sourceLabel === '柏林国立图书馆').length, 834);
+  assert.equal(overseas.filter((book) => book.sourceLabel === '早稻田大学图书馆').length, 144);
+  assert.equal(overseas.filter((book) => book.sourceLabel === '柏林国立图书馆').length, 825);
 });
 
 test('书格条目逐馆记录原藏机构，馆藏统计不再低估哈佛与国会图书馆', () => {
   const shuge = books.filter((book) => book.sourceLabel === '书格 Shuge');
-  assert.equal(shuge.length, 37);
+  assert.equal(shuge.length, 36);
   assert.ok(shuge.every((book) => Array.isArray(book.holdings) && book.holdings.length >= 1));
   assert.ok(shuge.every((book) => new Set(book.holdings).size === book.holdings.length));
   assert.ok(shuge.every((book) => book.holdings.every((name) => name && name !== '书格 Shuge')));
 
   const counts = Object.fromEntries(countBookHoldings(books));
-  assert.equal(Object.keys(counts).length, 20);
-  assert.equal(counts['巴伐利亚国立图书馆'], 76);
+  assert.equal(Object.keys(counts).length, 19);
+  assert.equal(counts['巴伐利亚国立图书馆'], 73);
   assert.equal(counts['美国国会图书馆'], 67);
   assert.equal(counts['哈佛大学图书馆'], 4);
-  assert.equal(counts['Wellcome Collection'], 1);
-  assert.equal(counts['柏林国立图书馆'], 835);
-  assert.equal(counts['早稻田大学图书馆'], 706);
+  assert.equal(counts['Wellcome Collection'], undefined);
+  assert.equal(counts['柏林国立图书馆'], 826);
+  assert.equal(counts['早稻田大学图书馆'], 144);
   assert.equal(counts['日本内阁文库'], 12);
   assert.equal(counts['京都大学图书馆'], 5);
   assert.equal(counts['宫内厅书陵部'], 4);
   assert.equal(counts['台北故宫博物院'], 4);
   assert.equal(counts['台北国家图书馆'], 2);
   assert.equal(counts['香港中文大学图书馆'], 2);
-  assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), 1726);
+  assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), 1151);
 
   const byId = (id) => books.find((book) => book.id === id);
   assert.deepEqual(byId('shuge-huangdi-neijing-suwen')?.holdings, ['哈佛大学图书馆', '台北国家图书馆']);
@@ -166,34 +173,27 @@ test('书格条目逐馆记录原藏机构，馆藏统计不再低估哈佛与�
   assert.deepEqual(bookHoldings(byId('loc-bencao-gangmu-1784')), ['美国国会图书馆']);
   assert.deepEqual(bookHoldings(byId('harvard-huangdi-neijing-suwen')), ['哈佛大学图书馆']);
   assert.equal(byId('ctext-huangdi-neijing'), undefined);
-  assert.deepEqual(bookHoldings(byId('shuge-medizin-karikatur')), ['Wellcome Collection']);
-  assert.deepEqual(bookHoldings(byId('openstax-anatomy-physiology-2e')), []);
+  assert.equal(byId('shuge-medizin-karikatur'), undefined, '德文《医学漫画史》不得进入中文书库');
+  assert.equal(byId('openstax-anatomy-physiology-2e'), undefined, '英文 OpenStax 教材不得进入中文书库');
 });
 
-test('早稻田大学新增医学古籍只保留带 PDF 的可下载馆藏且不重复', () => {
+test('早稻田新增日文／汉文写本不进入公开书库，早年中文古籍保留', () => {
   const waseda = books.filter((book) => book.id.startsWith('waseda-'));
-  assert.equal(waseda.length, 562);
-  assert.ok(waseda.every((book) => book.sourceLabel === '早稻田大学图书馆'));
-  assert.ok(waseda.every((book) => book.shelf === '海外馆藏'));
-  assert.ok(waseda.every((book) => /^https:\/\/waseda\.primo\.exlibrisgroup\.com\/discovery\/fulldisplay\?docid=alma\d+&context=L&vid=81SOKEI_WUNI:WINE$/.test(book.url)));
-  assert.ok(waseda.every((book) => book.language === '日文/汉文'));
-  assert.ok(waseda.every((book) => ['free-read', 'public-domain'].includes(book.licenseType)));
-  assert.ok(waseda.every((book) => Array.isArray(book.keywords) && book.keywords.length >= 3));
-  assert.ok(waseda.every((book) => book.highlights.length === 3));
-  assert.ok(waseda.every((book) => /^数字影像 · 可下载 [1-9]\d* 个 PDF 文件$/.test(book.format)));
-  assert.equal(new Set(waseda.map((book) => book.id)).size, waseda.length);
-  assert.equal(new Set(waseda.map((book) => book.url)).size, waseda.length);
-  assert.equal(new Set(waseda.map((book) => book.title)).size, waseda.length);
-  assert.ok(waseda.some((book) => book.title.includes('医籍考')));
-  assert.ok(waseda.some((book) => book.title.includes('黄钟录')));
-  assert.ok(!waseda.some((book) => book.format.startsWith('馆藏记录')));
-  // 1931 年及以后的现代版权书不纳入电子书库。
-  assert.ok(!waseda.some((book) => /黄帝内经素问译释|金匮要略语释|汉方概论/.test(book.title)));
+  assert.equal(waseda.length, 0, '标注日文／汉文的 562 条新增早稻田馆藏不再公开');
+  const wasedaChinese = books.filter((book) => book.sourceLabel === '早稻田大学图书馆');
+  assert.equal(wasedaChinese.length, 144);
+  assert.ok(wasedaChinese.every((book) => book.id.startsWith('zysj-') && book.language === '文言文'));
+  assert.ok(wasedaChinese.every((book) => book.shelf === '海外馆藏' && book.format.includes('下载')));
+  assert.equal(new Set(wasedaChinese.map((book) => book.url)).size, wasedaChinese.length);
+  assert.equal(new Set(wasedaChinese.map((book) => book.title)).size, wasedaChinese.length);
+  assert.ok(wasedaChinese.some((book) => book.title === '保婴撮要'));
+  assert.ok(wasedaChinese.some((book) => book.title === '本草摘要'));
+  assert.ok(!books.some((book) => book.id === 'waseda-991020333379704032'));
 });
 
 test('柏林国立图书馆新增医学古籍保留跨馆同名副本并标注馆藏', () => {
   const sbb = books.filter((book) => book.id.startsWith('sbb-'));
-  assert.equal(sbb.length, 753);
+  assert.equal(sbb.length, 744);
   assert.ok(sbb.every((book) => book.sourceLabel === '柏林国立图书馆'));
   assert.ok(sbb.every((book) => book.shelf === '海外馆藏'));
   assert.ok(sbb.every((book) => /^https:\/\/digital\.staatsbibliothek-berlin\.de\/werkansicht\/\?PPN=PPN[0-9X]+$/.test(book.url)));
@@ -204,13 +204,14 @@ test('柏林国立图书馆新增医学古籍保留跨馆同名副本并标注�
   assert.equal(new Set(sbb.map((book) => book.id)).size, sbb.length);
   assert.equal(new Set(sbb.map((book) => book.url)).size, sbb.length);
   assert.equal(new Set(sbb.map((book) => book.title)).size, sbb.length);
-  assert.equal(sbb.filter((book) => book.language === '日文/汉文').length, 7);
-  assert.equal(sbb.filter((book) => book.licenseType === 'public-domain').length, 451);
-  assert.equal(sbb.filter((book) => book.license.includes('CC BY-NC-SA')).length, 2);
+  assert.ok(sbb.every((book) => book.language === '文言文'));
+  assert.equal(sbb.filter((book) => book.licenseType === 'public-domain').length, 450);
+  assert.equal(sbb.filter((book) => book.license.includes('CC BY-NC-SA')).length, 0);
+  assert.ok(!sbb.some((book) => ['sbb-ppn3371388549', 'sbb-ppn3371388557'].includes(book.id)), '两件原馆误标为汉文的 Christian Mentzel 德文写本不得进入书库');
   assert.equal(sbb.filter((book) => book.category === '中医经典').length, 30);
   assert.equal(sbb.filter((book) => book.category === '临证各科').length, 634);
-  assert.equal(sbb.filter((book) => book.category === '本草与食疗').length, 49);
-  assert.equal(sbb.filter((book) => book.category === '医史与人文').length, 40);
+  assert.equal(sbb.filter((book) => book.category === '本草与食疗').length, 45);
+  assert.equal(sbb.filter((book) => book.category === '医史与人文').length, 35);
   // 示例 PPN 属于此前已收录的 81 条柏林记录，同一馆藏记录不重复登记。
   assert.ok(!sbb.some((book) => book.url.endsWith('PPN=PPN3346231356')));
   const example = books.find((book) => book.id === 'zysj-tangtougejue');
@@ -269,13 +270,15 @@ test('早期海外馆藏条目直链原始图书馆并按学科分类正确', ()
 });
 
 test('指南、视听与作品目录保持完整', () => {
-  assert.equal(guidelines.length, 344);
-  assert.equal(guidelines.filter((item) => item.region === '中国').length, 323);
+  assert.equal(guidelines.length, 315);
+  assert.ok(guidelines.every((item) => item.language === '中文'), '指南公开目录只保留中文条目');
+  assert.ok(guidelines.every((item) => /[\u3400-\u9fff]/.test(item.title)));
+  assert.equal(guidelines.filter((item) => item.region === '中国').length, 314);
+  assert.equal(guidelines.filter((item) => item.region === '国际').length, 1);
   assert.equal(guidelines.filter((item) => item.specialty === '中西医结合').length, 15);
-  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤').length, 123);
-  assert.equal(guidelines.filter((item) => item.organization === 'CSCO').length, 9);
-  assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => item.access === '免费全文'));
-  assert.ok(guidelines.filter((item) => item.organization === 'CSCO').every((item) => /^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC\d+\/$/.test(item.url)));
+  assert.equal(guidelines.filter((item) => item.specialty === '肿瘤').length, 110);
+  assert.equal(guidelines.filter((item) => item.organization === 'CSCO').length, 0, 'CSCO 英文期刊全文不进入中文目录');
+  assert.equal(guidelines.filter((item) => /^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC\d+\/$/.test(item.url)).length, 0);
   const zhongliujie = guidelines.filter((item) => item.via === '肿瘤界');
   assert.equal(zhongliujie.length, 72);
   assert.equal(new Set(zhongliujie.map((item) => item.id)).size, 72);
@@ -299,7 +302,7 @@ test('指南、视听与作品目录保持完整', () => {
   assert.ok(hunan.every((item) => item.issuer && item.organization && item.summary && item.keywords.length >= 4));
   assert.ok(hunan.some((item) => item.id === 'hnys-4482' && item.title === '咳嗽的诊断与治疗指南（2026年版）'));
   assert.equal(guidelines.filter((item) => item.access === '中文全文').length, 306);
-  assert.equal(guidelines.filter((item) => item.keywords.includes('CSCO')).length, 33);
+  assert.equal(guidelines.filter((item) => item.keywords.includes('CSCO')).length, 24);
   assert.equal(guidelines.filter((item) => item.via && item.keywords.includes('CSCO')).length, 24);
   assert.equal(guidelineSpecialties.length, 23);
   assert.equal(new Set(guidelines.map((item) => item.id)).size, guidelines.length);

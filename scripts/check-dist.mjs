@@ -54,8 +54,34 @@ for (const file of htmlFiles) {
   if (metaValue('property', 'og:url') !== canonical) failures.push(`${label}: og:url 与 canonical 不一致`);
 }
 
-for (const required of ['index.html', 'classics/index.html', 'western/index.html', 'books/index.html', 'guidelines/index.html', 'residency/index.html', '404.html']) {
+for (const required of ['index.html', 'classics/index.html', 'books/index.html', 'guidelines/index.html', 'residency/index.html', '404.html']) {
   if (!htmlFiles.some((file) => relative(dist, file).replaceAll('\\', '/') === required)) failures.push(`缺少输出页面：${required}`);
+}
+if (existsSync(join(dist, 'western', 'index.html'))) failures.push('英文书栏目 western/ 已删除，不应继续生成空页面');
+
+const searchPage = join(dist, 'search', 'index.html');
+if (!existsSync(searchPage)) {
+  failures.push('缺少输出页面：search/index.html');
+} else {
+  const searchHtml = readFileSync(searchPage, 'utf8');
+  if (searchHtml.includes('id="search-index"')) failures.push('搜索页仍把完整索引内联在 HTML 中，会阻塞页面加载');
+  const searchScripts = [...searchHtml.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((match) => join(dist, match[1]));
+  if (!searchScripts.some((file) => existsSync(file) && readFileSync(file, 'utf8').includes('/search-index.json'))) failures.push('搜索页脚本未引用独立的 /search-index.json 索引');
+  if (statSync(searchPage).size > 200_000) failures.push(`搜索页 HTML 过大（${statSync(searchPage).size} 字节），索引应保持异步加载`);
+}
+const searchIndexFile = join(dist, 'search-index.json');
+if (!existsSync(searchIndexFile)) {
+  failures.push('缺少独立搜索索引：search-index.json');
+} else {
+  try {
+    const searchData = JSON.parse(readFileSync(searchIndexFile, 'utf8'));
+    if (!Array.isArray(searchData) || searchData.length < 1539) failures.push('search-index.json 条目数不足或格式错误');
+    if (!searchData.every((item) => item.title && item.text && item.url?.startsWith('/'))) failures.push('search-index.json 存在字段不完整的条目');
+    if (searchData.some((item) => (item.type === 'book' && item.typeLabel !== '中医古籍') || /#(?:openstax-|openrn-|ncbi-|waseda-|sbb-ppn33713885)/.test(item.url))) failures.push('search-index.json 仍包含已排除的英文或非中文条目');
+    if (searchData.some((item) => item.type === 'guideline' && !/[\u3400-\u9fff]/.test(item.title))) failures.push('search-index.json 仍包含无中文题名的英文指南');
+  } catch (error) {
+    failures.push(`search-index.json 解析失败：${error.message}`);
+  }
 }
 
 const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
@@ -67,7 +93,7 @@ if (!locations.length) failures.push('sitemap 中没有找到 URL');
 for (const location of locations) {
   if (!location.startsWith(`${siteOrigin}/`)) failures.push(`sitemap URL 未指向 ${siteOrigin}: ${location}`);
 }
-for (const path of ['/classics/', '/western/', '/books/', '/guidelines/', '/residency/']) {
+for (const path of ['/classics/', '/books/', '/guidelines/', '/residency/']) {
   if (!locations.some((location) => location === `${siteOrigin}${path}`)) failures.push(`sitemap 未包含 ${path}`);
 }
 

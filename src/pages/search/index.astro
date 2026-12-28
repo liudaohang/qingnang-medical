@@ -1,59 +1,45 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import { books, bookHoldings } from '../../data/books';
-import { guidelines } from '../../data/guidelines';
-import { residency } from '../../data/residency';
-import { videos } from '../../data/videos';
-import { works, workCategories } from '../../data/works';
-import { tools } from '../../scripts/tools.js';
-
-const index = [
-  ...books.map((b) => ({ type: 'book', typeLabel: b.shelf ? '中医古籍' : '西医书籍', title: b.title, description: b.summary, url: `/books/#${b.id}`, meta: `${b.category} · ${b.sourceLabel || b.language} · ${b.license}`, text: `${b.title} ${b.englishTitle || ''} ${b.author} ${b.summary} ${b.highlights.join(' ')} ${(b.keywords || []).join(' ')} ${b.category} ${b.language} ${b.license} ${b.audience} ${b.sourceLabel || ''} ${b.shelf || ''} ${bookHoldings(b).join(' ')}` })),
-  ...guidelines.map((g) => ({ type: 'guideline', typeLabel: '指南共识', title: g.title, description: g.summary, url: `/guidelines/#${g.id}`, meta: `${g.region} · ${g.organization} · ${g.year} · ${g.specialty}`, text: `${g.title} ${g.issuer} ${g.organization} ${g.summary} ${g.keywords.join(' ')} ${g.specialty} ${g.region} ${g.year} ${g.access} ${g.via ?? ''}` })),
-  ...tools.map((t) => ({ type: 'tool', typeLabel: '医学工具', title: t.name, description: t.summary, url: `/tools/${t.id}/`, meta: `${t.category} · ${t.shortName}`, text: `${t.name} ${t.shortName} ${t.category} ${t.summary} ${t.keywords.join(' ')} ${t.evidence}` })),
-  ...videos.map((v) => ({ type: 'video', typeLabel: '医学视听', title: v.name, description: v.description, url: `/videos/#${v.id}`, meta: `${v.source} · ${v.provider} · ${v.category}`, text: `${v.name} ${v.provider} ${v.category} ${v.description} ${v.focus.join(' ')} ${v.language} ${v.level} ${v.source}` })),
-  ...residency.map((r) => ({ type: 'residency', typeLabel: '规培资源', title: r.title, description: r.description, url: `/residency/#${r.id}`, meta: `${r.category} · ${r.source} · ${r.access}`, text: `${r.title} ${r.category} ${r.source} ${r.via} ${r.format} ${r.access} ${r.year || ''} ${r.spec || ''} ${r.description} ${r.focus.join(' ')} ${r.note || ''}` })),
-  ...works.map((w) => ({ type: 'work', typeLabel: '个人作品', title: w.title, description: w.summary, url: `/works/#${w.slug}`, meta: `${workCategories.find((c) => c.id === w.category)?.name || ''} · ${w.type} · ${w.date}`, text: `${w.title} ${w.type} ${w.summary} ${w.tags.join(' ')}` })),
-];
-const counts: Record<string, number> = { all: index.length, book: books.length, guideline: guidelines.length, tool: tools.length, video: videos.length, residency: residency.length, work: works.length };
-const typeLabels: Record<string, string> = { all: '全部', book: '图书', guideline: '指南共识', tool: '工具', video: '视听', residency: '规培', work: '作品' };
+import { searchIndex as index, searchCounts as counts, searchTypeLabels as typeLabels } from '../../scripts/search-index.js';
+const labels: Record<string, string> = typeLabels;
+const stats: Record<string, number> = counts;
 ---
-<BaseLayout title="全站搜索" description="搜索青囊传承全部中医古籍、西医书籍、指南共识、计算工具、规培资源、医学视听课程与个人作品。" active="/search/">
+<BaseLayout title="全站搜索" description="搜索青囊传承中文资料库：可下载的中文中医古籍、中文指南共识、临床计算工具、中文规培与视听课程、个人作品。" active="/search/">
   <section class="page-hero search-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>全站搜索</span></nav>
       <span class="kicker">Search the Library</span>
       <h1 class="page-title">在青囊传承里，<span class="accent">找答案</span>。</h1>
-      <p class="page-lead">一个搜索框，同时查找中医古籍、西医书籍、指南共识、计算工具、规培资源、医学视听课程与个人作品。搜索只在浏览器本地完成，不会上传你的关键词。</p>
+      <p class="page-lead">一个搜索框，同时查找可下载的中文中医古籍、中文指南共识、计算工具、规培资源、医学视听课程与个人作品。公开目录只收中文目标资料，简体和繁体均保留；搜索在浏览器本地完成，不会上传关键词。</p>
       <form class="global-search" id="globalSearch" action="/search/" method="get" role="search">
         <Icon name="search" size={22} />
         <input id="searchInput" type="search" name="q" placeholder="输入疾病、工具、机构或关键词，例如：高血压、eGFR、GCS" aria-label="搜索全站内容" autocomplete="off" autofocus />
         <button type="submit">搜索</button>
       </form>
+      <noscript><p class="search-hint">站内搜索需要浏览器启用 JavaScript，请启用后刷新页面。</p></noscript>
     </div>
   </section>
   <section class="search-section">
     <div class="container">
       <div class="search-chips" role="group" aria-label="按内容类型筛选">
-        {Object.entries(typeLabels).map(([type, label]) => <button class:list={['chip', type === 'all' && 'is-active']} type="button" data-type={type}>{label} <span style="opacity:.62;margin-left:3px;">{counts[type]}</span></button>)}
+        {Object.entries(labels).map(([type, label]) => <button class:list={['chip', type === 'all' && 'is-active']} type="button" data-type={type}>{label} <span style="opacity:.62;margin-left:3px;">{stats[type]}</span></button>)}
       </div>
-      <p class="search-hint" id="searchSummary" aria-live="polite">共收录 {index.length} 条内容。</p>
-      <div class="search-results" id="searchResults"></div>
-      <div class="empty-state" id="searchEmpty" hidden><strong>没有找到相关内容</strong><p>试试更短的关键词，例如“高血压”“心律”“换算”，或切换到“全部”。</p></div>
+      <p class="search-hint" id="searchSummary" aria-live="polite">正在加载 {index.length} 条搜索索引，请稍候…</p>
+      <div class="search-results" id="searchResults" aria-busy="true"></div>
+      <div class="empty-state" id="searchEmpty" hidden><strong>输入关键词开始搜索</strong><p>试试“高血压”“eGFR”“针灸”或“规培”，也可以在上方切换内容类型。</p></div>
       <p class="search-hint">提示：站内搜索为本地关键词匹配，不连接外部搜索引擎，也不会记录或分析你的搜索词。</p>
     </div>
   </section>
-  <script id="search-index" type="application/json" is:inline set:html={JSON.stringify(index)}></script>
   <script>
     // @ts-nocheck
-    const dataNode = document.getElementById('search-index');
-    const index = dataNode ? JSON.parse(dataNode.textContent || '[]') : [];
     const input = document.getElementById('searchInput');
     const form = document.getElementById('globalSearch');
     const results = document.getElementById('searchResults');
     const empty = document.getElementById('searchEmpty');
     const summary = document.getElementById('searchSummary');
+    const emptyTitle = empty?.querySelector('strong');
+    const emptyCopy = empty?.querySelector('p');
     const chips = Array.from(document.querySelectorAll('.search-chips [data-type]'));
     const params = new URLSearchParams(window.location.search);
     let activeType = params.get('type') || 'all';
@@ -62,17 +48,64 @@ const typeLabels: Record<string, string> = { all: '全部', book: '图书', guid
 
     const initials = { book: '书', guideline: '指', tool: '算', video: '视', residency: '规', work: '作' };
     const ariaLabels = { book: '医学图书', guideline: '指南共识', tool: '医学工具', video: '医学视听', residency: '规培资源', work: '个人作品' };
+    const MAX_RESULTS = 200;
+    let searchIndexData = null;
+    let loadFailed = false;
+
+    const setEmpty = (title, copy) => {
+      if (emptyTitle) emptyTitle.textContent = title;
+      if (emptyCopy) emptyCopy.textContent = copy;
+    };
+
+    const getScore = (item, query, tokens) => {
+      const title = item.title.toLowerCase();
+      const description = (item.description || '').toLowerCase();
+      const meta = (item.meta || '').toLowerCase();
+      if (title === query) return 0;
+      if (title.startsWith(query)) return 1;
+      if (title.includes(query)) return 2;
+      if (tokens.every((token) => title.includes(token))) return 3;
+      if (description.includes(query)) return 4;
+      if (tokens.every((token) => description.includes(token))) return 5;
+      if (meta.includes(query)) return 6;
+      return 7;
+    };
 
     const render = () => {
-      const query = input.value.trim().toLowerCase();
+      chips.forEach((chip) => chip.classList.toggle('is-active', chip.dataset.type === activeType));
+      if (!searchIndexData) {
+        results.replaceChildren();
+        results.setAttribute('aria-busy', 'true');
+        empty.hidden = true;
+        summary.textContent = loadFailed ? '搜索索引加载失败，请刷新页面重试。' : '正在加载全站搜索索引，请稍候…';
+        return;
+      }
+
+      const rawQuery = input.value.trim();
+      const query = rawQuery.toLowerCase();
       const tokens = query.split(/\s+/).filter(Boolean);
-      const matched = index.filter((item) => {
-        if (activeType !== 'all' && item.type !== activeType) return false;
-        const haystack = `${item.text} ${item.typeLabel} ${item.meta}`.toLowerCase();
-        return tokens.every((token) => haystack.includes(token));
-      });
+      const scoped = searchIndexData.filter((item) => activeType === 'all' || item.type === activeType);
+      const scope = activeType === 'all' ? '' : `在“${ariaLabels[activeType]}”中`;
+
+      if (!tokens.length) {
+        results.replaceChildren();
+        results.setAttribute('aria-busy', 'false');
+        setEmpty('输入关键词开始搜索', '试试“高血压”“eGFR”“针灸”或“规培”，也可以在上方切换内容类型。');
+        empty.hidden = false;
+        summary.textContent = `${scope}共收录 ${scoped.length} 条内容，输入关键词开始探索。`;
+        return;
+      }
+
+      const matched = scoped
+        .filter((item) => {
+          const haystack = `${item.text} ${item.typeLabel} ${item.meta}`.toLowerCase();
+          return tokens.every((token) => haystack.includes(token));
+        })
+        .map((item, position) => ({ item, position, score: getScore(item, query, tokens) }))
+        .sort((a, b) => a.score - b.score || a.position - b.position);
+
       results.replaceChildren();
-      matched.forEach((item) => {
+      matched.slice(0, MAX_RESULTS).forEach(({ item }) => {
         const link = document.createElement('a');
         link.className = 'search-result';
         link.href = item.url;
@@ -103,13 +136,17 @@ const typeLabels: Record<string, string> = { all: '全部', book: '图书', guid
         link.append(icon, copy, arrow);
         results.appendChild(link);
       });
-      empty.hidden = matched.length !== 0;
-      const scope = activeType === 'all' ? '' : `在“${ariaLabels[activeType]}”中`;
-      summary.textContent = query
-        ? `${scope}找到 ${matched.length} 条与“${input.value.trim()}”相关的内容。`
-        : `${scope}共收录 ${matched.length} 条内容，输入关键词开始探索。`;
-      chips.forEach((chip) => chip.classList.toggle('is-active', chip.dataset.type === activeType));
+      results.setAttribute('aria-busy', 'false');
+      if (matched.length) {
+        empty.hidden = true;
+      } else {
+        setEmpty('没有找到相关内容', '试试更短的关键词，例如“高血压”“心律”“换算”，或切换到“全部”。');
+        empty.hidden = false;
+      }
+      const limitNote = matched.length > MAX_RESULTS ? `先显示最相关的前 ${MAX_RESULTS} 条，可输入更精确的关键词缩小范围。` : '';
+      summary.textContent = `${scope}找到 ${matched.length} 条与“${rawQuery}”相关的内容。${limitNote}`;
     };
+
     const syncUrl = () => {
       const next = new URLSearchParams();
       if (input.value.trim()) next.set('q', input.value.trim());
@@ -117,9 +154,31 @@ const typeLabels: Record<string, string> = { all: '全部', book: '图书', guid
       const query = next.toString();
       window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
     };
+
     input.addEventListener('input', () => { render(); syncUrl(); });
     form.addEventListener('submit', (event) => { event.preventDefault(); render(); syncUrl(); });
     chips.forEach((chip) => chip.addEventListener('click', () => { activeType = chip.dataset.type; render(); syncUrl(); }));
+
     render();
+    fetch('/search-index.json', { cache: 'no-cache' })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((data) => {
+        if (!Array.isArray(data) || !data.length) throw new Error('搜索索引为空');
+        searchIndexData = data;
+        loadFailed = false;
+        render();
+      })
+      .catch((error) => {
+        console.error('搜索索引加载失败', error);
+        loadFailed = true;
+        results.replaceChildren();
+        results.setAttribute('aria-busy', 'false');
+        setEmpty('搜索索引加载失败', '请检查网络连接后刷新页面重试。');
+        empty.hidden = false;
+        summary.textContent = '搜索索引加载失败，请刷新页面重试。';
+      });
   </script>
 </BaseLayout>

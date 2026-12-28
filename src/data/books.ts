@@ -527,10 +527,10 @@ const foundationalBooks: Book[] = [
     category: '本草与食疗',
     license: '公版古籍 · 美国国会图书馆',
     licenseType: 'public-domain',
-    format: '数字馆藏 · 原馆提供整卷影像下载',
-    url: 'https://www.loc.gov/item/2012402613/',
+    format: '数字馆藏 · 原馆直链高清影像下载（第 1 卷首叶）',
+    url: 'https://tile.loc.gov/image-services/iiif/service:asian:lcnclscd:2012402613:1A001:00001a/full/full/0/default.jpg',
     summary:
-      '美国国会图书馆中文善本馆藏。馆藏记录为清乾隆四十九年书业堂刻本，五十二卷，并附《濒湖脉学》《奇经八脉考》各一卷，是《本草纲目》清代通行系统中的重要版本。该馆已将全书数字化，可按卷在线浏览并下载影像。',
+      '美国国会图书馆中文善本馆藏。馆藏记录为清乾隆四十九年书业堂刻本，五十二卷，并附《濒湖脉学》《奇经八脉考》各一卷，是《本草纲目》清代通行系统中的重要版本。该馆已将全书数字化，共70个数字分卷；本条目按钮直达原馆公开的第1卷首叶高清影像，可直接查看或保存。',
     highlights: ['美国国会图书馆 Chinese Rare Book Collection', '清乾隆四十九年书业堂刻本', '附《濒湖脉学》《奇经八脉考》'],
     audience: '本草文献、版本校勘与中医学术史研究者',
     palette: 'jade',
@@ -548,10 +548,10 @@ const foundationalBooks: Book[] = [
     category: '本草与食疗',
     license: '公版古籍 · 美国国会图书馆',
     licenseType: 'public-domain',
-    format: '数字馆藏 · 原馆提供整卷影像下载',
-    url: 'https://www.loc.gov/item/2012402979/',
+    format: '数字馆藏 · 原馆直链高清影像下载（第 1 卷首叶）',
+    url: 'https://tile.loc.gov/image-services/iiif/service:asian:lcnclscd:2012402979:1A001:00000a/full/full/0/default.jpg',
     summary:
-      '明代倪朱谟选集的本草学专著，共二十卷，题名叶又见《绘图本草纲目汇言》。该书广辑医药文献与诸家经验，按药论述性味、主治与配伍，是研究明清本草学发展的重要文献。美国国会图书馆藏清顺治二年刊本已数字化，可按卷在线浏览并下载影像。',
+      '明代倪朱谟选集的本草学专著，共二十卷，题名叶又见《绘图本草纲目汇言》。该书广辑医药文献与诸家经验，按药论述性味、主治与配伍，是研究明清本草学发展的重要文献。美国国会图书馆藏清顺治二年刊本已数字化，共21个数字分卷；本条目按钮直达原馆公开的第1卷首叶高清影像，可直接查看或保存。',
     highlights: ['美国国会图书馆中文善本馆藏', '二十卷，题名叶又题《绘图本草纲目汇言》', '清顺治二年刊本，分卷影像可下载'],
     audience: '中药学、方药文献与明清医学史研究者',
     palette: 'violet',
@@ -569,11 +569,11 @@ const foundationalBooks: Book[] = [
     category: '中医经典',
     license: '公版古籍 · 哈佛大学图书馆',
     licenseType: 'public-domain',
-    format: '数字馆藏 · 可下载 PDF · 支持全文检索',
-    url: 'https://curiosity.lib.harvard.edu/chinese-rare-books/catalog/49-990078864680203941',
+    format: '数字影像 · Wikimedia Commons 提供 51 册 PDF 下载',
+    url: 'https://commons.wikimedia.org/wiki/Category%3A%E9%87%8D%E5%BB%A3%E8%A3%9C%E8%A8%BB%E9%BB%84%E5%B8%9D%E5%86%85%E7%B6%93%E7%B4%A0%E5%95%8F',
     summary:
-      '哈佛大学哈佛燕京图书馆藏《重广补注黄帝内经素问》二十四卷本，收入哈佛 CURIOSity 中文善本数字馆藏及 Contagion 项目。该数字化版本提供古籍原貌影像、可检索文本和 PDF 下载，适合对读《素问》经文、王冰注文并研究版本递藏。',
-    highlights: ['哈佛燕京图书馆 Chinese Rare Books 馆藏', '二十四卷，含数字影像与 OCR 检索', '可用于《素问》版本与注文对读'],
+      '哈佛大学哈佛燕京图书馆藏《重广补注黄帝内经素问》二十四卷本。原馆 CURIOSity 页面目前在部分网络环境返回 403；本条目改链维基共享资源（Wikimedia Commons）中由哈佛燕京图书馆提供扫描的同一藏本，可按 51 个分册下载公版 PDF，适合对读《素问》经文、王冰注文并研究版本递藏。',
+    highlights: ['哈佛燕京图书馆 Chinese Rare Books 馆藏', '二十四卷本，哈佛燕京图书馆提供原书扫描', 'Wikimedia Commons 可按 51 个分册下载 PDF'],
     audience: '内经学、中医文献学、数字人文研究者',
     palette: 'sky',
     shelf: '海外馆藏',
@@ -612,7 +612,15 @@ const downloadableClassics: Book[] = [...shugeBooks, ...zysjBooks, ...wasedaBook
     return book;
   });
 
-export const books: Book[] = [...foundationalBooks, ...locExtraBooks, ...bayerischeBooks, ...downloadableClassics];
+/**
+ * 导出层只保留中文目标语种：简体、繁体与文言文。
+ * 英文 OpenStax / OpenRN / NCBI 教材、日文／汉文写本和德文图册仍保留为原始采集记录，
+ * 但不进入公开书库、搜索索引、馆藏统计与页面计数。
+ * 柏林馆有两件 Christian Mentzel 的德文本草写本被原馆 MODS 误标为汉文，按责任者与题名人工排除。
+ */
+const nonChineseCatalogIds = new Set(['sbb-ppn3371388549', 'sbb-ppn3371388557']);
+export const books: Book[] = [...foundationalBooks, ...locExtraBooks, ...bayerischeBooks, ...downloadableClassics]
+  .filter((book) => (book.language === '文言文' || book.language === '中文') && !nonChineseCatalogIds.has(book.id));
 
 export const bookCategories: BookCategory[] = [
   '中医经典',

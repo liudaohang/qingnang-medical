@@ -30,7 +30,7 @@ export const oncologyTools = [
       'Calvert AH, et al. Carboplatin dosage: prospective evaluation of a simple formula based on renal function. J Clin Oncol. 1989;7(11):1748–1756. DOI: 10.1200/JCO.1989.7.11.1748；NCI CTEP. Carboplatin dosing information letter. 2010.',
     sources: [
       { label: 'DOI · Calvert 1989 原始论文', url: 'https://doi.org/10.1200/JCO.1989.7.11.1748' },
-      { label: 'NCI CTEP · 卡铂剂量安全信息（2010）', url: 'https://ctep.cancer.gov/content/docs/Carboplatin_Information_Letter.pdf' },
+      { label: 'PMC · 肿瘤患者 GFR 评估与卡铂剂量上限', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12644916/' },
     ],
     clinicalNote:
       'Calvert 公式：卡铂总剂量（mg）= 目标 AUC（mg·min/mL）×（GFR + 25）。NCI CTEP 2010 年卡铂剂量安全信息建议，当以估算 GFR 替代实测 GFR 时，将 GFR 上限设为 125 mL/min，以减少过量风险；本工具可选择是否采用该封顶。输入应为 mL/min 的 GFR 或按药品说明书/机构规范使用的肌酐清除率，不能直接把按体表面积标准化的 eGFR 数值代入。目标 AUC、联合方案、肾功能动态变化、骨髓抑制和剂量取整均需由肿瘤专科医生核对。',

@@ -4,7 +4,6 @@ import Icon from '../../components/Icon.astro';
 import { guidelines, guidelineRegions, guidelineSpecialties } from '../../data/guidelines';
 const chinaCount = guidelines.filter((g) => g.region === '中国').length;
 const intlCount = guidelines.length - chinaCount;
-const cscoCount = guidelines.filter((g) => g.organization === 'CSCO').length;
 const oncologyCount = guidelines.filter((g) => g.specialty === '肿瘤').length;
 const zhongliujieCount = guidelines.filter((g) => g.via === '肿瘤界').length;
 const hunanCount = guidelines.filter((g) => g.via === '湖南药事服务网').length;
@@ -12,7 +11,7 @@ const chineseFullCount = guidelines.filter((g) => g.access === '中文全文').l
 const cscoChineseCount = guidelines.filter((g) => g.via && g.keywords.includes('CSCO')).length;
 const hunanOncologyCount = guidelines.filter((g) => g.via === '湖南药事服务网' && g.specialty === '肿瘤').length;
 ---
-<BaseLayout title="指南共识" description={`青囊传承指南共识导航：${guidelines.length} 部指南与共识，肿瘤方向 ${oncologyCount} 部。含 CSCO 官方期刊 PMC 英文全文或更新 ${cscoCount} 条，并收录近三年中文指南与共识全文 ${chineseFullCount} 条（肿瘤界 ${zhongliujieCount} 条、湖南药事服务网 ${hunanCount} 条）。涵盖高血压、糖尿病、心衰、卒中、中西医结合、感染及 WHO、NICE、KDIGO、ADA、GINA、GOLD 等国际指南。`} active="/guidelines/">
+<BaseLayout title="指南共识" description={`青囊传承中文指南共识导航：${guidelines.length} 部中文指南与共识，肿瘤方向 ${oncologyCount} 部。其中中文全文 ${chineseFullCount} 条（肿瘤界 ${zhongliujieCount} 条、湖南药事服务网 ${hunanCount} 条）。只收录中文目标资料，简体和繁体均保留；英文原文、英文解读与国际英文版不列入。`} active="/guidelines/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>指南共识</span></nav>
@@ -20,8 +19,8 @@ const hunanOncologyCount = guidelines.filter((g) => g.via === '湖南药事服�
         <div>
           <span class="kicker">Clinical Guidelines</span>
           <h1 class="page-title">指南与<span class="accent">共识</span></h1>
-          <p class="page-lead">指南是临床决策的起点，而不是终点。这里汇集中国临床指南、中西医结合共识以及国际权威机构指南的官方、期刊、出版方或公开全文入口，并标注发布机构、版本年份与适用主题。近期新增 {hunanCount} 条湖南药事服务网近三年指南、共识全文，以及 {zhongliujieCount} 条肿瘤界中文全文，并保留 CSCO 官方期刊 PMC 英文全文或更新 {cscoCount} 条；同时纳入 ASCO、ESMO、NCCN 及中文肿瘤相关共识，可在“专科方向”中选择“肿瘤”查看。</p>
-          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="guideline" size={14} /> {guidelines.length} 部指南与共识</span><span class="tag tag-gold">中国 {chinaCount} 部</span><span class="tag tag-sky">国际 {intlCount} 部</span><span class="tag tag-violet">CSCO PMC {cscoCount} 条</span><span class="tag tag-muted">肿瘤 {oncologyCount} 部</span><span class="tag tag-jade">中文全文 {chineseFullCount} 条</span></div>
+          <p class="page-lead">指南是临床决策的起点，而不是终点。这里只收录中文指南与共识，简体和繁体均保留：共 {guidelines.length} 部，涵盖中国临床指南、中西医结合共识及中文译本的公开全文入口，并标注发布机构、版本年份与适用主题。其中湖南药事服务网近三年中文全文 {hunanCount} 条、肿瘤界中文全文 {zhongliujieCount} 条，含 CSCO 中文指南与共识 {cscoChineseCount} 条。英文原文、英文解读与国际英文版不进入公开目录，可在“专科方向”中选择“肿瘤”查看。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="guideline" size={14} /> {guidelines.length} 部中文指南与共识</span><span class="tag tag-gold">中国 {chinaCount} 部</span><span class="tag tag-sky">国际中文版 {intlCount} 部</span><span class="tag tag-violet">CSCO 中文 {cscoChineseCount} 条</span><span class="tag tag-muted">肿瘤 {oncologyCount} 部</span><span class="tag tag-jade">中文全文 {chineseFullCount} 条</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">循证<br>为纲<small>GUIDELINES</small></div>
       </div>
@@ -31,7 +30,7 @@ const hunanOncologyCount = guidelines.filter((g) => g.via === '湖南药事服�
     <div class="container">
       <div class="catalog-toolbar">
         <div class="toolbar-row">
-          <label class="search-box"><Icon name="search" size={17} /><input id="guidelineSearch" type="search" placeholder="搜索疾病、机构或关键词，例如：CSCO、肺癌、KDIGO" aria-label="搜索指南共识" autocomplete="off" /></label>
+          <label class="search-box"><Icon name="search" size={17} /><input id="guidelineSearch" type="search" placeholder="搜索疾病、机构或关键词，例如：高血压、肺癌、CSCO" aria-label="搜索中文指南共识" autocomplete="off" /></label>
           <span class="result-count" id="guidelineCount" aria-live="polite">显示 {guidelines.length} / {guidelines.length} 条</span>
         </div>
         <div class="toolbar-row">
@@ -49,7 +48,7 @@ const hunanOncologyCount = guidelines.filter((g) => g.via === '湖南药事服�
       </div>
       <div class="local-banner rare-banner tumor-banner"><strong><Icon name="spark" size={16} /> 新增 · 湖南药事服务网指南与共识 {hunanCount} 条</strong><span>已从湖南药事服务网“指南•规范•共识”栏目第 1–61 页逐篇核验，只纳入 2024–2026 年标题明确为指南或共识、且载有完整 PDF 或完整正文的条目；旧版、指南解读、精简版、多指南合集以及与现有目录重复的条目均不纳入。<button class="inline-filter-button" id="showHnysFullText" type="button">只看湖南药事服务网</button></span></div>
       <div class="local-banner rare-banner tumor-banner"><strong><Icon name="spark" size={16} /> 新增 · 肿瘤界中文全文 {zhongliujieCount} 条</strong><span>已从肿瘤界“指南共识”栏目及后续分页逐篇核验，只收录近三年内载有完整正文、期刊版式全文或完整正式文件的指南、共识与临床指导文件。发布报道、指南解读、合集盘点、新书推荐、患者版、精简版以及法规和目录类页面均不纳入。<button class="inline-filter-button" id="showChineseFullText" type="button">只看肿瘤界</button></span></div>
-      <div class="local-banner rare-banner tumor-banner"><strong><Icon name="spark" size={16} /> 肿瘤指南 · 免费全文入口</strong><span>已收录 {oncologyCount} 条肿瘤相关指南与共识：CSCO 官方期刊 PMC 英文全文或更新 {cscoCount} 条、肿瘤界 {zhongliujieCount} 条、湖南药事服务网肿瘤相关 {hunanOncologyCount} 条，以及 ASCO、ESMO、NCCN 和中文肿瘤筛查、乳腺癌相关共识。<button class="inline-filter-button" id="showOncology" type="button">只看肿瘤指南</button></span></div>
+      <div class="local-banner rare-banner tumor-banner"><strong><Icon name="spark" size={16} /> 中文指南 · 只留可读全文</strong><span>已收录 {oncologyCount} 条肿瘤相关中文指南与共识：其中肿瘤界 {zhongliujieCount} 条、湖南药事服务网肿瘤相关 {hunanOncologyCount} 条，均提供中文全文入口。英文原文、英文解读与国际英文版不再列入；可在“肿瘤”专科下查看全部中文肿瘤指南。<button class="inline-filter-button" id="showOncology" type="button">只看肿瘤指南</button></span></div>
       <div class="catalog-grid guidelines-grid" id="guidelineGrid">
         {guidelines.map((g) => (
           <article class="guideline-card" id={g.id} data-region={g.region} data-specialty={g.specialty} data-search={`${g.title} ${g.issuer} ${g.organization} ${g.specialty} ${g.summary} ${g.keywords.join(' ')} ${g.year} ${g.language} ${g.access} ${g.via ?? ''}`}>
@@ -68,7 +67,7 @@ const hunanOncologyCount = guidelines.filter((g) => g.via === '湖南药事服�
         ))}
       </div>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配指南</strong><p id="emptyCopy">试试更短的关键词，或切换地区与专科。</p></div>
-      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>阅读提示：</strong>本站仅整理指南题名、发布机构与摘要性说明，不替代原文。CSCO 相关条目中，{cscoCount} 条为 PMC 英文全文或更新；另有 {cscoChineseCount} 条为 CSCO 专家委员会的中文全文，已分别纳入肿瘤界与湖南药事服务网中文全文列表。CSCO 中文专著版不在本目录收录范围。部分中文条目以期刊版式图片呈现全文。指南会随新证据更新，部分旧版可能已被替代；临床使用时请核对最新版本、适用人群、推荐强度与本地规范。中西医结合相关内容应以规范开展的中西医结合诊疗和执业范围为准。</span></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>阅读提示：</strong>本站仅整理中文指南的题名、发布机构与摘要性说明，不替代原文；公开目录只保留中文目标语种，简体和繁体均收，英文原文、英文解读与国际英文版不列入。{cscoChineseCount} 条 CSCO 相关中文全文已分别纳入肿瘤界与湖南药事服务网列表，CSCO 中文专著版不在本目录收录范围。部分中文条目以期刊版式图片呈现全文。指南会随新证据更新，部分旧版可能已被替代；临床使用时请核对最新版本、适用人群、推荐强度与本地规范。中西医结合相关内容应以规范开展的中西医结合诊疗和执业范围为准。</span></div>
     </div>
   </section>
   <script>

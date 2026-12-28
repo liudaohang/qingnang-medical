@@ -471,7 +471,7 @@ export const tools = [
     keywords: ['糖化血红蛋白', 'HbA1c', 'NGSP', 'IFCC', '糖尿病'],
     time: '约 1 分钟',
     evidence: 'IFCC–NGSP 主方程：NGSP(%) = 0.09148 × IFCC(mmol/mol) + 2.152；本工具使用等价式 mmol/mol = (% − 2.15) × 10.929。',
-    sources: [{ label: 'NGSP · IFCC 单位换算', url: 'https://www.ngsp.org/ifccngsp.asp' }],
+    sources: [{ label: 'NGSP · IFCC 单位换算', url: 'https://ngsp.org/ifccngsp.asp' }],
     clinicalNote: '两种单位描述的是同一检测结果，仅用于报告换算；不同检测方法、血红蛋白变异体和临床状态会影响 HbA1c 的解读。',
     fields: [
       { name: 'value', label: 'HbA1c 数值', type: 'number', unit: '', min: 1, max: 300, step: 0.1, placeholder: '例如 7.0（请留意所选单位）' },

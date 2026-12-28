@@ -3,16 +3,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { site, medicalDisclaimer, toolsDisclaimer } from '../../data/site';
 import { books, countBookHoldings } from '../../data/books';
-const zysjWasedaCount = books.filter((book) => book.id.startsWith('zysj-') && book.sourceLabel === '早稻田大学图书馆').length;
 const holdings = countBookHoldings(books);
 const holdingCount = (name: string) => holdings.find(([label]) => label === name)?.[1] ?? 0;
 const berlinCount = holdingCount('柏林国立图书馆');
-const sbbCount = books.filter((book) => book.id.startsWith('sbb-')).length;
 const wasedaCount = holdingCount('早稻田大学图书馆');
 const harvardCount = holdingCount('哈佛大学图书馆');
 const locCount = holdingCount('美国国会图书馆');
 const bsbCount = holdingCount('巴伐利亚国立图书馆');
-const wasedaDirectCount = wasedaCount - zysjWasedaCount;
+const shugeCount = books.filter((book) => book.sourceLabel === '书格 Shuge').length;
 ---
 <BaseLayout title="关于本站" description="青囊传承是一个面向中西医结合医学学习者的个人综合知识站，坚持开放获取、来源可追溯、隐私优先与内容真实。" active="/about/">
   <section class="page-hero">
@@ -20,7 +18,7 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>关于本站</span></nav>
       <span class="kicker">About qncc.net</span>
       <h1 class="page-title">一间开放的<span class="accent">个人医学书房</span></h1>
-      <p class="page-lead">“青囊”取自古代医家存放医书的青囊。本站由广州医科大学附属中医医院肿瘤中心刘平庄在业余时间手工搭建，用来记录零散但有用的医学资源，也希望能帮助更多医学爱好者学习；同时把散落在开放教材、官方指南、优质课程与个人思考中的医学知识，整理成一份既能系统阅读、又能顺手查阅的数字案头。</p>
+      <p class="page-lead">“青囊”取自古代医家存放医书的青囊。本站由广州医科大学附属中医医院肿瘤中心刘平庄在业余时间手工搭建，用来记录零散但有用的医学资源，也希望能帮助更多医学爱好者学习；公开目录只收中文目标资料，把散落在中医典籍、中文指南、优质课程与个人思考中的医学知识，整理成一份既能系统阅读、又能顺手查阅的数字案头。</p>
     </div>
   </section>
 
@@ -35,8 +33,8 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
     </aside>
     <div class="about-copy">
       <h2>为什么做这个网站？</h2>
-      <p>医学知识增长很快，真正稀缺的不是更多链接，而是经过筛选、结构清晰、来源可追溯的入口。对中西医结合医学学习者来说，既需要读《黄帝内经》《伤寒论》这样的经典，也需要理解现代循证指南、临床评分与开放教材。本站现收录 {books.length} 条图书与古籍，包括现代西医开放教材、书格高清影印善本，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的馆藏。所有中医古籍条目均为可下载的影印本，不收录纯文本网页或仅可在线浏览的条目。依据早稻田大学图书馆公开馆藏目录，选入带 PDF 文件的古典籍医学类（ヤ09）与文庫31 医学善本 {wasedaDirectCount} 部；依据柏林国立图书馆官方馆藏著录，选入可下载的东亚医学古籍 {sbbCount} 部（以 Slg. Unschuld 旧藏为主）；另从巴伐利亚国立图书馆数字东亚馆藏逐册核对 IIIF 元数据，选入可下载 PDF 的中医古籍 {bsbCount} 册，并从美国国会图书馆中国善本数字馆藏补入 62 条可下载善本。按原藏馆统计（同一条目可对应多个馆），早稻田大学图书馆藏本合计 {wasedaCount} 条，柏林国立图书馆藏本合计 {berlinCount} 条（含书格旧页《和家氏伤寒论》1 条）；巴伐利亚国立图书馆 {bsbCount} 条、哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条。同一著作在不同图书馆的藏本全部保留、各用自己的原始馆藏链接，主链接指向原馆数字馆藏或书格详情页；介绍据公开馆藏著录与目录资料编写。</p>
-      <p>青囊传承试图把这些内容放进同一套知识地图：用<span class="accent-jade">中医古籍</span>与<span class="accent-jade">西医书籍</span>打基础，用<span class="accent-jade">指南共识</span>跟进展，用<span class="accent-jade">临床工具</span>练思维，用<span class="accent-jade">规培资源</span>打磨住院医师基本功，用<span class="accent-jade">医学视听</span>拓宽视野，再用<span class="accent-jade">个人作品</span>记录自己的输出。</p>
+      <p>医学知识增长很快，真正稀缺的不是更多链接，而是经过筛选、结构清晰、来源可追溯的入口。本站公开书库只收中文目标语种、简繁均收：现收录 {books.length} 条可下载的中医古籍影印本，全部为文言文或中文，不收录英文教材、英文图书、日文或德文写本，也不收纯文本网页或仅在线浏览的条目。其中书格高清影印善本 {shugeCount} 条；海外馆藏来自早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、美国国会图书馆与哈佛大学图书馆等。按原藏馆统计（同一条目可对应多个馆），早稻田大学图书馆藏本合计 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条。同一著作的不同馆藏、不同版本分别保留；主链接指向原馆数字文件、馆藏页或书格详情页，介绍据公开馆藏著录编写。</p>
+      <p>青囊传承试图把这些内容放进同一套知识地图：用<span class="accent-jade">中文古籍</span>打基础，用<span class="accent-jade">中文指南共识</span>跟进展，用<span class="accent-jade">临床工具</span>练思维，用<span class="accent-jade">规培资源</span>打磨住院医师基本功，用<span class="accent-jade">医学视听</span>拓宽视野，再用<span class="accent-jade">个人作品</span>记录自己的输出。</p>
       <div class="principles">
         <div class="principle"><span><Icon name="shield" size={18} /></span><strong>合法开放</strong><p>只索引开放许可、合法免费或公版资源，不盗版、不搬运受版权保护的全文。</p></div>
         <div class="principle"><span><Icon name="book" size={18} /></span><strong>来源可查</strong><p>每本书、每部指南、每个工具都标注来源，便于回到原始文献核对。</p></div>
@@ -51,8 +49,8 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
       <h2><Icon name="book" size={25} /> 选材与版权原则</h2>
       <p>医学知识站的生命力在于可信和克制。本站对五类内容采用不同的整理方式：</p>
       <ul>
-        <li><strong>图书（中医古籍 / 西医书籍）：</strong>只选择 OpenStax、OpenRN 等采用 CC 开放许可的教材，NCBI Bookshelf 等官方免费在线资源，以及可下载的中医古籍影印本。早稻田大学补录条目以公版古籍为主，1931 年及以后的现代版权著作不纳入图书库；柏林国立图书馆条目依原馆公开元数据收录，包含 20 世纪写本、印本，馆藏授权状态（Public Domain Mark、CC BY-NC-SA 或未标注）以原馆记录为准。巴伐利亚国立图书馆条目依官方 IIIF 清单收录，公共领域标记或非商业用途（NoC-NC）等授权以原馆标注为准；美国国会图书馆条目依其中国善本数字馆藏记录收录。不同图书馆所藏的同一著作全部保留并各用本馆链接，仅避免同一图书馆同一馆藏记录的重复。书格页面标注的原藏馆已按条目补记，并纳入馆藏机构筛选；一条书目可对应多个馆。现代教材的 PDF 与全文、古籍高清影像均不转存到本站服务器，读者通过官方或出版方平台、原始图书馆馆藏页获取。</li>
-        <li><strong>指南共识：</strong>按标题、发布机构、地区、专科与年份建立索引，摘要由本站用中性语言概括，推荐意见须以原文及最新版为准；链接优先使用期刊官网、DOI 或指南发布机构官方地址。</li>
+        <li><strong>中文古籍：</strong>公开书库只保留中文目标语种的公版古籍影印本，文言文、简体和繁体均收；英文教材与书籍、日文／汉文写本和德文图册只保留在原始采集记录中，不进入公开书库、搜索、页面计数或馆藏统计。书格条目须提供高清 PDF 下载入口；早稻田大学、柏林国立图书馆、巴伐利亚国立图书馆条目依原馆元数据与 IIIF 信息逐条核对；美国国会图书馆与哈佛大学图书馆条目另逐条维护。馆藏授权状态（Public Domain Mark、CC BY-NC-SA、NoC-NC 或原馆未标注）以原馆记录为准。不同图书馆所藏的同一著作全部保留并各用本馆链接，仅避免同一图书馆同一馆藏记录的重复。古籍高清影像不转存到本站服务器，读者通过原馆直链或书格详情页获取。</li>
+        <li><strong>中文指南共识：</strong>只索引中文目标语种的国内指南、共识与中文译本，简体和繁体均收，按标题、发布机构、地区、专科与年份建立索引；摘要由本站用中性语言概括，推荐意见须以原文及最新版为准。英文原文、英文解读、国际英文版及 CSCO 官方英文期刊全文不再进入公开目录。</li>
         <li><strong>规培资源：</strong>只收录实用培训课程与临床操作视频，包括教学医院公开的医患沟通、住培讲座，以及高校和人民卫生出版社电子音像出版社官方账号公开的操作视频；不单列管理办法、招生考核、基地标准等管理文件，不转存、不下载或搬运视频，具体临床操作以所在培训基地的现行规范为准。</li>
         <li><strong>医学视听：</strong>仅列出课程本身可完整免费学习、且课程页面没有付费认证或付费升级项目的官方公开课程；不下载、不搬运、不二次上传视频课程。</li>
         <li><strong>个人作品：</strong>只发布站主真实创作或确认授权的作品；临床病例必须去标识化并遵循伦理与隐私规范。</li>
@@ -74,7 +72,7 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
       <h2><Icon name="spark" size={25} /> 内容来源与致谢</h2>
       <p>感谢所有坚持开放共享的医学教育者和机构，包括但不限于：</p>
       <div class="credits">
-        <span>OpenStax · Rice University</span><span>Open RN</span><span>NCBI Bookshelf</span><span>StatPearls</span><span>书格 Shuge.org</span><span>Library of Congress</span><span>Bayerische Staatsbibliothek · Digitale Sammlungen Ostasien</span><span>Harvard-Yenching Library</span><span>早稻田大学图书馆</span><span>柏林国立图书馆</span><span>Japan Search</span><span>World Health Organization</span><span>NICE</span><span>KDIGO</span><span>American Diabetes Association</span><span>GINA</span><span>GOLD</span><span>ESC</span><span>ACC / AHA</span><span>USPSTF</span><span>中华医学会及其专科分会</span><span>中国中西医结合学会及相关指南工作组</span>
+        <span>书格 Shuge.org</span><span>Library of Congress</span><span>Bayerische Staatsbibliothek · Digitale Sammlungen Ostasien</span><span>Harvard-Yenching Library</span><span>Wikimedia Commons</span><span>早稻田大学图书馆</span><span>柏林国立图书馆</span><span>Japan Search</span><span>World Health Organization（中文译本）</span><span>NCBI PMC（工具证据来源）</span><span>中华医学会及其专科分会</span><span>中国中西医结合学会及相关指南工作组</span>
       </div>
       <p>各资源的著作权与许可归原作者及出版机构所有，本站仅作学习导航与摘要介绍。如发现链接失效、版本更新或内容错误，欢迎通过站主维护的代码仓库反馈。</p>
     </div>

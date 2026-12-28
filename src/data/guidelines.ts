@@ -47,10 +47,11 @@ export interface Guideline {
 }
 
 /**
+ * 原始指南目录含中文与英文条目；公开导出层在下方只保留中文（简体、繁体）目标资料。
  * 指南导航仅提供标题、发布机构、摘要性说明与官方/出版方入口。
  * 具体推荐意见、剂量与适用人群请以原文及最新更新为准。
  */
-export const guidelines: Guideline[] = [
+const allGuidelines: Guideline[] = [
   {
     id: 'china-hypertension-2024',
     title: '中国高血压防治指南（2024年修订版）',
@@ -217,9 +218,9 @@ export const guidelines: Guideline[] = [
     year: '持续更新',
     specialty: '心血管',
     language: '英文',
-    access: '官方指南库',
-    url: 'https://www.nice.org.uk/guidance/ng136',
-    summary: '英国 NICE 成人高血压诊疗指南，重点介绍诊室与家庭血压测量、原发性与继发性高血压鉴别及阶梯式药物选择。',
+    access: '免费全文',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK547161/',
+    summary: '英国 NICE 成人高血压诊疗指南，重点介绍诊室与家庭血压测量、原发性与继发性高血压鉴别及阶梯式药物选择。原 NICE 官网对本地区返回 403，本条目改链美国国家医学图书馆 NCBI Bookshelf 收录的指南全文。',
     keywords: ['NICE', '高血压', 'ABPM', '基层医疗'],
   },
   {
@@ -231,9 +232,9 @@ export const guidelines: Guideline[] = [
     year: '持续更新',
     specialty: '内分泌与代谢',
     language: '英文',
-    access: '官方指南库',
-    url: 'https://www.nice.org.uk/guidance/ng28',
-    summary: '英国 NICE 成人 2 型糖尿病管理指南，涵盖个体化 HbA1c 目标、降糖药物选择、低血糖风险、体重管理与并发症监测。',
+    access: '免费全文',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK553497/',
+    summary: '英国 NICE 成人 2 型糖尿病管理指南，涵盖个体化 HbA1c 目标、降糖药物选择、低血糖风险、体重管理与并发症监测。原 NICE 官网对本地区返回 403，本条目改链美国国家医学图书馆 NCBI Bookshelf 收录的指南全文。',
     keywords: ['NICE', '2型糖尿病', 'HbA1c', '降糖药'],
   },
   {
@@ -245,9 +246,9 @@ export const guidelines: Guideline[] = [
     year: '2023',
     specialty: '心血管',
     language: '英文',
-    access: '官方指南库',
-    url: 'https://www.nice.org.uk/guidance/ng238',
-    summary: 'NICE 心血管疾病风险评估与降低指南，包括 QRISK 风险评估、血脂检测、他汀治疗决策及家族性高胆固醇血症识别。',
+    access: '免费全文',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK602380/',
+    summary: 'NICE 心血管疾病风险评估与降低指南，包括 QRISK 风险评估、血脂检测、他汀治疗决策及家族性高胆固醇血症识别。原 NICE 官网对本地区返回 403，本条目改链美国国家医学图书馆 NCBI Bookshelf 收录的指南全文。',
     keywords: ['NICE', '心血管风险', '他汀', '血脂'],
   },
   {
@@ -259,9 +260,9 @@ export const guidelines: Guideline[] = [
     year: '持续更新',
     specialty: '心血管',
     language: '英文',
-    access: '官方指南库',
-    url: 'https://www.nice.org.uk/guidance/ng106',
-    summary: '成人慢性心力衰竭的诊断路径、利钠肽检测、超声心动图、药物治疗、多学科随访与晚期心衰支持治疗。',
+    access: '免费全文',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK536075/',
+    summary: '成人慢性心力衰竭的诊断路径、利钠肽检测、超声心动图、药物治疗、多学科随访与晚期心衰支持治疗。原 NICE 官网对本地区返回 403，本条目改链美国国家医学图书馆 NCBI Bookshelf 收录的指南全文。',
     keywords: ['NICE', '慢性心衰', '利钠肽', '多学科管理'],
   },
   {
@@ -382,6 +383,9 @@ export const guidelines: Guideline[] = [
   ...zhongliujieGuidelines,
   ...hunanGuidelines,
 ];
+
+/** 仅导出中文指南；英文原文、英文解读与国际英文版不进入公开目录、搜索和统计。 */
+export const guidelines: Guideline[] = allGuidelines.filter((guideline) => guideline.language === '中文');
 
 export const guidelineRegions: GuidelineRegion[] = ['中国', '国际'];
 export const guidelineSpecialties: GuidelineSpecialty[] = [

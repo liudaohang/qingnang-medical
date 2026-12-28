@@ -11,7 +11,7 @@ import { tools } from '../scripts/tools.js';
 
 const zhongliujieGuidelineCount = guidelines.filter((g) => g.via === '肿瘤界').length;
 const hunanGuidelineCount = guidelines.filter((g) => g.via === '湖南药事服务网').length;
-const featuredBooks = ['openstax-anatomy-physiology-2e', 'openrn-nursing-fundamentals', 'shuge-huangdi-neijing-suwen']
+const featuredBooks = ['shuge-huangdi-neijing-suwen', 'loc-2012402727', 'bsb-11175171']
   .map((id) => books.find((b) => b.id === id)!)
   .filter(Boolean);
 const featuredGuidelines = [
@@ -32,11 +32,9 @@ const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'c
   .map((id) => tools.find((t) => t.id === id)!)
   .filter(Boolean);
 const ancientCount = books.filter((book) => book.shelf).length;
-const westernCount = books.filter((book) => !book.shelf).length;
 const pillars = [
   { href: '/classics/', title: '中医古籍', en: 'Chinese Classics', count: ancientCount, unit: '部', tone: 'jade', icon: 'book', desc: '只收录可下载的馆藏影印本：书格高清善本，以及早稻田、柏林、巴伐利亚、哈佛、美国国会图书馆等图书馆提供整书或分卷下载的馆藏；按学科、来源与原藏馆细分，每本书配有题名封面。' },
-  { href: '/western/', title: '西医书籍', en: 'Western Books', count: westernCount, unit: '部', tone: 'amber', icon: 'book', desc: '解剖、微生物、护理、药理与临床方法等现代开放教材及合法免费在线参考书。' },
-  { href: '/guidelines/', title: '指南共识', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: `新增湖南药事服务网 ${hunanGuidelineCount} 条、肿瘤界 ${zhongliujieGuidelineCount} 条近三年完整中文指南与共识全文，并保留 CSCO 官方期刊 PMC 英文全文或更新；同时跟进 WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南。` },
+  { href: '/guidelines/', title: '指南共识', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: `只收中文指南：共 ${guidelines.length} 部，含湖南药事服务网 ${hunanGuidelineCount} 条、肿瘤界 ${zhongliujieGuidelineCount} 条近三年完整中文指南与共识全文；英文原文、英文解读与国际英文版不再列入。` },
   { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert、ECOG、Khorana 等）、MNA-SF/FRAIL 与检验换算，打开即用、数据不出浏览器。' },
   { href: '/residency/', title: '规培资源', en: 'Residency', count: residency.length, unit: '项', tone: 'amber', icon: 'stethoscope', desc: '只留干货：北京协和医院医患沟通课程、华西医院住培公开课，以及桂林医科大学 30 个临床基本技能操作视频、人卫电子音像出版社 15 个官方操作视频；全部在线播放，不单列管理文件。' },
   { href: '/videos/', title: '医学视听', en: 'Medical Videos', count: videos.length, unit: '个', tone: 'violet', icon: 'play', desc: `国内高校全免费公开课 ${videos.length} 门：目前保留临床技能与中医经典方向，全部中文、国内可直接访问，不含任何付费课程或付费认证项目。` },
@@ -56,7 +54,7 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
       <div class="hero-copy">
         <span class="hero-kicker"><i><Icon name="spark" size={13} /></i>INTEGRATIVE MEDICINE · 个人医学知识库</span>
         <h1 class="hero-title">承岐黄之术，<br>汇<span class="em">中西</span>之智。</h1>
-        <p class="hero-lead">这里是老刘业余时间手工搭建，用来记录零散但有用的医学资源，也希望帮助更多医学爱好者学习；把中医古籍、西医开放教材、指南共识、临床计算工具、规培资源与医学视听课程整理成一本站得稳、查得到、用得上的个人知识站。</p>
+        <p class="hero-lead">这里是老刘业余时间手工搭建，用来记录零散但有用的医学资源，也希望帮助更多医学爱好者学习；把中文中医古籍、中文指南共识、临床计算工具、规培资源与医学视听课程整理成一本站得稳、查得到、用得上的个人知识站。公开目录只收中文内容，简体和繁体均保留。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/books/"><Icon name="book" size={18} /> 开始探索知识库 <Icon name="arrow" size={17} /></a>
           <a class="btn btn-outline" href="/tools/"><Icon name="tools" size={18} /> 打开临床工具</a>
@@ -68,9 +66,9 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
         </form>
         <div class="hero-trending"><span>试一试：</span><a href="/search/?q=高血压">高血压</a><a href="/search/?q=eGFR">eGFR</a><a href="/search/?q=糖尿病">糖尿病</a><a href="/search/?q=中医经典">中医经典</a><a href="/search/?q=心电图">心电图</a></div>
         <div class="hero-stats" aria-label="内容数量">
-          <div class="hero-stat"><strong>{bookCount}</strong><span>部医学图书</span></div>
+          <div class="hero-stat"><strong>{bookCount}</strong><span>部中文古籍</span></div>
           <div class="hero-stat"><strong>{toolCount}</strong><span>个临床工具</span></div>
-          <div class="hero-stat"><strong>{guidelineCount}</strong><span>部权威指南</span></div>
+          <div class="hero-stat"><strong>{guidelineCount}</strong><span>部中文指南</span></div>
           <div class="hero-stat"><strong>{residency.length}</strong><span>项规培资源</span></div>
           <div class="hero-stat"><strong>{videoCount}</strong><span>个视听资源</span></div>
         </div>
@@ -107,9 +105,9 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
     <div class="container">
       <div class="filter-head">
         <div class="section-head">
-          <span class="kicker">开放医书 · Open Books</span>
-          <h2>把经典与现代教材，<br>放进同一个<span class="accent">书房</span>。</h2>
-          <p>从现代开放教材到可下载的海外馆藏善本：书格高清影印医籍，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的 {ancientCount} 条中医古籍，全部为可下载影印本。每本书都配有题名封面，主链接直达书格或原馆下载页面。</p>
+          <span class="kicker">中华医藏 · Chinese Medical Classics</span>
+          <h2>把传世医籍，<br>放进同一个<span class="accent">书房</span>。</h2>
+          <p>只收中文古籍：书格高清影印医籍，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的 {ancientCount} 条文言与繁体中文医籍，全部为可下载影印本。英文教材、日文写本与德文图册不再列入公开书库。</p>
         </div>
         <a class="link-more" href="/books/">查看全部 {bookCount} 本 <Icon name="arrow" size={16} /></a>
       </div>
@@ -119,7 +117,7 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
             <div class={`book-cover palette-${book.palette}`}>
               <div class="book-cover-top"><span>{book.category}</span><span>{book.year}</span></div>
               <div class="book-cover-title">{book.coverTitle || book.title}{book.englishTitle && <span class="book-cover-en">{book.englishTitle}</span>}</div>
-              <div class="book-cover-seal">{book.language === '英文' ? 'OPEN' : book.language === '文言文' ? '古籍' : '开放'}</div>
+              <div class="book-cover-seal">{book.language === '文言文' ? '古籍' : '中文'}</div>
             </div>
             <div class="book-body">
               <div class="book-badges"><span class="tag tag-jade">{book.language}</span><span class="tag tag-gold">{book.license}</span></div>
@@ -131,7 +129,7 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
           </article>
         ))}
       </div>
-          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 古籍目录本轮新增 138 册可下载馆藏</strong><span>从巴伐利亚国立图书馆数字东亚馆藏补充 {bsbCount} 册，包括《本草纲目》两种版本、《本草求真》《景岳全书》《赤水玄珠》《名医类案》等，均可下载原馆 PDF；从美国国会图书馆补入 62 条善本，包括《黄帝内经素问》《重修政和经史证类备用本草》《世医得效方》《温病条辨》《审视瑶函》等，可逐卷下载。全站现收录 {ancientCount} 条可下载中医古籍：早稻田大学图书馆藏本 {wasedaCount} 条、柏林国立图书馆藏本 {berlinCount} 条、美国国会图书馆藏本 {locCount} 条，每本书均以书名作封面。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
+          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 公开书库只保留中文典籍</strong><span>全站现收录 {ancientCount} 条中文中医古籍，已逐条核验为文言文或中文，简体和繁体均保留；英文、日文／汉文与德文条目不再进入公开书库、搜索和统计。馆藏分布包括早稻田大学图书馆 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、美国国会图书馆 {locCount} 条等。每本书均以书名作封面，卡片按原馆直链或原馆页面下载。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
     </div>
   </section>
 
@@ -161,7 +159,7 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
   <section class="section section-tinted">
     <div class="container home-split">
       <div class="home-panel">
-        <div class="panel-head"><div><h3>指南常读</h3><p>CSCO 免费英文全文 · 国际权威共识</p></div><a class="link-more" href="/guidelines/">全部指南 <Icon name="arrow" size={15} /></a></div>
+        <div class="panel-head"><div><h3>指南常读</h3><p>全部中文 · 期刊全文与国内共识</p></div><a class="link-more" href="/guidelines/">全部指南 <Icon name="arrow" size={15} /></a></div>
         <div class="compact-list">
           {featuredGuidelines.map((g, index) => (
             <a class="compact-item" href={`/guidelines/#${g.id}`}>
@@ -184,7 +182,7 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
             </a>
           ))}
         </div>
-        <p style="margin: 20px 0 0; color: rgba(248,242,228,.52); font-size: 12.5px; line-height: 1.85;">本站不托管视频，只提供国内高校与公开课程平台的官方课程页。全部中文、国内可直接访问；只收录课程本身免费且没有付费认证或付费升级项目的课程。实用规培培训课程与临床操作视频见独立“规培资源”目录。</p>
+        <p style="margin: 20px 0 0; color: rgba(248,242,228,.52); font-size: 12.5px; line-height: 1.85;">本站不托管视频，只提供国内高校与公开课程平台的官方课程页。全部中文、国内可直接访问；只收录课程本身免费且没有付费认证或付费升级项目的课程。公开目录的图书、指南、课程与规培视频均以中文为目标语种，英文条目不再列入；实用规培培训课程与临床操作视频见独立“规培资源”目录。</p>
       </div>
     </div>
   </section>
