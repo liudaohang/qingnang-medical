@@ -8,6 +8,7 @@ import { melbourneBooks } from './melbourne-books.ts';
 import { ubcBooks } from './ubc-books.ts';
 import { shugeStorageBooks } from './shuge-storage-books.ts';
 import { koreaNlkBooks } from './korea-nlk-books.ts';
+import { keioFujikawaBooks } from './keio-fujikawa-books.ts';
 
 export type BookCategory =
   | '基础医学'
@@ -623,7 +624,7 @@ const downloadableClassics: Book[] = [...shugeBooks, ...zysjBooks, ...wasedaBook
  * 柏林馆有两件 Christian Mentzel 的德文本草写本被原馆 MODS 误标为汉文，按责任者与题名人工排除。
  */
 const nonChineseCatalogIds = new Set(['sbb-ppn3371388549', 'sbb-ppn3371388557']);
-export const books: Book[] = [...foundationalBooks, ...locExtraBooks, ...bayerischeBooks, ...melbourneBooks, ...ubcBooks, ...shugeStorageBooks, ...koreaNlkBooks, ...downloadableClassics]
+export const books: Book[] = [...foundationalBooks, ...locExtraBooks, ...bayerischeBooks, ...melbourneBooks, ...ubcBooks, ...shugeStorageBooks, ...koreaNlkBooks, ...keioFujikawaBooks, ...downloadableClassics]
   .filter((book) => (book.language === '文言文' || book.language === '中文') && !nonChineseCatalogIds.has(book.id));
 
 export const bookCategories: BookCategory[] = [

@@ -20,6 +20,7 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
 const melbourneCount = holdingCount('墨尔本大学图书馆');
 const ubcCount = holdingCount('不列颠哥伦比亚大学图书馆');
 const koreaCount = holdingCount('韩国国家图书馆');
+const keioCount = holdingCount('庆应义塾大学图书馆');
 ---
 <BaseLayout
   title="中医古籍"
@@ -33,7 +34,7 @@ const koreaCount = holdingCount('韩国国家图书馆');
         <div>
           <span class="kicker">Chinese Medical Classics</span>
           <h1 class="page-title">中医<span class="accent">古籍</span></h1>
-          <p class="page-lead">这里只收中文并可下载的古籍影印本，简体和繁体均保留：书格整理的高清影印善本和书格存储整本 PDF，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、不列颠哥伦比亚大学图书馆、韩国国家图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的馆藏，共 {classics.length} 条中文中医古籍。本轮新增韩国国家图书馆藏《东医宝鉴》1613年内医院木活字初刊本 25 册、《济众新编》1799年木版本 5 册、《乡药集成方》1942年杏林书院刊本 4 册，共 34 册公版 PDF；扫描来自国家图书馆数字馆藏，经 Wikimedia Commons 开放。此前已收书格存储本批 30 册、墨尔本大学 Thomas Chong Collection 28 册及 UBC Library 7 册。每条书目标明来源与原藏机构，同一著作的不同馆藏与版本分别保留。英文教材、日文／汉文写本、德文图册、纯文本网页以及仅可在线浏览而无下载的条目均不列入公开书库。</p>
+          <p class="page-lead">这里只收中文并可下载的古籍影印本，简体和繁体均保留：书格整理的高清影印善本和书格存储整本 PDF，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、不列颠哥伦比亚大学图书馆、韩国国家图书馆、庆应义塾大学图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的馆藏，共 {classics.length} 条中文中医古籍。本轮新增庆应义塾大学图书馆富士川文库存本 39 册：清顺治十二年（1655）大和堂藏版唐本《吴氏重订本草纲目》34 册、《中藏经（附内昭法）》3 册与《精校扁鹊心书（附神方）》2 册；原馆提供整本 PDF，仅限研究阅览。此前已收韩国国家图书馆 34 册、书格存储 30 册、墨尔本大学 28 册及 UBC 7 册。每条书目标明来源与原藏机构，同一著作的不同馆藏与版本分别保留。英文教材、日文／汉文写本、德文图册、纯文本网页以及仅可在线浏览而无下载的条目均不列入公开书库。</p>
           <div class="page-meta">
             <span class="tag tag-cinnabar"><Icon name="book" size={14} /> {classics.length} 条可下载古籍</span>
             <span class="tag tag-jade">书格影印 {classicShelfCounts['书格影印']}</span>
@@ -81,7 +82,7 @@ const koreaCount = holdingCount('韩国国家图书馆');
       </div>
       <button class="btn btn-outline load-more" id="bookMore" type="button" hidden>加载更多</button>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
-      <p class="video-note"><strong>阅读与版本提示：</strong>所列古籍均为中文、可下载的影印本，主链接指向书格详情页、书格存储 PDF、Wikimedia Commons 原文件、原馆页面或原馆数字文件直链，可在来源处下载整书或分卷影像，本站不转存原始文件。韩国国家图书馆新增 34 条是1613—1942年间刊本的公版扫描：25 册《东医宝鉴》采用1613年内医院木活字初刊本，5 册《济众新编》采用1799年木版本，4 册《乡药集成方》采用1942年杏林书院刊本而非1433年原刊本。扫描来自韩国国家图书馆数字馆藏，托管于 Wikimedia Commons，Commons 文件标注 Public domain／PD-South Korea／PD-scan。书格来源共 66 条：36 条链接官方详情页，另 30 条为按书格医学目录的存储清单核验后新增的整本 PDF 直链。墨尔本大学 28 条与不列颠哥伦比亚大学 7 条分别为原馆开放获取 PDF 与研究阅览 PDF；UBC 数字影像未经其 Digitization Centre 许可不得出版、复制或另作他用。每本书的卡片顶部均以题名作封面，可按学科、来源与原藏馆筛选。具体下载、使用与再发布仍须遵守原平台与各馆条款。中医经典存在版本系统、异体字与后人校注差异，研读时建议对读权威校勘本；部分医史与民俗文献仅作版本与医史资料，不构成诊疗依据。公开书库共 {books.length} 条，全部为中文古籍，可在<a href="/books/">中文医籍总览</a>中统一检索。</p>
+      <p class="video-note"><strong>阅读与版本提示：</strong>所列古籍均为中文、可下载的影印本，主链接指向书格详情页、书格存储 PDF、Wikimedia Commons 原文件、原馆页面或原馆数字文件直链，可在来源处下载整书或分卷影像，本站不转存原始文件。庆应义塾大学图书馆 39 条来自富士川文庫（古医書コレクション）：《吴氏重订本草纲目》34 册为清顺治十二年（1655）大和堂藏版唐本；《中藏经（附内昭法）》3 册为原馆题名，附篇“昭”从原馆著录；《精校扁鹊心书（附神方）》2 册为外题。原馆提供整本 PDF，但声明网站数字内容版权归庆应所有，未经许可不得复制、转载、再发布或制作近似复制品，故只标研究阅览，不声称开放许可或公版开放。此前新增韩国国家图书馆 34 条是1613—1942年间刊本的公版扫描：25 册《东医宝鉴》采用1613年内医院木活字初刊本，5 册《济众新编》采用1799年木版本，4 册《乡药集成方》采用1942年杏林书院刊本而非1433年原刊本。扫描来自韩国国家图书馆数字馆藏，托管于 Wikimedia Commons，Commons 文件标注 Public domain／PD-South Korea／PD-scan。书格来源共 66 条：36 条链接官方详情页，另 30 条为按书格医学目录的存储清单核验后新增的整本 PDF 直链。墨尔本大学 28 条与不列颠哥伦比亚大学 7 条分别为原馆开放获取 PDF 与研究阅览 PDF；UBC 数字影像未经其 Digitization Centre 许可不得出版、复制或另作他用。每本书的卡片顶部均以题名作封面，可按学科、来源与原藏馆筛选。具体下载、使用与再发布仍须遵守原平台与各馆条款。中医经典存在版本系统、异体字与后人校注差异，研读时建议对读权威校勘本；部分医史与民俗文献仅作版本与医史资料，不构成诊疗依据。公开书库共 {books.length} 条，全部为中文古籍，可在<a href="/books/">中文医籍总览</a>中统一检索。</p>
     </div>
   </section>
   <script>

@@ -50,6 +50,7 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
 const melbourneCount = holdingCount('墨尔本大学图书馆');
 const ubcCount = holdingCount('不列颠哥伦比亚大学图书馆');
 const koreaCount = books.filter((book) => book.sourceLabel === '韩国国家图书馆').length;
+const keioCount = books.filter((book) => book.sourceLabel === '庆应义塾大学图书馆').length;
 ---
 <BaseLayout active="/">
   <section class="home-hero">
@@ -110,7 +111,7 @@ const koreaCount = books.filter((book) => book.sourceLabel === '韩国国家图�
         <div class="section-head">
           <span class="kicker">中华医藏 · Chinese Medical Classics</span>
           <h2>把传世医籍，<br>放进同一个<span class="accent">书房</span>。</h2>
-          <p>只收中文古籍：书格影印与书格存储医籍，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、不列颠哥伦比亚大学图书馆、韩国国家图书馆（经 Wikimedia Commons 开放）、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的 {ancientCount} 条文言与繁体中文医籍，全部为可下载影印本。英文教材、日文写本与德文图册不再列入公开书库。</p>
+          <p>只收中文古籍：书格影印与书格存储医籍，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、不列颠哥伦比亚大学图书馆、韩国国家图书馆（经 Wikimedia Commons 开放）、庆应义塾大学图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的 {ancientCount} 条文言与繁体中文医籍，全部为可下载影印本。英文教材、日文写本与德文图册不再列入公开书库。</p>
         </div>
         <a class="link-more" href="/books/">查看全部 {bookCount} 本 <Icon name="arrow" size={16} /></a>
       </div>
@@ -132,7 +133,7 @@ const koreaCount = books.filter((book) => book.sourceLabel === '韩国国家图�
           </article>
         ))}
       </div>
-          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 公开书库只保留中文典籍</strong><span>全站现收录 {ancientCount} 条中文中医古籍，已逐条核验为文言文或中文，简体和繁体均保留；英文、日文／汉文与德文条目不再进入公开书库、搜索和统计。馆藏分布包括早稻田大学图书馆 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、墨尔本大学图书馆 {melbourneCount} 条、不列颠哥伦比亚大学图书馆 {ubcCount} 条、韩国国家图书馆 {koreaCount} 条、美国国会图书馆 {locCount} 条等。本轮新增韩国国家图书馆藏《东医宝鉴》1613年内医院初刊本 25 册、《济众新编》1799年木版本 5 册及《乡药集成方》1942年杏林书院刊本 4 册，共 34 册 PDF；扫描来自国家图书馆数字馆藏，经 Wikimedia Commons 以公版开放。每本书均以书名作封面。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
+          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 公开书库只保留中文典籍</strong><span>全站现收录 {ancientCount} 条中文中医古籍，已逐条核验为文言文或中文，简体和繁体均保留；英文、日文／汉文与德文条目不再进入公开书库、搜索和统计。馆藏分布包括早稻田大学图书馆 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、墨尔本大学图书馆 {melbourneCount} 条、不列颠哥伦比亚大学图书馆 {ubcCount} 条、韩国国家图书馆 {koreaCount} 条、庆应义塾大学图书馆 {keioCount} 条、美国国会图书馆 {locCount} 条等。本轮新增庆应义塾大学图书馆富士川文库存本 39 册：《吴氏重订本草纲目》清顺治十二年（1655）大和堂藏版唐本 34 册、《中藏经（附内昭法）》3 册及《精校扁鹊心书（附神方）》2 册；均提供原馆整本 PDF，仅供研究阅览。此前新增韩国国家图书馆藏《东医宝鉴》25 册、《济众新编》5 册与《乡药集成方》4 册。每本书均以书名作封面。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
     </div>
   </section>
 
