@@ -36,6 +36,8 @@ for (const file of htmlFiles) {
   if (html.includes('肿瘤一区')) failures.push(`${label}: 仍有旧单位名称“肿瘤一区”`);
   if (html.includes('qingnang-medical.pages.dev')) failures.push(`${label}: 仍指向旧 pages.dev 域名`);
   if (/qncc\.com/i.test(html)) failures.push(`${label}: 仍有未注册的旧域名 qncc.com`);
+  if (/ctext\.org|中国哲学书电子化计划/i.test(html)) failures.push(`${label}: 仍有已移除的中国哲学书电子化计划内容`);
+  if ((html.match(/class="book-card"/g) ?? []).length !== (html.match(/class="book-cover-title"/g) ?? []).length) failures.push(`${label}: 存在没有题名封面的图书卡片`);
   if (/youtube\.com|youtu\.be/i.test(html)) failures.push(`${label}: 仍包含 YouTube 视频链接`);
   if (/xuetangx\.com|学堂在线|认证学习|¥\s*\d|￥\s*\d/.test(html)) failures.push(`${label}: 仍包含学堂在线或付费课程入口`);
   if (/pmphmall\.com|onlineshowproductinfo|official-order|官方订购页/i.test(html)) failures.push(`${label}: 仍包含指南购买或订购链接`);

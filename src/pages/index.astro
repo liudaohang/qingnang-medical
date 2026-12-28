@@ -11,7 +11,7 @@ import { tools } from '../scripts/tools.js';
 
 const zhongliujieGuidelineCount = guidelines.filter((g) => g.via === '肿瘤界').length;
 const hunanGuidelineCount = guidelines.filter((g) => g.via === '湖南药事服务网').length;
-const featuredBooks = ['openstax-anatomy-physiology-2e', 'openrn-nursing-fundamentals', 'ctext-huangdi-neijing']
+const featuredBooks = ['openstax-anatomy-physiology-2e', 'openrn-nursing-fundamentals', 'shuge-huangdi-neijing-suwen']
   .map((id) => books.find((b) => b.id === id)!)
   .filter(Boolean);
 const featuredGuidelines = [
@@ -34,7 +34,7 @@ const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'c
 const ancientCount = books.filter((book) => book.shelf).length;
 const westernCount = books.filter((book) => !book.shelf).length;
 const pillars = [
-  { href: '/classics/', title: '中医古籍', en: 'Chinese Classics', count: ancientCount, unit: '部', tone: 'jade', icon: 'book', desc: '通行读本、书格高清影印善本，以及早稻田、柏林、哈佛、美国国会图书馆等海外馆藏；按学科与馆藏类型细分，标注原藏馆。' },
+  { href: '/classics/', title: '中医古籍', en: 'Chinese Classics', count: ancientCount, unit: '部', tone: 'jade', icon: 'book', desc: '只收录可下载的馆藏影印本：书格高清善本，以及早稻田、柏林、哈佛、美国国会图书馆等图书馆提供整书或分卷下载的馆藏；按学科、来源与原藏馆细分，每本书配有题名封面。' },
   { href: '/western/', title: '西医书籍', en: 'Western Books', count: westernCount, unit: '部', tone: 'amber', icon: 'book', desc: '解剖、微生物、护理、药理与临床方法等现代开放教材及合法免费在线参考书。' },
   { href: '/guidelines/', title: '指南共识', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: `新增湖南药事服务网 ${hunanGuidelineCount} 条、肿瘤界 ${zhongliujieGuidelineCount} 条近三年完整中文指南与共识全文，并保留 CSCO 官方期刊 PMC 英文全文或更新；同时跟进 WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南。` },
   { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert、ECOG、Khorana 等）、MNA-SF/FRAIL 与检验换算，打开即用、数据不出浏览器。' },
@@ -45,16 +45,8 @@ const pillars = [
 const [bookCount, toolCount, guidelineCount, videoCount] = [books.length, tools.length, guidelines.length, videos.length];
 const holdings = countBookHoldings(books);
 const holdingCount = (name: string) => holdings.find(([label]) => label === name)?.[1] ?? 0;
-const shugeCount = books.filter((book) => book.sourceLabel === '书格 Shuge').length;
-const overseasCount = books.filter((book) => book.shelf === '海外馆藏').length;
 const wasedaCount = holdingCount('早稻田大学图书馆');
 const berlinCount = holdingCount('柏林国立图书馆');
-const harvardCount = holdingCount('哈佛大学图书馆');
-const locCount = holdingCount('美国国会图书馆');
-const zysjBerlinCount = books.filter((book) => book.id.startsWith('zysj-') && book.sourceLabel === '柏林国立图书馆').length;
-const sbbCount = books.filter((book) => book.id.startsWith('sbb-')).length;
-const zysjWasedaCount = books.filter((book) => book.id.startsWith('zysj-') && book.sourceLabel === '早稻田大学图书馆').length;
-const wasedaDirectCount = wasedaCount - zysjWasedaCount;
 ---
 <BaseLayout active="/">
   <section class="home-hero">
@@ -115,7 +107,7 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
         <div class="section-head">
           <span class="kicker">开放医书 · Open Books</span>
           <h2>把经典与现代教材，<br>放进同一个<span class="accent">书房</span>。</h2>
-          <p>从现代开放教材到海外馆藏善本：书格高清影印医籍、美国国会图书馆与 Wellcome Collection 等机构的中医经典，以及早稻田大学古典籍医学类（ヤ09）与文庫31 医学善本 {wasedaDirectCount} 部、柏林国立图书馆东亚医学古籍 {sbbCount} 部原始馆藏；每部主链接直达原始图书馆记录。</p>
+          <p>从现代开放教材到可下载的海外馆藏善本：书格高清影印医籍，以及早稻田大学图书馆、柏林国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的 {ancientCount} 条中医古籍，全部为可下载影印本。每本书都配有题名封面，主链接直达书格或原馆下载页面。</p>
         </div>
         <a class="link-more" href="/books/">查看全部 {bookCount} 本 <Icon name="arrow" size={16} /></a>
       </div>
@@ -132,13 +124,12 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
               <h3 class="book-title">{book.title}</h3>
               <p class="book-author">{book.author}</p>
               <p class="book-summary">{book.summary}</p>
-              <div class="book-foot"><small>{book.format}</small><a class="book-link" href={book.url} target="_blank" rel="noopener noreferrer">打开阅读 <Icon name="external" size={14} /></a></div>
+              <div class="book-foot"><small>{book.format}</small><a class="book-link" href={book.url} target="_blank" rel="noopener noreferrer">{book.shelf === '书格影印' ? '前往书格下载' : book.shelf === '海外馆藏' ? '查看馆藏并下载' : '打开阅读'} <Icon name="external" size={14} /></a></div>
             </div>
           </article>
         ))}
       </div>
-          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 新增 · 柏林国立图书馆医学古籍</strong><span>依据柏林国立图书馆官方馆藏著录，补入东亚医学古籍 {sbbCount} 部（以 Slg. Unschuld 旧藏为主）；连同既有馆藏 {zysjBerlinCount} 条，以及书格旧页所收《和家氏伤寒论》1 条，柏林国立图书馆藏本合计 {berlinCount} 条。哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条（含书格页面标注的原藏馆）。同一著作在不同图书馆的藏本全部保留、各用本馆原始链接，只有同一图书馆的同一记录不重复；写本、刊本与民国医学文献一并收录，馆藏授权状态详见条目摘要。</span><a class="link-more" href="/books/">进入图书总览 <Icon name="arrow" size={15} /></a></div>
-      <div class="local-banner rare-banner" style="margin-top: 14px;"><strong><Icon name="spark" size={16} /> 早稻田大学医学古籍全集</strong><span>依据早稻田大学图书馆公开馆藏目录，补全古典籍医学类（ヤ09）与文庫31 医学善本（E1426–E1611）共 {wasedaDirectCount} 部；连同既有馆藏 {zysjWasedaCount} 条，早稻田大学图书馆藏本合计 {wasedaCount} 条。海外馆藏共 {overseasCount} 条，另有书格 {shugeCount} 条高清影印医籍；按原藏馆统计，柏林国立图书馆藏本合计 {berlinCount} 条（含书格旧页 1 条）。全部主链接直达早稻田 Primo 原始馆藏记录；介绍依题名、著者、刊年、形态与馆藏主题词整理。</span></div>
+          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 古籍目录已更新为可下载馆藏版</strong><span>仅收录可下载的书格影印与海外图书馆馆藏，共 {ancientCount} 条：其中早稻田大学图书馆藏本 {wasedaCount} 条、柏林国立图书馆藏本 {berlinCount} 条，均配有可下载的整书或分卷文件；美国国会图书馆与哈佛大学图书馆提供整册或分卷下载。纯文本网页、仅有在线浏览而无下载的条目及单页图像已移除；每本书均以书名作封面。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
     </div>
   </section>
 

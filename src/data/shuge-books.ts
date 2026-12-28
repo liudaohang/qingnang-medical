@@ -607,6 +607,7 @@ export const shugeBooks: Book[] = [
     sourceLabel: '书格 Shuge',
     holdings: ['Wellcome Collection'],
     coverMark: '人文',
+    coverTitle: '医学漫画史',
   },
   {
     id: 'shuge-song-ti-xing-xi-yuan-ji-lu',

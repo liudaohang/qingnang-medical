@@ -11,16 +11,11 @@ const holdingCounts = countBookHoldings(books);
 const holdingCount = (name: string) => holdingCounts.find(([label]) => label === name)?.[1] ?? 0;
 const wasedaCount = holdingCount('早稻田大学图书馆');
 const berlinCount = holdingCount('柏林国立图书馆');
-const harvardCount = holdingCount('哈佛大学图书馆');
-const locCount = holdingCount('美国国会图书馆');
-const wellcomeCount = holdingCount('Wellcome Collection');
-const zysjBerlinCount = books.filter((book) => book.id.startsWith('zysj-') && book.sourceLabel === '柏林国立图书馆').length;
-const sbbCount = books.filter((book) => book.id.startsWith('sbb-')).length;
-const zysjWasedaCount = books.filter((book) => book.id.startsWith('zysj-') && book.sourceLabel === '早稻田大学图书馆').length;
-const wasedaDirectCount = wasedaCount - zysjWasedaCount;
+const wasedaDirectCount = books.filter((book) => book.sourceLabel === '早稻田大学图书馆').length;
+const berlinDirectCount = books.filter((book) => book.sourceLabel === '柏林国立图书馆').length;
 const bookHoldings = countBookHoldings(books);
 ---
-<BaseLayout title="医学图书总览" description={`青囊传承医学图书总览：共 ${books.length} 条，含西医开放教材与参考书 ${modernCount} 部、中医古籍 ${ancientCount} 条（通行读本 4、书格影印 ${shugeCount}、海外馆藏 ${overseasCount}）。馆藏机构按原藏馆统计，哈佛大学图书馆 ${harvardCount} 条、美国国会图书馆 ${locCount} 条。`} active="/books/">
+<BaseLayout title="医学图书总览" description={`青囊传承医学图书总览：共 ${books.length} 条，含西医开放教材与参考书 ${modernCount} 部、可下载中医古籍 ${ancientCount} 条（书格影印 ${shugeCount}、海外馆藏 ${overseasCount}）。馆藏机构按原藏馆统计。`} active="/books/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>医学图书总览</span></nav>
@@ -28,7 +23,7 @@ const bookHoldings = countBookHoldings(books);
         <div>
           <span class="kicker">Open Medical Books</span>
           <h1 class="page-title">医学图书<span class="accent">总览</span></h1>
-          <p class="page-lead">读经典，也要读善本。除了开放教材与公版通行读本，这里收录书格整理的高清影印中医古籍、美国国会图书馆与 Wellcome Collection 等海外机构公开的中医经典数字馆藏，以及早稻田大学图书馆、柏林国立图书馆等机构的海外馆藏。依据早稻田大学图书馆公开馆藏目录，补全古典籍医学类（ヤ09）与文庫31 医学善本（E1426–E1611）共 {wasedaDirectCount} 部；依据柏林国立图书馆官方馆藏著录，补入东亚医学古籍 {sbbCount} 部（以 Slg. Unschuld 旧藏为主）。按原藏馆统计，早稻田大学图书馆藏本合计 {wasedaCount} 条，柏林国立图书馆藏本合计 {berlinCount} 条。同一著作在不同图书馆的藏本全部保留、各自使用本馆原始链接；每部都附版本介绍和直达原馆的记录。</p>
+          <p class="page-lead">读经典，也要读善本。这里收录现代西医开放教材与在线参考书，以及可下载的中医古籍影印本：书格整理的高清影印善本，早稻田大学图书馆、柏林国立图书馆、美国国会图书馆与哈佛大学图书馆提供整书或分卷下载的数字馆藏。共 {ancientCount} 条中医古籍，每条均标明来源和原藏馆，可在来源页面下载；不收纯文本网页或仅在线浏览而无下载的条目。同一著作在不同图书馆的藏本分别保留，各自链接到原馆或书格详情页。</p>
           <div class="page-meta"><span class="tag tag-jade"><Icon name="book" size={14} /> {books.length} 部精选</span><span class="tag tag-gold">开放教材与在线参考 {modernCount}</span><span class="tag tag-cinnabar">中医古籍 {ancientCount}</span><span class="tag tag-sky">书格影印 {shugeCount} · 海外馆藏 {overseasCount}</span><span class="tag tag-sky">早稻田 {wasedaCount} · 柏林 {berlinCount}</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">开卷<br>有益<small>OPEN BOOKS</small></div>
@@ -53,7 +48,6 @@ const bookHoldings = countBookHoldings(books);
           <span class="filter-label">古籍来源</span>
           <div class="filter-chips" role="group" aria-label="按古籍来源筛选">
             <button class="chip is-active" type="button" data-filter-group="shelf" data-filter-value="all">全部</button>
-            <button class="chip" type="button" data-filter-group="shelf" data-filter-value="通行读本">通行读本</button>
             <button class="chip" type="button" data-filter-group="shelf" data-filter-value="书格影印">书格影印</button>
             <button class="chip" type="button" data-filter-group="shelf" data-filter-value="海外馆藏">海外馆藏</button>
           </div>
@@ -66,15 +60,14 @@ const bookHoldings = countBookHoldings(books);
           </div>
         </div>
       </div>
-      <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按原藏馆统计，并纳入书格页面标注的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。当前哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条、Wellcome Collection {wellcomeCount} 条；按“馆藏机构”筛选即可核对。</p>
-      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 馆藏统计校订 · 书格书目按原藏馆归入</strong><span>书格 37 条书目原先只显示“书格 Shuge”，现依据书格当前页与旧版页面的“收藏来源”逐条补记原藏馆。哈佛大学图书馆为 {harvardCount} 条（含书格《类经》《重广补注黄帝内经素问》《御纂医宗金鉴》），美国国会图书馆为 {locCount} 条（含书格《本草纲目》《医说》《洗冤录详义》）；书格《素问》同时涉及哈佛大学图书馆与台北国家图书馆。一条目录可对应多馆，筛选结果按条目计。</span></div>
-      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 柏林国立图书馆医学古籍</strong><span>依据柏林国立图书馆官方 OAI-PMH 书目与 METS/MODS 馆藏详目，补入其“Medizin”集合中尚未收录的东亚医学馆藏 {sbbCount} 部（以 Slg. Unschuld 旧藏为主）；连同既有馆藏 {zysjBerlinCount} 条，以及书格旧页《和家氏伤寒论》1 条，柏林国立图书馆藏本合计 {berlinCount} 条。同一著作在其他图书馆的藏本全部保留、各用本馆原始链接，只有同一图书馆的同一 PPN 不重复。新增包含写本、刊本与民国医学文献；馆藏授权状态详见条目摘要，使用与再发布以原馆页面为准。可按上方“馆藏机构”筛选或检索“柏林国立图书馆”“Slg. Unschuld”。</span></div>
+      <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按原藏馆统计，并纳入书格页面标注的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。按“馆藏机构”筛选即可核对。</p>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 古籍目录已切换为可下载馆藏版</strong><span>中医古籍共 {ancientCount} 条：书格影印 {shugeCount} 条，海外馆藏 {overseasCount} 条。海外馆藏中，早稻田大学图书馆直链 {wasedaDirectCount} 条均提供 PDF 文件，柏林国立图书馆直链 {berlinDirectCount} 条均可在原馆下载整册 PDF 或 ZIP；美国国会图书馆与哈佛大学图书馆提供整册或分卷下载。每张卡片顶部均有以书名为主体的题名封面。</span></div>
       <div class="catalog-grid books-grid" id="bookGrid">
         {books.map((book) => <BookCard book={book} />)}
       </div>
       <button class="btn btn-outline load-more" id="bookMore" type="button" hidden>加载更多</button>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
-      <p class="video-note"><strong>版权与阅读提示：</strong>“开放许可”教材可在其许可范围内阅读与分享；“免费在线”资源版权归原作者或出版机构，请通过官方平台阅读；“书格影印”与“海外馆藏”链接均指向原平台页面，本站仅提供版本介绍与导航，不转存高清影印文件。早稻田大学古典籍医学类（ヤ09）、文庫31 医学善本与柏林国立图书馆东亚医学馆藏均据公开馆藏著录与目录资料整理，主链接直达原始图书馆馆藏页。早稻田大学 ヤ09 类目中 1931 年及以后的现代版权著作未纳入本电子书库；柏林国立图书馆条目依原馆公开元数据收录，包含 20 世纪写本、印本，馆藏授权状态（Public Domain Mark、CC BY-NC-SA 或未标注）以原馆记录为准。部分早期馆藏的在线影像状态以原馆记录为准。祝由、符咒等民俗医疗与兰方、西洋医学文献仅作医史资料，不构成诊疗依据。古籍原件虽已进入公有领域，具体下载、使用与再发布仍请遵守书格及各图书馆的条款。Wellcome 的两项《本草纲目》馆藏为单页数字图像，并非全本。古籍多含异体字、版本差异或OCR识别误差，研读时建议配合权威校勘本与专业讲解。</p>
+      <p class="video-note"><strong>下载、版权与阅读提示：</strong>现代开放教材与在线参考书按各自许可或官方平台规则使用。中医古籍条目均指向提供整书或分卷下载的来源：书格影印可在书格详情页下载高清 PDF；早稻田大学图书馆条目均列明可下载的 PDF 文件数；柏林国立图书馆可在原馆下载整册 PDF 或 ZIP；美国国会图书馆与哈佛大学图书馆提供整册或分卷 PDF 下载。本站不转存原始文件，具体下载、使用与再发布请遵守各来源条款。仅可在线浏览而无下载的馆藏、馆藏目录记录、单页图像和纯文本网页均不纳入古籍目录。古籍多含异体字、版本差异或 OCR 识别误差，研读时建议配合权威校勘本与专业讲解。</p>
     </div>
   </section>
   <script>

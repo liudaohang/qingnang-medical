@@ -12,7 +12,7 @@ export type BookCategory =
   | '本草与食疗'
   | '医史与人文'
   | '综合参考';
-export type BookShelf = '通行读本' | '书格影印' | '海外馆藏';
+export type BookShelf = '书格影印' | '海外馆藏';
 
 export interface Book {
   id: string;
@@ -47,8 +47,8 @@ export interface Book {
 }
 
 /**
- * 仅索引可合法公开阅读的开放教材、免费在线参考书与公版古籍。
- * 不托管未经授权的现代教材全文或 PDF。
+ * 仅索引开放教材、免费在线参考书，以及可下载的公版古籍影印本。
+ * 不托管未经授权的现代教材全文或 PDF，也不把纯文本网页混入古籍影印目录。
  */
 const foundationalBooks: Book[] = [
   {
@@ -360,121 +360,6 @@ const foundationalBooks: Book[] = [
     audience: '医学生、规培医师、全科医师',
     palette: 'amber',
   },
-  {
-    id: 'ctext-huangdi-neijing',
-    title: '黄帝内经',
-    author: '先秦医家 · 传世经典',
-    year: '约成书于战国至秦汉',
-    language: '文言文',
-    category: '中医经典',
-    license: '公版古籍',
-    licenseType: 'public-domain',
-    format: '中国哲学书电子化计划在线全文',
-    url: 'https://ctext.org/huangdi-neijing',
-    summary: '《素问》与《灵枢》共同构成中医理论体系的源头，讨论阴阳五行、藏象、经络、病因病机、诊法治则与养生。建议配合校勘本和名家注本阅读。',
-    highlights: ['中医基础理论的核心原典', '天人相应与整体观', '可与《内经》选读课程对照学习'],
-    audience: '中医及中西医结合专业学生、经典爱好者',
-    palette: 'paper',
-    featured: true,
-    shelf: '通行读本',
-    sourceLabel: '中国哲学书电子化计划',
-    coverMark: '古籍',
-  },
-  {
-    id: 'ctext-shang-han-lun',
-    title: '伤寒论',
-    author: '张仲景（东汉）',
-    year: '约公元 200–210 年',
-    language: '文言文',
-    category: '中医经典',
-    license: '公版古籍',
-    licenseType: 'public-domain',
-    format: '中国哲学书电子化计划在线全文',
-    url: 'https://ctext.org/shang-han-lun',
-    summary: '中医辨证论治的奠基之作，以六经辨证为纲论述外感病的传变规律与方证。阅读时需注意原文版本差异与剂量、煎服法的历史背景。',
-    highlights: ['六经辨证与方证相应', '经方应用的理论源头', '建议配合现代《伤寒论》讲义学习'],
-    audience: '中医临床、经典与经方学习者',
-    palette: 'amber',
-    shelf: '通行读本',
-    sourceLabel: '中国哲学书电子化计划',
-    coverMark: '古籍',
-  },
-  {
-    id: 'ctext-jin-kui-yao-lue',
-    title: '金匮要略',
-    author: '张仲景（东汉）',
-    year: '约公元 3 世纪',
-    language: '文言文',
-    category: '中医经典',
-    license: '公版古籍',
-    licenseType: 'public-domain',
-    format: '中国哲学书电子化计划在线全文',
-    url: 'https://ctext.org/jin-kui-yao-lue',
-    summary: '《伤寒杂病论》的杂病部分，按病论治，涉及内科、妇科、外科等多种病证，是研究张仲景学术思想与经方临床应用的重要原典。',
-    highlights: ['杂病辨证论治体系', '脏腑经络辨证与经方', '适合与临床医案对照研读'],
-    audience: '中医临床、经方与中西医结合学习者',
-    palette: 'jade',
-    shelf: '通行读本',
-    sourceLabel: '中国哲学书电子化计划',
-    coverMark: '古籍',
-  },
-  {
-    id: 'ctext-shen-nong-ben-cao-jing',
-    title: '神农本草经',
-    author: '佚名 · 传世药物学经典',
-    year: '约成书于东汉',
-    language: '文言文',
-    category: '本草与食疗',
-    license: '公版古籍',
-    licenseType: 'public-domain',
-    format: '中国哲学书电子化计划在线全文',
-    url: 'https://ctext.org/shen-nong-ben-cao-jing',
-    summary: '中国现存最早的药物学专著之一，载药 365 种，按上、中、下三品分类，记录性味、功效与主治。现代使用须参考现行药典与安全规范。',
-    highlights: ['传统药物学与本草源头', '三品分类与药性理论', '不可直接作为现代用药剂量依据'],
-    audience: '中药学、中医文献与本草学习者',
-    palette: 'plum',
-    shelf: '通行读本',
-    sourceLabel: '中国哲学书电子化计划',
-    coverMark: '古籍',
-  },
-  {
-    id: 'ctext-nan-jing',
-    title: '难经',
-    author: '旧题秦越人（扁鹊）',
-    year: '约成书于东汉',
-    language: '文言文',
-    category: '中医经典',
-    license: '公版古籍',
-    licenseType: 'public-domain',
-    format: '中国哲学书电子化计划在线全文',
-    url: 'https://ctext.org/nan-jing/zh',
-    summary: '又称《黄帝八十一难经》，以八十一组问答阐发脉学、经络、脏腑、腧穴、病机、诊法与针法，是从《黄帝内经》通向临床与针灸理论的重要桥梁。阅读时应留意不同注本、篇次和文字差异。',
-    highlights: ['八十一难问答体例', '脉诊、经络与腧穴理论', '适合与《内经》及历代注本互参'],
-    audience: '中医基础、内经与针灸理论学习者',
-    palette: 'paper',
-    shelf: '通行读本',
-    sourceLabel: '中国哲学书电子化计划',
-    coverMark: '古籍',
-  },
-  {
-    id: 'ctext-mai-jing',
-    title: '脉经',
-    author: '王叔和（西晋）',
-    year: '约公元 3 世纪',
-    language: '文言文',
-    category: '中医经典',
-    license: '公版古籍',
-    licenseType: 'public-domain',
-    format: '中国哲学书电子化计划《周氏医学丛书》本在线全文',
-    url: 'https://ctext.org/wiki.pl?if=gb&res=188522',
-    summary: '现存较早的系统脉学专著，共十卷，整理二十四脉，并选录《内经》《难经》《伤寒论》《金匮要略》及扁鹊、华佗等脉学论述，将脉象与脏腑、病证、治则和预后联系起来。',
-    highlights: ['系统整理二十四脉', '脉象与脏腑、病证相联系', '收入多家经方与早期脉学文献'],
-    audience: '中医诊断学、脉学与经典文献学习者',
-    palette: 'sky',
-    shelf: '通行读本',
-    sourceLabel: '中国哲学书电子化计划',
-    coverMark: '古籍',
-  },
   // ── 书格（Shuge.org）高清影印善本 ────────────────────────────────────────
   {
     id: 'shuge-ben-cao-gang-mu',
@@ -640,10 +525,10 @@ const foundationalBooks: Book[] = [
     category: '本草与食疗',
     license: '公版古籍 · 美国国会图书馆',
     licenseType: 'public-domain',
-    format: '数字馆藏 · 在线浏览',
+    format: '数字馆藏 · 分卷影像可下载',
     url: 'https://www.loc.gov/item/2012402613/',
     summary:
-      '美国国会图书馆中文善本馆藏。馆藏记录为清乾隆四十九年书业堂刻本，五十二卷，并附《濒湖脉学》《奇经八脉考》各一卷，是《本草纲目》清代通行系统中的重要版本，记录注明另有数字化版本可供在线浏览。',
+      '美国国会图书馆中文善本馆藏。馆藏记录为清乾隆四十九年书业堂刻本，五十二卷，并附《濒湖脉学》《奇经八脉考》各一卷，是《本草纲目》清代通行系统中的重要版本。该馆已将全书数字化，可按卷在线浏览并下载影像。',
     highlights: ['美国国会图书馆 Chinese Rare Book Collection', '清乾隆四十九年书业堂刻本', '附《濒湖脉学》《奇经八脉考》'],
     audience: '本草文献、版本校勘与中医学术史研究者',
     palette: 'jade',
@@ -661,59 +546,17 @@ const foundationalBooks: Book[] = [
     category: '本草与食疗',
     license: '公版古籍 · 美国国会图书馆',
     licenseType: 'public-domain',
-    format: '数字馆藏 · 在线浏览',
+    format: '数字馆藏 · 分卷影像可下载',
     url: 'https://www.loc.gov/item/2012402979/',
     summary:
-      '明代倪朱谟选集的本草学专著，共二十卷，题名叶又见《绘图本草纲目汇言》。该书广辑医药文献与诸家经验，按药论述性味、主治与配伍，是研究明清本草学发展的重要文献。美国国会图书馆藏清顺治二年刊本并已数字化。',
-    highlights: ['美国国会图书馆中文善本馆藏', '二十卷，题名叶又题《绘图本草纲目汇言》', '清顺治二年刊本，可在线浏览'],
+      '明代倪朱谟选集的本草学专著，共二十卷，题名叶又见《绘图本草纲目汇言》。该书广辑医药文献与诸家经验，按药论述性味、主治与配伍，是研究明清本草学发展的重要文献。美国国会图书馆藏清顺治二年刊本已数字化，可按卷在线浏览并下载影像。',
+    highlights: ['美国国会图书馆中文善本馆藏', '二十卷，题名叶又题《绘图本草纲目汇言》', '清顺治二年刊本，分卷影像可下载'],
     audience: '中药学、方药文献与明清医学史研究者',
     palette: 'violet',
     shelf: '海外馆藏',
     sourceLabel: '美国国会图书馆',
     coverMark: '馆藏',
     coverTitle: '本草汇言·顺治二年本',
-  },
-  {
-    id: 'wellcome-bencao-gangmu-first-leaf',
-    title: '本草纲目·金陵初刻本卷一首叶',
-    author: '明·李时珍 撰；胡承龙 刊',
-    year: '1590（明万历十八年）',
-    language: '文言文',
-    category: '本草与食疗',
-    license: '公共领域标记 · Wellcome Collection',
-    licenseType: 'public-domain',
-    format: '单页木刻书影 · 在线高清图像',
-    url: 'https://wellcomecollection.org/works/x6pjksz3',
-    summary:
-      '英国 Wellcome Collection 数字化的《本草纲目》金陵初刻本卷一首叶前半叶木刻书影，原件藏中国中医科学院图书馆。Wellcome 详细说明李时珍于 1578 年完成该书，1590 年金陵胡承龙刊刻初版；此馆藏项为单页高清数字图像，并非全本，但可近距离观察初刻版式与木刻风格。',
-    highlights: ['1590 年金陵初刻本珍贵书影', 'Wellcome Collection 公共领域标记', '单页数字图像，可放大观察版式'],
-    audience: '本草版本学、印刷史与医学史爱好者',
-    palette: 'paper',
-    shelf: '海外馆藏',
-    sourceLabel: 'Wellcome Collection',
-    coverMark: '书影',
-    coverTitle: '本草纲目·初刻本首叶',
-  },
-  {
-    id: 'wellcome-bencao-gangmu-snakes',
-    title: '本草纲目·蛇类药物木刻插图',
-    author: '明·李时珍 撰；李建元 绘',
-    year: '1590（明万历十八年）金陵初刻本',
-    language: '文言文',
-    category: '本草与食疗',
-    license: '公共领域标记 · Wellcome Collection',
-    licenseType: 'public-domain',
-    format: '单页木刻插图 · 在线高清图像',
-    url: 'https://wellcomecollection.org/works/mwvjt459',
-    summary:
-      'Wellcome Collection 收藏的《本草纲目》初刻本蛇类药物木刻插图数字图像。图中并列金蛇、黄颔蛇、赤练蛇、两头蛇、水蛇、蝮蛇等七类蛇的图像，配以性味主治说明，是研究明代本草插图、药物认知与木刻版画艺术的直观材料。此馆藏项为单页木刻插图，并非全本。',
-    highlights: ['初刻本蛇类药图单页高清影像', '图绘七类蛇并附性味主治文字', 'Wellcome Collection 公共领域标记'],
-    audience: '中药鉴定、本草图谱、医学史与版画艺术爱好者',
-    palette: 'coral',
-    shelf: '海外馆藏',
-    sourceLabel: 'Wellcome Collection',
-    coverMark: '书影',
-    coverTitle: '本草纲目·蛇类药图',
   },
   {
     id: 'harvard-huangdi-neijing-suwen',
@@ -724,10 +567,10 @@ const foundationalBooks: Book[] = [
     category: '中医经典',
     license: '公版古籍 · 哈佛大学图书馆',
     licenseType: 'public-domain',
-    format: '数字馆藏 · 支持全文检索',
-    url: 'https://id.lib.harvard.edu/curiosity/chinese-rare-books/49-990078864680203941',
+    format: '数字馆藏 · 可下载 PDF · 支持全文检索',
+    url: 'https://curiosity.lib.harvard.edu/chinese-rare-books/catalog/49-990078864680203941',
     summary:
-      '哈佛大学哈佛燕京图书馆藏《重广补注黄帝内经素问》二十四卷本，收入哈佛 CURIOSity 中文善本数字馆藏及 Contagion 项目。该数字化版本提供古籍原貌影像与可检索文本，适合对读《素问》经文、王冰注文并研究版本递藏。',
+      '哈佛大学哈佛燕京图书馆藏《重广补注黄帝内经素问》二十四卷本，收入哈佛 CURIOSity 中文善本数字馆藏及 Contagion 项目。该数字化版本提供古籍原貌影像、可检索文本和 PDF 下载，适合对读《素问》经文、王冰注文并研究版本递藏。',
     highlights: ['哈佛燕京图书馆 Chinese Rare Books 馆藏', '二十四卷，含数字影像与 OCR 检索', '可用于《素问》版本与注文对读'],
     audience: '内经学、中医文献学、数字人文研究者',
     palette: 'sky',
@@ -738,7 +581,36 @@ const foundationalBooks: Book[] = [
   },
 ];
 
-export const books: Book[] = [...foundationalBooks, ...shugeBooks, ...zysjBooks, ...wasedaBooks, ...sbbBooks];
+const wasedaPdfFiles = (book: Book): number => Number(book.format.match(/(\d+) 个 PDF 文件/)?.[1] ?? 0);
+
+/**
+ * 中医古籍只保留能取得整书或分卷下载的来源：
+ * - 书格：每个条目均提供高清 PDF 下载入口；
+ * - 早稻田大学图书馆：仅保留馆藏著录明确带有 PDF 文件的条目；
+ * - 柏林国立图书馆：数字馆藏提供整册 PDF / ZIP 下载；
+ * - 美国国会图书馆、哈佛大学图书馆：另在基础书目中逐条维护。
+ * 中国哲学书电子化计划的在线全文、仅有馆藏目录/在线浏览而无下载的条目，
+ * 以及 Wellcome Collection 的单页图像均不进入导出书库。
+ */
+const downloadableClassics: Book[] = [...shugeBooks, ...zysjBooks, ...wasedaBooks, ...sbbBooks]
+  .filter((book) => {
+    if (book.sourceLabel === '书格 Shuge') return book.shelf === '书格影印';
+    if (book.sourceLabel === '早稻田大学图书馆') return book.shelf === '海外馆藏' && wasedaPdfFiles(book) > 0;
+    if (book.sourceLabel === '柏林国立图书馆') return book.shelf === '海外馆藏';
+    return false;
+  })
+  .map((book) => {
+    if (book.sourceLabel === '早稻田大学图书馆') {
+      return { ...book, format: `数字影像 · 可下载 ${wasedaPdfFiles(book)} 个 PDF 文件` };
+    }
+    if (book.sourceLabel === '柏林国立图书馆') {
+      const ppn = book.format.match(/PPN[0-9X]+/)?.[0];
+      return { ...book, format: `数字影像 · 原馆可下载整册 PDF / ZIP${ppn ? ` · ${ppn}` : ''}` };
+    }
+    return book;
+  });
+
+export const books: Book[] = [...foundationalBooks, ...downloadableClassics];
 
 export const bookCategories: BookCategory[] = [
   '中医经典',
@@ -758,12 +630,12 @@ export const bookLicenseLabels: Record<Book['licenseType'], string> = {
 };
 
 /**
- * 返回一部书对应的原藏机构。书格、中国哲学书电子化计划与现代开放出版是数字来源，
- * 不作为馆藏机构；书格条目以页面标注的收藏来源为准（可多值）。
+ * 返回一部书对应的原藏机构。书格与现代开放出版是数字来源，不作为馆藏机构；
+ * 书格条目以页面标注的收藏来源为准（可多值）。
  */
 export const bookHoldings = (book: Book): string[] => {
   if (book.holdings?.length) return book.holdings;
-  if (book.sourceLabel && book.sourceLabel !== '书格 Shuge' && book.sourceLabel !== '中国哲学书电子化计划') {
+  if (book.sourceLabel && book.sourceLabel !== '书格 Shuge') {
     return [book.sourceLabel];
   }
   return [];

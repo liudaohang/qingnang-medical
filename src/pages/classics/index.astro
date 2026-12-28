@@ -7,7 +7,6 @@ import { books, bookCategories, countBookHoldings } from '../../data/books';
 const classics = books.filter((book) => book.shelf);
 const classicCategories = bookCategories.filter((category) => classics.some((book) => book.category === category));
 const classicShelfCounts = {
-  通行读本: classics.filter((book) => book.shelf === '通行读本').length,
   书格影印: classics.filter((book) => book.shelf === '书格影印').length,
   海外馆藏: classics.filter((book) => book.shelf === '海外馆藏').length,
 };
@@ -20,7 +19,7 @@ const wasedaCount = holdingCount('早稻田大学图书馆');
 ---
 <BaseLayout
   title="中医古籍"
-  description={`青囊传承中医古籍书房：${classics.length} 部中医古籍，含通行读本 ${classicShelfCounts['通行读本']} 部、书格高清影印 ${classicShelfCounts['书格影印']} 部、海外馆藏 ${classicShelfCounts['海外馆藏']} 条；按学科、古籍类型与原藏馆筛选，馆藏机构按书目标注逐馆统计。`}
+  description={`青囊传承中医古籍书房：${classics.length} 条可下载的中医古籍，含书格高清影印 ${classicShelfCounts['书格影印']} 部、海外图书馆可下载馆藏 ${classicShelfCounts['海外馆藏']} 条；按学科、来源与原藏馆筛选，馆藏机构按书目标注逐馆统计。`}
   active="/classics/"
 >
   <section class="page-hero">
@@ -30,11 +29,10 @@ const wasedaCount = holdingCount('早稻田大学图书馆');
         <div>
           <span class="kicker">Chinese Medical Classics</span>
           <h1 class="page-title">中医<span class="accent">古籍</span></h1>
-          <p class="page-lead">从可检索全文的公版通行读本，到书格整理的高清影印善本，再到早稻田大学图书馆、柏林国立图书馆、哈佛大学图书馆、美国国会图书馆等海外馆藏，共 {classics.length} 条中医古籍。每条书目区分为通行读本、书格影印或海外馆藏，并尽量标明原藏机构；同一著作的不同馆藏与版本分别保留。</p>
+          <p class="page-lead">这里只收录可下载的古籍影印本：书格整理的高清影印善本，以及早稻田大学图书馆、柏林国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的馆藏，共 {classics.length} 条中医古籍。每条书目标明来源与原藏机构，同一著作的不同馆藏与版本分别保留；不收纯文本网页或仅可在线浏览而无下载的条目。</p>
           <div class="page-meta">
-            <span class="tag tag-cinnabar"><Icon name="book" size={14} /> {classics.length} 条中医古籍</span>
-            <span class="tag tag-jade">通行读本 {classicShelfCounts['通行读本']}</span>
-            <span class="tag tag-gold">书格影印 {classicShelfCounts['书格影印']}</span>
+            <span class="tag tag-cinnabar"><Icon name="book" size={14} /> {classics.length} 条可下载古籍</span>
+            <span class="tag tag-jade">书格影印 {classicShelfCounts['书格影印']}</span>
             <span class="tag tag-sky">海外馆藏 {classicShelfCounts['海外馆藏']}</span>
             <span class="tag tag-muted">四大学科分类</span>
           </div>
@@ -61,7 +59,6 @@ const wasedaCount = holdingCount('早稻田大学图书馆');
           <span class="filter-label">古籍类型</span>
           <div class="filter-chips" role="group" aria-label="按古籍类型筛选">
             <button class="chip is-active" type="button" data-filter-group="shelf" data-filter-value="all">全部</button>
-            <button class="chip" type="button" data-filter-group="shelf" data-filter-value="通行读本">通行读本</button>
             <button class="chip" type="button" data-filter-group="shelf" data-filter-value="书格影印">书格影印</button>
             <button class="chip" type="button" data-filter-group="shelf" data-filter-value="海外馆藏">海外馆藏</button>
           </div>
@@ -80,7 +77,7 @@ const wasedaCount = holdingCount('早稻田大学图书馆');
       </div>
       <button class="btn btn-outline load-more" id="bookMore" type="button" hidden>加载更多</button>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
-      <p class="video-note"><strong>阅读与版本提示：</strong>通行读本提供可检索全文，书格影印与海外馆藏主链接指向原平台或原馆页面，本站不转存高清影像。古籍原件多已进入公有领域，具体下载、使用与再发布仍须遵守原平台与各馆条款。中医经典存在版本系统、异体字与后人校注差异，研读时建议对读权威校勘本；祝由、符咒等民俗医疗与兰方、西洋医学文献仅作医史资料，不构成诊疗依据。全部 {books.length} 条图书（含 {books.filter((book) => !book.shelf).length} 部现代西医开放教材与参考书）可在<a href="/books/">医学图书总览</a>中统一检索。</p>
+      <p class="video-note"><strong>阅读与版本提示：</strong>所列古籍均为可下载影印本，主链接指向书格或原馆页面，可在来源页面下载整书或分卷影像，本站不转存原始文件。每本书的卡片顶部均以题名作封面，可按学科、来源与原藏馆筛选。古籍原件多已进入公有领域，具体下载、使用与再发布仍须遵守原平台与各馆条款。中医经典存在版本系统、异体字与后人校注差异，研读时建议对读权威校勘本；部分医史与民俗文献仅作版本与医史资料，不构成诊疗依据。全部 {books.length} 条图书（含 {books.filter((book) => !book.shelf).length} 部现代西医开放教材与参考书）可在<a href="/books/">医学图书总览</a>中统一检索。</p>
     </div>
   </section>
   <script>

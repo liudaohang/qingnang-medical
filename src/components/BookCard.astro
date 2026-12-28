@@ -9,13 +9,11 @@ interface Props {
 const { book } = Astro.props;
 const holdings = bookHoldings(book);
 const showHoldings = holdings.length > 1 || (holdings.length === 1 && holdings[0] !== book.sourceLabel);
-const linkLabel = book.format.startsWith('馆藏记录')
-  ? '查看馆藏记录'
-  : book.shelf === '海外馆藏'
-    ? '查看馆藏原文'
-    : book.shelf === '书格影印'
-      ? '前往书格查看'
-      : '官方阅读入口';
+const linkLabel = book.shelf === '海外馆藏'
+  ? '查看馆藏并下载'
+  : book.shelf === '书格影印'
+    ? '前往书格下载'
+    : '官方阅读入口';
 ---
 <article
   class="book-card"
@@ -25,7 +23,7 @@ const linkLabel = book.format.startsWith('馆藏记录')
   data-source={holdings.join('|')}
   data-search={`${book.title} ${book.englishTitle || ''} ${book.author} ${book.year} ${book.summary} ${book.highlights.join(' ')} ${(book.keywords || []).join(' ')} ${book.category} ${book.license} ${book.language} ${book.audience} ${book.sourceLabel || ''} ${book.shelf || ''} ${holdings.join(' ')}`}
 >
-  <div class={`book-cover palette-${book.palette}`}>
+  <div class={`book-cover palette-${book.palette}`} role="img" aria-label={`${book.coverTitle || book.title} 题名封面`}>
     <div class="book-cover-top"><span>{book.category}</span><span>{book.year}</span></div>
     <div class="book-cover-title">{book.coverTitle || book.title}{book.englishTitle && <span class="book-cover-en">{book.englishTitle}</span>}</div>
     <div class="book-cover-seal">{book.coverMark || (book.language === '英文' ? 'OPEN' : book.language === '文言文' ? '古籍' : '开放')}</div>
