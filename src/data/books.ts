@@ -9,6 +9,7 @@ import { ubcBooks } from './ubc-books.ts';
 import { shugeStorageBooks } from './shuge-storage-books.ts';
 import { koreaNlkBooks } from './korea-nlk-books.ts';
 import { keioFujikawaBooks } from './keio-fujikawa-books.ts';
+import { locVolumeSets } from './loc-volumes.ts';
 
 export type BookCategory =
   | '基础医学'
@@ -51,6 +52,11 @@ export interface Book {
   coverTitle?: string;
   /** 由馆藏主题、题名与分类提取的检索关联词（不直接显示在卡片上） */
   keywords?: string[];
+  /** 多卷册馆藏的站内卷册总览；提供时卡片优先打开该页，而不只链接首个文件。 */
+  volumesUrl?: string;
+  volumeCount?: number;
+  volumePdfCount?: number;
+  volumePageCount?: number;
 }
 
 /**
@@ -624,8 +630,39 @@ const downloadableClassics: Book[] = [...shugeBooks, ...zysjBooks, ...wasedaBook
  * 柏林馆有两件 Christian Mentzel 的德文本草写本被原馆 MODS 误标为汉文，按责任者与题名人工排除。
  */
 const nonChineseCatalogIds = new Set(['sbb-ppn3371388549', 'sbb-ppn3371388557']);
+
+/**
+ * 美国国会图书馆的一个书目常拆成数十个数字卷册，旧链接只到第 1 卷／首叶。
+ * 用原馆 API 的完整清单为 64 条 LOC 书目加上站内卷册导航，卡片的入口统一切到总览；
+ * 保留 book.url 作为原馆首个文件地址，便于审计与回归测试。
+ */
+const withLocVolumeNavigation = (book: Book): Book => {
+  if (book.sourceLabel !== '美国国会图书馆') return book;
+  const pid = book.url.match(/(?:asian\/|lcnclscd:)([a-z]?\d+)(?:_|:)/i)?.[1] ?? book.id.replace(/^loc-/, '');
+  const set = locVolumeSets[pid];
+  if (!set) throw new Error(`缺少 LOC 卷册清单：${book.id}`);
+  const allPdf = set.pdfCount === set.volumeCount;
+  const cleanSummary = book.summary.replace(/；?本条目按钮直达[^。]*。$/, '。').trim();
+  if (cleanSummary === book.summary) throw new Error(`LOC 摘要不含旧的首叶措辞：${book.id}`);
+  const access = allPdf
+    ? `全部${set.volumeCount}个卷册单元均可整册下载PDF`
+    : `原馆未提供整册PDF，但${set.volumeCount}个卷册单元、共${set.pageCount}页高清影像均可逐页打开或保存`;
+  return {
+    ...book,
+    volumesUrl: `/books/loc/${pid}/`,
+    volumeCount: set.volumeCount,
+    volumePdfCount: set.pdfCount,
+    volumePageCount: set.pageCount,
+    format: allPdf
+      ? `数字馆藏 · ${set.volumeCount}个卷册单元，均可整册下载 PDF`
+      : `数字馆藏 · ${set.volumeCount}个卷册单元、${set.pageCount}页，可在线阅读并逐页下载`,
+    summary: `${cleanSummary} 现改为卷册总览：${access}。`,
+  };
+};
+
 export const books: Book[] = [...foundationalBooks, ...locExtraBooks, ...bayerischeBooks, ...melbourneBooks, ...ubcBooks, ...shugeStorageBooks, ...koreaNlkBooks, ...keioFujikawaBooks, ...downloadableClassics]
-  .filter((book) => (book.language === '文言文' || book.language === '中文') && !nonChineseCatalogIds.has(book.id));
+  .filter((book) => (book.language === '文言文' || book.language === '中文') && !nonChineseCatalogIds.has(book.id))
+  .map(withLocVolumeNavigation);
 
 export const bookCategories: BookCategory[] = [
   '中医经典',

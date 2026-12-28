@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { books } from '../../../data/books';
+import { locVolumeSets, type LocVolumeSet } from '../../../data/loc-volumes';
+
+export function getStaticPaths() {
+  return Object.values(locVolumeSets).map((set) => ({ params: { pid: set.pid }, props: { set } }));
+}
+
+interface Props {
+  set: LocVolumeSet;
+}
+
+const { set } = Astro.props;
+const book = books.find((item) => item.volumesUrl === `/books/loc/${set.pid}/`);
+if (!book) throw new Error(`卷册总览找不到对应书目：${set.pid}`);
+const allPdf = set.pdfCount === set.volumeCount;
+
+function captionZh(caption: string): string {
+  if (/^Preface\/Table of Content(s)?$/i.test(caption)) return '卷首／总目';
+  if (/^Supplement Preface\/Table of Contents$/i.test(caption)) return '补遗卷首／总目';
+  if (/^Preface of appendix$/i.test(caption)) return '附录序';
+  let match = caption.match(/^Juan (\d+)$/i);
+  if (match) return `卷${match[1]}`;
+  match = caption.match(/^Volume (\d+)$/i);
+  if (match) return `第${match[1]}卷`;
+  match = caption.match(/^Supplement Juan (\d+)$/i);
+  if (match) return `补遗卷${match[1]}`;
+  match = caption.match(/^Appendix (\d+)$/i);
+  if (match) return `附录${match[1]}`;
+  if (/^Appendix$/i.test(caption)) return '附录';
+  if (/^(Supplementary|Supplemantary)$/i.test(caption)) return '补遗';
+  return caption;
+}
+---
+<BaseLayout
+  title={`${book.title} · 卷册总览`}
+  description={`${book.title}的完整卷册导航：原馆美国国会图书馆共 ${set.volumeCount} 个数字卷册单元、${set.pageCount} 页。${allPdf ? `全部 ${set.volumeCount} 个卷册均可整册下载 PDF。` : '原馆未提供整册 PDF；各卷可进入原馆逐页阅读器，并列出全部高清页面直链。'}`}
+  active="/books/"
+>
+  <section class="page-hero loc-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/books/">医学图书总览</a><span>/</span><span>美国国会图书馆 · 卷册总览</span></nav>
+      <span class="kicker">LIBRARY OF CONGRESS · VOLUME INDEX</span>
+      <h1 class="page-title loc-title">{book.title}<span class="accent">卷册总览</span></h1>
+      <p class="page-lead">{book.author} · {book.year}。美国国会图书馆一个书目下的数字对象已按卷册展开：共 <strong>{set.volumeCount}</strong> 个卷册单元、<strong>{set.pageCount}</strong> 页影像。{allPdf ? `全部 ${set.volumeCount} 个卷册均提供整册 PDF，可逐册下载；每卷同时保留原馆逐页阅读入口。` : '这一种原馆只提供逐页影像，没有整册 PDF；每个卷册可打开原馆逐页阅读器，也可在下方展开全部页面、直接打开或保存高清 JPEG。'}</p>
+      <div class="page-meta">
+        <span class="tag tag-jade"><Icon name="book" size={14} /> {set.volumeCount} 个卷册单元</span>
+        <span class="tag tag-gold">{set.pageCount} 页影像</span>
+        {allPdf && <span class="tag tag-cinnabar">{set.pdfCount} 个整册 PDF</span>}
+        {!allPdf && <span class="tag tag-sky">逐页阅览 · 无整册 PDF</span>}
+      </div>
+      <p><a class="link-more" href={`/books/#${book.id}`}><Icon name="arrow" size={15} /> 返回《{book.title}》书目卡片</a></p>
+    </div>
+  </section>
+
+  <section class="section loc-section">
+    <div class="container">
+      <div class="local-banner rare-banner loc-notice">
+        <strong><Icon name="info" size={16} /> 全卷直达：原馆数字资源已完整展开</strong>
+        <span>{allPdf ? `本页列出该书的全部 ${set.volumeCount} 个卷册；每个“下载本册整册 PDF”按钮均指向原馆 tile.loc.gov 的完整卷册文件。` : `本页列出该书的全部 ${set.volumeCount} 个卷册。原馆未提供整册 PDF，因此这里提供每卷的原馆逐页阅读器，并列出该卷全部页面的 tile.loc.gov 高清 JPEG 直链。`}</span>
+      </div>
+
+      <ol class="loc-volume-list">
+        {set.volumes.map((volume, index) => (
+          <li class="loc-volume-card" id={`v${index + 1}`}>
+            <div class="loc-volume-head">
+              <span class="loc-volume-no">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h2>{captionZh(volume.caption)}</h2>
+                <p>原馆题 <span lang="en">{volume.caption}</span> · 共 {volume.pages} 页</p>
+              </div>
+            </div>
+            <div class="loc-volume-actions">
+              {volume.pdf && <a class="btn btn-primary" href={volume.pdf} target="_blank" rel="noopener noreferrer"><Icon name="book" size={17} /> 下载本册整册 PDF <Icon name="external" size={14} /></a>}
+              <a class:list={['btn', volume.pdf ? 'btn-outline' : 'btn-primary']} href={volume.viewer} target="_blank" rel="noopener noreferrer"><Icon name="book" size={17} /> 原馆逐页阅读 <Icon name="external" size={14} /></a>
+            </div>
+            {volume.pageUrls && (
+              <details class="loc-pages">
+                <summary>展开本册全部 {volume.pages} 页的高清影像直链</summary>
+                <nav class="loc-page-links" aria-label={`${captionZh(volume.caption)}全部页面`}>
+                  {volume.pageUrls.map((url, pageIndex) => <a href={url} target="_blank" rel="noopener noreferrer">第{pageIndex + 1}页</a>)}
+                </nav>
+              </details>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <p class="video-note"><strong>来源与使用：</strong>卷册划分、页数、原馆阅读地址及 PDF、JPEG 文件地址均来自美国国会图书馆公开的该书目 JSON 资源清单，逐项以原馆 tile.loc.gov 文件路径保存。美国国会图书馆认为这些古籍处于公有领域；本站只提供目录导航与原馆直链，不转存影印文件。卷首、附录、补遗也按其实际数字对象列出，因此卷册单元数可能多于古籍正文卷数。</p>
+      <p><a class="link-more" href="/books/#loc-2012402727">返回全部古籍目录 <Icon name="arrow" size={15} /></a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .loc-hero { padding-bottom: 38px; }
+  .loc-title .accent { display: block; margin-top: 8px; }
+  .loc-section { padding-top: 30px; }
+  .loc-notice { margin-bottom: 24px; }
+  .loc-volume-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .loc-volume-card { padding: 20px 22px; border: 1px solid var(--line, #d8d1bf); border-radius: 15px; background: var(--paper, #fffdf5); box-shadow: 0 5px 17px rgba(38, 48, 38, .045); }
+  .loc-volume-head { display: flex; gap: 15px; align-items: flex-start; }
+  .loc-volume-no { flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: #174d41; color: #fff; font: 700 15px/1 ui-monospace, Consolas, monospace; }
+  .loc-volume-card h2 { margin: 0 0 4px; color: var(--ink, #1d302b); font-size: 1.18rem; }
+  .loc-volume-card p { margin: 0; color: var(--muted, #65706b); font-size: .9rem; }
+  .loc-volume-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0 0 61px; }
+  .loc-volume-actions .btn { padding: 10px 15px; font-size: .9rem; }
+  .loc-pages { margin: 15px 0 0 61px; padding-top: 13px; border-top: 1px dashed var(--line, #d8d1bf); }
+  .loc-pages summary { cursor: pointer; color: #145448; font-weight: 700; }
+  .loc-page-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 7px; margin-top: 13px; }
+  .loc-page-links a { display: block; padding: 7px 8px; border: 1px solid #d9e2d7; border-radius: 8px; background: #f9fbf4; color: #174d41; font-size: .86rem; text-align: center; text-decoration: none; }
+  .loc-page-links a:hover, .loc-page-links a:focus-visible { border-color: #467763; background: #e9f3e8; text-decoration: underline; }
+  @media (max-width: 650px) {
+    .loc-volume-card { padding: 17px 15px; }
+    .loc-volume-actions, .loc-pages { margin-left: 0; }
+    .loc-volume-actions .btn { width: 100%; justify-content: center; }
+    .loc-volume-no { flex-basis: 38px; width: 38px; height: 38px; font-size: 13px; }
+  }
+</style>

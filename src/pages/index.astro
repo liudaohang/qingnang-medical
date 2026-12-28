@@ -128,12 +128,12 @@ const keioCount = books.filter((book) => book.sourceLabel === '庆应义塾大�
               <h3 class="book-title">{book.title}</h3>
               <p class="book-author">{book.author}</p>
               <p class="book-summary">{book.summary}</p>
-              <div class="book-foot"><small>{book.format}</small><a class="book-link" href={book.url} target="_blank" rel="noopener noreferrer">{book.shelf === '书格影印' ? '前往书格下载' : book.shelf === '海外馆藏' ? '查看馆藏并下载' : '打开阅读'} <Icon name="external" size={14} /></a></div>
+              <div class="book-foot"><small>{book.format}</small><a class="book-link" href={book.volumesUrl || book.url} target={book.volumesUrl ? undefined : '_blank'} rel={book.volumesUrl ? undefined : 'noopener noreferrer'}>{book.volumesUrl ? `查看全部 ${book.volumeCount} 个卷册` : book.shelf === '书格影印' ? '前往书格下载' : book.shelf === '海外馆藏' ? '查看馆藏并下载' : '打开阅读'} <Icon name={book.volumesUrl ? 'arrow' : 'external'} size={14} /></a></div>
             </div>
           </article>
         ))}
       </div>
-          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 公开书库只保留中文典籍</strong><span>全站现收录 {ancientCount} 条中文中医古籍，已逐条核验为文言文或中文，简体和繁体均保留；英文、日文／汉文与德文条目不再进入公开书库、搜索和统计。馆藏分布包括早稻田大学图书馆 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、墨尔本大学图书馆 {melbourneCount} 条、不列颠哥伦比亚大学图书馆 {ubcCount} 条、韩国国家图书馆 {koreaCount} 条、庆应义塾大学图书馆 {keioCount} 条、美国国会图书馆 {locCount} 条等。本轮新增庆应义塾大学图书馆富士川文库存本 39 册：《吴氏重订本草纲目》清顺治十二年（1655）大和堂藏版唐本 34 册、《中藏经（附内昭法）》3 册及《精校扁鹊心书（附神方）》2 册；均提供原馆整本 PDF，仅供研究阅览。此前新增韩国国家图书馆藏《东医宝鉴》25 册、《济众新编》5 册与《乡药集成方》4 册。每本书均以书名作封面。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
+          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 公开书库只保留中文典籍</strong><span>全站现收录 {ancientCount} 条中文中医古籍，已逐条核验为文言文或中文，简体和繁体均保留；英文、日文／汉文与德文条目不再进入公开书库、搜索和统计。馆藏分布包括早稻田大学图书馆 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、墨尔本大学图书馆 {melbourneCount} 条、不列颠哥伦比亚大学图书馆 {ubcCount} 条、韩国国家图书馆 {koreaCount} 条、庆应义塾大学图书馆 {keioCount} 条、美国国会图书馆 {locCount} 条等。本轮新增庆应义塾大学图书馆富士川文库存本 39 册：《吴氏重订本草纲目》清顺治十二年（1655）大和堂藏版唐本 34 册、《中藏经（附内昭法）》3 册及《精校扁鹊心书（附神方）》2 册；均提供原馆整本 PDF，仅供研究阅览。此前新增韩国国家图书馆藏《东医宝鉴》25 册、《济众新编》5 册与《乡药集成方》4 册。美国国会图书馆 64 条的主入口也已升级为卷册总览，覆盖原馆全部 990 个卷册、42,127 页影像，含 501 个整册 PDF 下载。每本书均以书名作封面。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
     </div>
   </section>
 

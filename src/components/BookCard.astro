@@ -9,7 +9,11 @@ interface Props {
 const { book } = Astro.props;
 const holdings = bookHoldings(book);
 const showHoldings = holdings.length > 1 || (holdings.length === 1 && holdings[0] !== book.sourceLabel);
-const linkLabel = book.shelf === '海外馆藏'
+const target = book.volumesUrl ?? book.url;
+const external = !book.volumesUrl;
+const linkLabel = book.volumesUrl
+  ? `查看全部 ${book.volumeCount} 个卷册`
+  : book.shelf === '海外馆藏'
   ? '查看馆藏并下载'
   : book.shelf === '书格影印'
     ? '前往书格下载'
@@ -39,6 +43,6 @@ const linkLabel = book.shelf === '海外馆藏'
     {showHoldings && <p class="book-holding"><span>原藏</span>{holdings.join('、')}</p>}
     <p class="book-summary">{book.summary}</p>
     <ul class="book-highlights">{book.highlights.map((item) => <li><Icon name="check" size={13} /> {item}</li>)}</ul>
-    <div class="book-foot"><small>{book.format}</small><a class="book-link" href={book.url} target="_blank" rel="noopener noreferrer">{linkLabel} <Icon name="external" size={14} /></a></div>
+    <div class="book-foot"><small>{book.format}</small><a class="book-link" href={target} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{linkLabel} <Icon name={external ? 'external' : 'arrow'} size={14} /></a></div>
   </div>
 </article>

@@ -88,8 +88,11 @@ test('新增美国国会图书馆与巴伐利亚国立图书馆可下载古籍�
   assert.ok(loc.every((book) => /^https:\/\/tile\.loc\.gov\/(?:storage-services\/public\/asian\/[A-Za-z0-9_]+\/[A-Za-z0-9_]+\.pdf|image-services\/iiif\/service:asian:lcnclscd:[A-Za-z0-9]+:[A-Za-z0-9]+:[A-Za-z0-9]+\/full\/full\/0\/default\.jpg)$/.test(book.url)));
   assert.equal(loc.filter((book) => book.url.endsWith('.pdf')).length, 33, '33 条图书馆提供了原馆直链 PDF');
   assert.equal(loc.filter((book) => book.url.endsWith('.jpg')).length, 31, '31 条影像型馆藏直链到原馆高清首叶');
-  assert.ok(loc.every((book) => book.format.startsWith('数字馆藏 · 原馆直链') && book.format.includes('下载')));
-  assert.ok(loc.every((book) => book.summary.includes('本条目按钮直达原馆公开的')), 'LOC 摘要必须说明按钮直达原馆文件');
+  assert.ok(loc.every((book) => book.volumesUrl?.startsWith('/books/loc/') && book.volumesUrl.endsWith('/')));
+  assert.ok(loc.every((book) => book.volumeCount >= 2 && book.volumePageCount >= book.volumeCount && book.volumePdfCount !== undefined));
+  assert.ok(loc.every((book) => book.format.startsWith('数字馆藏 · ') && book.format.includes('下载')));
+  assert.ok(loc.every((book) => book.summary.includes('现改为卷册总览')));
+  assert.ok(loc.every((book) => !book.summary.includes('本条目按钮直达原馆公开的')));
   assert.ok(loc.every((book) => !/可在原馆条目页逐卷浏览并下载/.test(book.summary)));
   assert.ok(loc.every((book) => book.licenseType === 'public-domain' && book.coverTitle?.trim()));
   assert.equal(new Set(loc.map((book) => book.url)).size, loc.length);
