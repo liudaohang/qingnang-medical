@@ -2,22 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { residency, residencyCategories } from '../../data/residency';
-const trainingCount = residency.filter((item) => item.category === '培训内容').length;
+const courseCount = residency.filter((item) => item.category === '培训课程').length;
 const operationCount = residency.filter((item) => item.category === '操作视频').length;
-const downloadCount = residency.filter((item) => item.access.includes('可下载')).length;
-const formatMark = (access: string) => {
-  if (access.includes('在线播放')) return '播';
-  if (access.includes('可下载')) return '文';
-  return '阅';
-};
-const linkLabel = (access: string) => {
-  if (access === '在线播放') return '在线播放';
-  if (access === '在线阅读') return '在线阅读';
-  if (access === '可下载') return '打开 / 下载';
-  return '阅读并下载';
-};
 ---
-<BaseLayout title="规培资源" description="青囊传承规培资源：按培训内容和操作视频整理国家卫健委、国家中医药管理局、中国医师协会公开政策标准与教学指南，可在线阅读或下载 PDF，并提供桂林医科大学临床基本技能操作系列、华西与协和培训视频，以及人卫电子音像出版社官方操作视频。" active="/residency/">
+<BaseLayout title="规培资源" description="青囊传承规培资源：只收录实用培训课程与临床操作视频，包括北京协和医院医患沟通课程、四川大学华西医院住培公开课，以及桂林医科大学临床基本技能操作系列、人卫电子音像出版社官方操作视频，均可在线观看。" active="/residency/">
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>规培资源</span></nav>
@@ -25,8 +13,8 @@ const linkLabel = (access: string) => {
         <div>
           <span class="kicker">Residency Training Resources</span>
           <h1 class="page-title">规培学习<span class="accent">资源库</span></h1>
-          <p class="page-lead">面向住院医师、带教老师和基地管理者，按“培训内容”和“操作视频”整理国内可访问的正规资源。既有国家卫生健康委、国家中医药管理局、中国医师协会公开的政策标准、培训细则和教学指南，也有桂林医科大学临床医学院教学资源库的临床基本技能操作系列，以及华西医院、北京协和医院及人卫电子音像出版社官方账号的培训与操作视频。资源均注明发布机构、公开平台和访问方式，可在线阅读、下载或直接播放。</p>
-          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="presentation" size={14} /> {residency.length} 项规培资源</span><span class="tag tag-jade">培训内容 {trainingCount}</span><span class="tag tag-gold">操作视频 {operationCount}</span><span class="tag tag-sky">可下载 {downloadCount}</span><span class="tag tag-muted">全部中文 · 官方公开入口</span></div>
+          <p class="page-lead">面向住院医师、带教老师和医学生，只收录能直接学、直接练的培训课程与操作视频：北京协和医院医患沟通情景课程、四川大学华西医院住培公开课，以及桂林医科大学临床基本技能操作系列和人卫电子音像出版社官方操作视频。这里不单列管理办法、招收考核、基地标准等管理文件；所有资源均为可在线播放的课程或操作视频，注明来源、发布平台与学习主题。</p>
+          <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="presentation" size={14} /> {residency.length} 项规培视频</span><span class="tag tag-jade">培训课程 {courseCount}</span><span class="tag tag-gold">操作视频 {operationCount}</span><span class="tag tag-sky">全部在线播放</span><span class="tag tag-muted">全部中文 · 官方公开入口</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">规培<br>有径<small>RESIDENCY</small></div>
       </div>
@@ -36,24 +24,24 @@ const linkLabel = (access: string) => {
     <div class="container">
       <div class="catalog-toolbar">
         <div class="toolbar-row">
-          <label class="search-box"><Icon name="search" size={17} /><input id="residencySearch" type="search" placeholder="搜索培训标准、教学查房、心肺复苏、导尿术" aria-label="搜索规培资源" autocomplete="off" /></label>
+          <label class="search-box"><Icon name="search" size={17} /><input id="residencySearch" type="search" placeholder="搜索心肺复苏、导尿术、教学查房、医患沟通" aria-label="搜索规培视频" autocomplete="off" /></label>
           <span class="result-count" id="residencyCount" aria-live="polite">显示 {residency.length} / {residency.length} 条</span>
         </div>
         <div class="toolbar-row">
-          <span class="filter-label">资源类型</span>
-          <div class="filter-chips" role="group" aria-label="按规培资源类型筛选">
+          <span class="filter-label">视频类型</span>
+          <div class="filter-chips" role="group" aria-label="按规培视频类型筛选">
             <button class="chip is-active" type="button" data-filter-group="category" data-filter-value="all">全部</button>
             {residencyCategories.map((category) => <button class="chip" type="button" data-filter-group="category" data-filter-value={category}>{category}</button>)}
           </div>
         </div>
       </div>
-      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 官方公开入口 · 国内可直接访问</strong><span>共收录 {residency.length} 项资源：{trainingCount} 项培训内容、{operationCount} 个操作视频；其中 {downloadCount} 项提供 PDF 或 Word 下载。全部为国内高校、三甲医院、国家机构或官方出版机构的公开页面，本站不转存文件、不搬运视频。</span></div>
-      <div class="catalog-note"><Icon name="info" size={16} /><span>使用建议：新入培学员可先读《住院医师规范化培训管理办法（试行）》和《住院医师规范化培训内容与标准（2022年版）》；带教老师可重点看《教学活动指南》与全科教学规范；临床技能训练请切换到“操作视频”。系统理论课程另见<a href="/videos/">医学视听</a>。</span></div>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 只留干货 · 全部为在线视频</strong><span>共收录 {residency.length} 项：{courseCount} 门培训课程、{operationCount} 个操作视频，全部可在线播放。这里只保留实用课程、临床操作和技能视频，不单列管理文件、标准文件或通知公告；本站不转存、不搬运视频，版权归各发布机构和原权利人所有。</span></div>
+      <div class="catalog-note"><Icon name="info" size={16} /><span>使用建议：临床技能训练请从“操作视频”开始，涵盖心肺复苏、电除颤、穿刺、导尿、清创缝合、体格检查及专科操作；医患沟通、科研训练与职业成长等公开课见“培训课程”。系统理论课程另见<a href="/videos/">医学视听</a>。</span></div>
       <div class="catalog-grid residency-grid" id="residencyGrid">
         {residency.map((item) => (
           <article class="residency-card" id={item.id} data-category={item.category} data-search={`${item.title} ${item.category} ${item.source} ${item.via} ${item.format} ${item.access} ${item.year || ''} ${item.spec || ''} ${item.description} ${item.focus.join(' ')} ${item.note || ''}`}>
             <div class="residency-head">
-              <span class={`video-avatar tone-${item.palette}`} aria-hidden="true">{formatMark(item.access)}</span>
+              <span class={`video-avatar tone-${item.palette}`} aria-hidden="true">播</span>
               <div class="video-heading">
                 <div class="residency-badges"><span class:list={['tag', item.category === '操作视频' ? 'tag-cinnabar' : 'tag-jade']}>{item.category}</span><span class="tag tag-gold">{item.format}</span><span class="tag tag-sky">{item.access}</span></div>
                 <h2 class="residency-name">{item.title}</h2>
@@ -63,16 +51,16 @@ const linkLabel = (access: string) => {
             <p class="residency-desc">{item.description}</p>
             <div class="video-focus">{item.focus.map((focus) => <span>{focus}</span>)}</div>
             {item.note && <p class="video-note residency-note">{item.note}</p>}
-            <div class="residency-foot"><span>{item.year ? `${item.year} · ` : ''}{item.spec || item.format}</span><a class="book-link" href={item.url} target="_blank" rel="noopener noreferrer">{linkLabel(item.access)} <Icon name="external" size={14} /></a></div>
+            <div class="residency-foot"><span>{item.year ? `${item.year} · ` : ''}{item.spec || item.format}</span><a class="book-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.category === '操作视频' ? '观看操作视频' : '开始学习'} <Icon name="external" size={14} /></a></div>
           </article>
         ))}
       </div>
-      <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配资源</strong><p id="emptyCopy">试试更短的关键词或切换资源类型。</p></div>
-      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>阅读与观看提示：</strong>规培政策、标准与教学指南版权归国家卫生健康委员会、国家中医药管理局、中国医师协会及公开文件所在单位所有；操作视频版权归人民卫生出版社电子音像出版社、桂林医科大学临床医学院、北京协和医院、中国医学论坛报、四川大学华西医院等原权利人所有。本站只索引官方公开页面和公开文件，不转存、不下载、不二次上传。部分国家机构页面可能触发访问校验，个别课程可能需要注册或登录，视频页可能显示平台广告、推荐或弹幕；政策、标准和指南会修订，请以发布机构当前最新版本为准。操作视频仅供医学教学，不能替代带教指导、模拟训练和患者个体化评估，开展临床操作须遵守所在机构规范。</span></div>
+      <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配资源</strong><p id="emptyCopy">试试更短的关键词或切换视频类型。</p></div>
+      <div class="disclaimer-box" style="margin-top: 24px;"><Icon name="info" size={18} /><span><strong>观看与学习提示：</strong>培训课程与操作视频版权归人民卫生出版社电子音像出版社、桂林医科大学临床医学院、北京协和医院、中国医学论坛报、四川大学华西医院等原权利人所有。本站只索引官方公开视频页面，不转存、不下载、不二次上传。部分视频页面可能需要注册或登录，或显示平台广告、推荐及弹幕，具体以原平台为准。操作视频仅供医学教学，不能替代带教指导、模拟训练和患者个体化评估，开展临床操作须遵守所在机构规范。</span></div>
     </div>
   </section>
   <script>
     import { setupCatalog } from '../../scripts/catalog.js';
-    setupCatalog({ itemSelector: '#residencyGrid .residency-card', searchId: 'residencySearch', countId: 'residencyCount', emptyId: 'emptyState', emptyMessage: '换一个关键词或资源类型试试。' });
+    setupCatalog({ itemSelector: '#residencyGrid .residency-card', searchId: 'residencySearch', countId: 'residencyCount', emptyId: 'emptyState', emptyMessage: '换一个关键词或视频类型试试。' });
   </script>
 </BaseLayout>

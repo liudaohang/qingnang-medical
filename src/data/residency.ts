@@ -1,8 +1,8 @@
-export type ResidencyCategory = '培训内容' | '操作视频';
+export type ResidencyCategory = '培训课程' | '操作视频';
 
-export type ResidencyFormat = '网页' | 'PDF' | '网页 + Word' | '在线视频';
+export type ResidencyFormat = '在线视频';
 
-export type ResidencyAccess = '在线阅读' | '可下载' | '在线阅读 · 可下载' | '在线播放';
+export type ResidencyAccess = '在线播放';
 
 export interface ResidencyResource {
   id: string;
@@ -22,163 +22,15 @@ export interface ResidencyResource {
 }
 
 /**
- * 规培资源只收录官方机构、教学医院或官方出版机构账号的公开页面。
- * 政策、标准和教学指南版权归原发布机构所有，本站仅链接公开页面或公开 PDF，不转存文件。
- * 操作视频只链接官方账号或医院官网的公开视频页，不下载、不搬运。
+ * 规培栏目只收录实用培训课程与临床操作视频，不单列管理办法、招收考核、基地标准等管理文件。
+ * 所有资源均为在线视频，链接教学医院、高校或官方出版机构账号的公开播放页，不下载、不搬运。
  */
 export const residency: ResidencyResource[] = [
-  // ── 培训内容：政策、标准与教学指南 ────────────────────────────────────────
-  {
-    id: 'nhc-residency-management-2014',
-    title: '住院医师规范化培训管理办法（试行）',
-    category: '培训内容',
-    source: '国家卫生计生委',
-    via: '中国政府网 · 国务院公报',
-    url: 'https://www.gov.cn/gongbao/content/2015/content_2806023.htm',
-    format: '网页',
-    access: '在线阅读',
-    year: '2014',
-    spec: '国务院公报全文',
-    description:
-      '住培的基础性制度文件，明确培训对象、培训基地、培训内容与年限、考核、保障和监督管理等基本框架，适合新入培学员、带教老师与基地管理者了解制度全貌。',
-    focus: ['制度框架', '培训基地', '考核保障'],
-    palette: 'jade',
-  },
-  {
-    id: 'nhc-residency-recruitment-assessment-2015',
-    title: '住院医师规范化培训招收与考核实施办法（试行）',
-    category: '培训内容',
-    source: '国家卫生计生委办公厅',
-    via: '国家卫生健康委官网',
-    url: 'https://www.nhc.gov.cn/qjjys/c100016/201510/9f9f277d16fa41d2a4b7ff0a731010aa.shtml',
-    format: '网页',
-    access: '在线阅读',
-    year: '2015',
-    spec: '招收与考核两个办法',
-    description:
-      '包含招收实施办法和考核实施办法。前者规范招收计划、报名录取、报到与退培管理；后者明确过程考核、结业考核和合格证书管理等要求。',
-    focus: ['招收录取', '过程考核', '结业考核'],
-    palette: 'sky',
-    note: '国家卫生健康委官网在部分网络环境可能触发访问校验；如遇限制，可凭文号“国卫办科教发〔2015〕49号”检索。',
-  },
-  {
-    id: 'cmda-residency-content-standards-2022',
-    title: '住院医师规范化培训内容与标准（2022年版）',
-    category: '培训内容',
-    source: '中国医师协会',
-    via: '毕业后医学教育数据平台',
-    url: 'https://ccgme-newslogin.oss-cn-beijing.aliyuncs.com/upload/2022/08/05/b500e4aff91543f29c854c69c461f1c4.pdf',
-    format: 'PDF',
-    access: '可下载',
-    year: '2022',
-    spec: 'PDF · 445 页 · 约 3.4 MB',
-    description:
-      '依据住院医师六大核心胜任力修订，包含总则及内科、外科、妇产科、儿科、急诊科等各专业培训细则，规定轮转安排、病种和基本操作的学习要求。',
-    focus: ['培训细则', '轮转与病例', '核心胜任力'],
-    palette: 'amber',
-  },
-  {
-    id: 'cmda-residency-base-standards-2022',
-    title: '住院医师规范化培训基地标准（2022年版）',
-    category: '培训内容',
-    source: '中国医师协会',
-    via: '上海交通大学医学院附属瑞金医院公开文件',
-    url: 'https://www.rjh.com.cn/2018RJPortal/uploadfiles/202410/05/2024100515051963107676.pdf',
-    format: 'PDF',
-    access: '可下载',
-    year: '2022',
-    spec: 'PDF · 201 页 · 约 1.8 MB',
-    description:
-      '规定培训基地和专业基地的基本条件、组织架构、师资、教学条件、培训管理和质量评价等要求，供基地建设、认定与自查参考。',
-    focus: ['基地建设', '师资条件', '质量评价'],
-    palette: 'violet',
-  },
-  {
-    id: 'cmda-teaching-activities-guides-2022',
-    title: '住院医师规范化培训教学活动指南（2022年版）',
-    category: '培训内容',
-    source: '中国医师协会',
-    via: '北京市房山区第一医院公开文件',
-    url: 'https://www.bj-fxh.com.cn/Sites/Uploaded/File/2024/04/306385008216372551019802380.pdf',
-    format: 'PDF',
-    access: '可下载',
-    year: '2022',
-    spec: 'PDF · 109 页 · 约 0.8 MB',
-    description:
-      '中国医师协会 2022 年版住培教学活动指南汇编，包含教学查房、教学病例讨论、手术操作指导、临床小讲课、入科教育、出科考核和 360 度评估等，适合带教师资规范教学活动。',
-    focus: ['教学查房', '手术操作指导', '360度评估'],
-    palette: 'jade',
-  },
-  {
-    id: 'cmda-general-practice-rounds-2021',
-    title: '全科专业住院医师规范化培训全科教学查房规范（试行）',
-    category: '培训内容',
-    source: '中国医师协会',
-    via: '中国医师协会官网',
-    url: 'https://www.cmda.net/u/cms/www/202107/30153527d817.pdf',
-    format: 'PDF',
-    access: '可下载',
-    year: '2021',
-    spec: 'PDF · 5 页',
-    description:
-      '中国医师协会全科专业住培教学查房规范，明确全科教学查房的目的、组织安排、实施流程和评价要点，供全科基地和带教老师参考。',
-    focus: ['全科教学', '教学查房', '师资带教'],
-    palette: 'coral',
-  },
-  {
-    id: 'cmda-general-practice-clinic-2021',
-    title: '全科专业住院医师规范化培训全科教学门诊规范（试行）',
-    category: '培训内容',
-    source: '中国医师协会',
-    via: '中国医师协会官网',
-    url: 'https://www.cmda.net/u/cms/www/202107/30153548c6mk.pdf',
-    format: 'PDF',
-    access: '可下载',
-    year: '2021',
-    spec: 'PDF · 6 页',
-    description:
-      '中国医师协会全科专业住培教学门诊规范，围绕全科教学门诊的组织安排、接诊教学、师资指导和反馈评价展开。',
-    focus: ['教学门诊', '全科带教', '门诊教学'],
-    palette: 'amber',
-  },
-  {
-    id: 'cmda-skills-centre-guide-2023',
-    title: '住培基地临床技能培训中心工作指南（2023年版）',
-    category: '培训内容',
-    source: '中国医师协会',
-    via: '广西壮族自治区南溪山医院公开文件',
-    url: 'https://oss.nxsyy.com/20231007/133239644.pdf',
-    format: 'PDF',
-    access: '可下载',
-    year: '2023',
-    spec: 'PDF · 约 4.7 MB',
-    description:
-      '面向住培基地临床技能培训中心的建设与运行管理提供工作指引，适合技能中心负责人、模拟教学师资和基地教学管理人员参考。',
-    focus: ['技能中心', '模拟教学', '质量管理'],
-    palette: 'sky',
-  },
-  {
-    id: 'natcm-tcm-residency-2023',
-    title: '中医医师规范化培训实施办法与培训标准（2023版）',
-    category: '培训内容',
-    source: '国家中医药管理局',
-    via: '中国政府网 · 国务院部门文件',
-    url: 'https://www.gov.cn/zhengce/zhengceku/202401/content_6928667.htm',
-    format: '网页 + Word',
-    access: '在线阅读 · 可下载',
-    year: '2023',
-    spec: '3 个 Word 附件',
-    description:
-      '国家中医药管理局、国家卫生健康委、教育部联合发布，包含《中医医师规范化培训实施办法》《中医医师规范化培训标准（2023版）》和《中医类别全科医生规范化培训标准（2023版）》，页面可直接下载附件。',
-    focus: ['中医规培', '培训标准', '中医全科'],
-    palette: 'coral',
-  },
-
-  // ── 培训内容：医院公开培训视频 ────────────────────────────────────────────
+  // ── 培训课程：医院与专业学会公开视频课程 ────────────────────────────────────────────
   {
     id: 'yisheng-pumch-communication',
     title: '协和医患沟通小剧场（1）',
-    category: '培训内容',
+    category: '培训课程',
     source: '北京协和医院 × 中国医学论坛报',
     via: '壹生',
     url: 'https://www.cmtopdr.com/classroom/recod/detail/65385.html',
@@ -195,7 +47,7 @@ export const residency: ResidencyResource[] = [
   {
     id: 'wch-residency-research',
     title: '住院医师培训期间的科研训练',
-    category: '培训内容',
+    category: '培训课程',
     source: '四川大学华西医院',
     via: '毕业后培训部门户网站',
     url: 'https://it.wchscu.cn/byh/contents/2677/832.html',
@@ -212,7 +64,7 @@ export const residency: ResidencyResource[] = [
   {
     id: 'wch-residency-career',
     title: '住院医师培训与医学生职业规划',
-    category: '培训内容',
+    category: '培训课程',
     source: '四川大学华西医院',
     via: '毕业后培训部门户网站',
     url: 'https://it.wchscu.cn/byh/contents/2677/838.html',
@@ -229,7 +81,7 @@ export const residency: ResidencyResource[] = [
   {
     id: 'wch-residency-growth',
     title: '医学生到医生的成长蜕变',
-    category: '培训内容',
+    category: '培训课程',
     source: '四川大学华西医院',
     via: '毕业后培训部门户网站',
     url: 'https://it.wchscu.cn/byh/contents/2677/837.html',
@@ -943,4 +795,4 @@ export const residency: ResidencyResource[] = [
   },
 ];
 
-export const residencyCategories: ResidencyCategory[] = ['培训内容', '操作视频'];
+export const residencyCategories: ResidencyCategory[] = ['培训课程', '操作视频'];

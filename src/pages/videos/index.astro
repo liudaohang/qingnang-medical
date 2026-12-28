@@ -13,7 +13,7 @@ const sourceMark: Record<string, string> = { '中国大学MOOC': '课' };
         <div>
           <span class="kicker">Medical Videos & Open Courses</span>
           <h1 class="page-title">医学视听<span class="accent">精选集</span></h1>
-          <p class="page-lead">好老师能把复杂的病理生理讲成一条清晰的线。这里只保留能够完整免费学习的国内高校公开医学课程，且课程页面没有付费认证或付费升级项目。每个条目直达课程内容页，并注明平台、主办学校与授课团队。规培政策标准、教学指南、医院培训和操作视频已独立整理到<a href="/residency/">规培资源</a>。</p>
+          <p class="page-lead">好老师能把复杂的病理生理讲成一条清晰的线。这里只保留能够完整免费学习的国内高校公开医学课程，且课程页面没有付费认证或付费升级项目。每个条目直达课程内容页，并注明平台、主办学校与授课团队。规培培训课程与临床操作视频已独立整理到<a href="/residency/">规培资源</a>。</p>
           <div class="page-meta"><span class="tag tag-cinnabar"><Icon name="play" size={14} /> {videos.length} 门全免费课程</span><span class="tag tag-jade">中国大学MOOC {moocCount}</span><span class="tag tag-sky">无付费认证项目</span><span class="tag tag-muted">全部中文 · 国内可访问</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">博闻<br>笃行<small>VIDEOS</small></div>
@@ -36,7 +36,7 @@ const sourceMark: Record<string, string> = { '中国大学MOOC': '课' };
         </div>
       </div>
       <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 全免费课程</strong><span>共保留 {videos.length} 门中国大学MOOC公开课程。只收录课程本身可完整免费学习、且课程页面没有付费认证或付费升级项目的课程；所有收费课程、付费会员和证书收费项目均不收录。</span></div>
-      <div class="catalog-note"><Icon name="presentation" size={16} /><span>需要国家卫健委规培政策、中国医师协会培训标准与教学指南，或心肺复苏、穿刺、清创缝合、耳鼻咽喉专科操作视频？请前往<a href="/residency/">规培资源</a>，按“培训内容”和“操作视频”筛选。</span></div>
+      <div class="catalog-note"><Icon name="presentation" size={16} /><span>需要心肺复苏、电除颤、穿刺、导尿、清创缝合、体格检查、耳鼻咽喉专科操作，或医患沟通、住培科研与职业成长课程？请前往<a href="/residency/">规培资源</a>，按“培训课程”和“操作视频”筛选，全部在线播放。</span></div>
       <div class="catalog-grid videos-grid" id="videoGrid">
         {videos.map((video) => (
           <article class="video-card" id={video.id} data-category={video.category} data-search={`${video.name} ${video.provider} ${video.category} ${video.description} ${video.focus.join(' ')} ${video.language} ${video.level} ${video.source}`}>
