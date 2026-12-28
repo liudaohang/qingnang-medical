@@ -27,7 +27,7 @@ const decode = (value) => value
 
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
-  const label = relative(dist, file);
+  const label = relative(dist, file).replaceAll('\\', '/');
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1]?.trim() ?? '');
   if (!title.includes(siteName)) failures.push(`${label}: <title> 未包含“${siteName}”`);
   if (html.includes('青囊集')) failures.push(`${label}: 仍有旧站名“青囊集”`);
@@ -35,6 +35,7 @@ for (const file of htmlFiles) {
   if (html.includes('QINGNANG') || html.includes('Qingnang')) failures.push(`${label}: 仍有旧英文标识 QINGNANG/Qingnang`);
   if (html.includes('肿瘤一区')) failures.push(`${label}: 仍有旧单位名称“肿瘤一区”`);
   if (html.includes('qingnang-medical.pages.dev')) failures.push(`${label}: 仍指向旧 pages.dev 域名`);
+  if (/qncc\.com/i.test(html)) failures.push(`${label}: 仍有未注册的旧域名 qncc.com`);
   if (/youtube\.com|youtu\.be/i.test(html)) failures.push(`${label}: 仍包含 YouTube 视频链接`);
   if (/xuetangx\.com|学堂在线|认证学习|¥\s*\d|￥\s*\d/.test(html)) failures.push(`${label}: 仍包含学堂在线或付费课程入口`);
   if (/pmphmall\.com|onlineshowproductinfo|official-order|官方订购页/i.test(html)) failures.push(`${label}: 仍包含指南购买或订购链接`);
@@ -52,7 +53,7 @@ for (const file of htmlFiles) {
 }
 
 for (const required of ['index.html', 'classics/index.html', 'western/index.html', 'books/index.html', 'guidelines/index.html', 'residency/index.html', '404.html']) {
-  if (!htmlFiles.some((file) => relative(dist, file) === required)) failures.push(`缺少输出页面：${required}`);
+  if (!htmlFiles.some((file) => relative(dist, file).replaceAll('\\', '/') === required)) failures.push(`缺少输出页面：${required}`);
 }
 
 const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');

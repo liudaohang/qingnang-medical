@@ -1,6 +1,6 @@
 export const site = {
   name: '青囊传承',
-  englishName: 'qncc.com',
+  englishName: 'qncc.net',
   tagline: '承岐黄之术，汇中西之智。',
   description:
     '青囊传承是一个面向中西医结合医学学习者和实践者的个人综合知识站，整理中医古籍、西医开放教材、指南共识、临床计算工具、规培资源、医学视听课程与个人作品。',

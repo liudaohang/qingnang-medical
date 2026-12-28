@@ -4,7 +4,7 @@ import { site } from '../src/data/site.ts';
 
 test('站点品牌与一级导航使用青囊传承及新的中医 / 西医 / 指南共识分类', () => {
   assert.equal(site.name, '青囊传承');
-  assert.equal(site.englishName, 'qncc.com');
+  assert.equal(site.englishName, 'qncc.net');
   assert.equal(site.author.name, '刘平庄');
   assert.equal(site.author.role, '广州医科大学附属中医医院肿瘤中心 · 副主任中医师');
   assert.match(site.author.bio, /肿瘤中心副主任中医师/);
