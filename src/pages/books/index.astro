@@ -13,6 +13,7 @@ const berlinCount = holdingCount('柏林国立图书馆');
 const locCount = holdingCount('美国国会图书馆');
 const bsbCount = holdingCount('巴伐利亚国立图书馆');
 const melbourneCount = holdingCount('墨尔本大学图书馆');
+const ubcCount = holdingCount('不列颠哥伦比亚大学图书馆');
 const wasedaDirectCount = books.filter((book) => book.sourceLabel === '早稻田大学图书馆').length;
 const berlinDirectCount = books.filter((book) => book.sourceLabel === '柏林国立图书馆').length;
 const bookHoldings = countBookHoldings(books);
@@ -25,8 +26,8 @@ const bookHoldings = countBookHoldings(books);
         <div>
           <span class="kicker">Chinese Medical Classics</span>
           <h1 class="page-title">中文医籍<span class="accent">总览</span></h1>
-          <p class="page-lead">只收中文，简体和繁体均保留。这里收录可下载的中医古籍影印本：书格整理的高清影印善本，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、美国国会图书馆与哈佛大学图书馆提供整书或分卷下载的数字馆藏。共 {books.length} 条中文古籍，每条均标明来源和原藏馆，可从原馆直链或来源页面下载；英文教材、日文写本、德文图册、纯文本网页及仅在线浏览无下载的条目均不列入公开书库。</p>
-          <div class="page-meta"><span class="tag tag-jade"><Icon name="book" size={14} /> {books.length} 部中文古籍</span><span class="tag tag-gold">文言 {books.filter((book) => book.language === '文言文').length}</span><span class="tag tag-cinnabar">中文 {books.filter((book) => book.language === '中文').length}</span><span class="tag tag-sky">书格影印 {shugeCount} · 海外馆藏 {overseasCount}</span><span class="tag tag-sky">早稻田 {wasedaCount} · 柏林 {berlinCount} · 巴伐利亚 {bsbCount} · 墨尔本 {melbourneCount}</span></div>
+          <p class="page-lead">只收中文，简体和繁体均保留。这里收录可下载的中医古籍影印本：书格整理的高清影印善本，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、不列颠哥伦比亚大学图书馆（UBC）、美国国会图书馆与哈佛大学图书馆提供整书或分卷下载的数字馆藏。共 {books.length} 条中文古籍，每条均标明来源和原藏馆，可从原馆直链或来源页面下载；英文教材、日文写本、德文图册、纯文本网页及仅在线浏览无下载的条目均不列入公开书库。</p>
+          <div class="page-meta"><span class="tag tag-jade"><Icon name="book" size={14} /> {books.length} 部中文古籍</span><span class="tag tag-gold">文言 {books.filter((book) => book.language === '文言文').length}</span><span class="tag tag-cinnabar">中文 {books.filter((book) => book.language === '中文').length}</span><span class="tag tag-sky">书格影印 {shugeCount} · 海外馆藏 {overseasCount}</span><span class="tag tag-sky">早稻田 {wasedaCount} · 柏林 {berlinCount} · 巴伐利亚 {bsbCount} · 墨尔本 {melbourneCount} · UBC {ubcCount}</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">开卷<br>有益<small>OPEN BOOKS</small></div>
       </div>
@@ -63,13 +64,13 @@ const bookHoldings = countBookHoldings(books);
         </div>
       </div>
       <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按原藏馆统计，并纳入书格页面标注的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。按“馆藏机构”筛选即可核对。</p>
-      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 只留中文典籍 · 简繁均收</strong><span>公开书库共 {books.length} 条，均为中文目标语种：文言文 {books.filter((book) => book.language === '文言文').length} 条、中文 {books.filter((book) => book.language === '中文').length} 条；书格影印 {shugeCount} 条、海外馆藏 {overseasCount} 条。其中早稻田大学图书馆直链 {wasedaDirectCount} 条、柏林国立图书馆直链 {berlinDirectCount} 条；巴伐利亚国立图书馆 {bsbCount} 册、墨尔本大学图书馆 {melbourneCount} 册、美国国会图书馆藏本合计 {locCount} 条。本轮新增墨尔本大学 Thomas Chong Collection 中文医籍，直接下载原馆 PDF。英文教材、日文／汉文写本与德文图册已从公开书目、搜索和统计中移除。每张卡片顶部均有以书名为主体的题名封面。</span></div>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 只留中文典籍 · 简繁均收</strong><span>公开书库共 {books.length} 条，均为中文目标语种：文言文 {books.filter((book) => book.language === '文言文').length} 条、中文 {books.filter((book) => book.language === '中文').length} 条；书格影印 {shugeCount} 条、海外馆藏 {overseasCount} 条。其中早稻田大学图书馆直链 {wasedaDirectCount} 条、柏林国立图书馆直链 {berlinDirectCount} 条；巴伐利亚国立图书馆 {bsbCount} 册、墨尔本大学图书馆 {melbourneCount} 册、美国国会图书馆藏本合计 {locCount} 条。新增不列颠哥伦比亚大学图书馆 7 条（馆藏标注合计 {ubcCount} 条），含《图注八十一难经》4 册、《种福堂续选临证指南》2 册及《理瀹骈文摘要》1 册，均可从原馆下载整册 PDF，仅限研究阅览。英文教材、日文／汉文写本与德文图册已从公开书目、搜索和统计中移除。每张卡片顶部均有以书名为主体的题名封面。</span></div>
       <div class="catalog-grid books-grid" id="bookGrid">
         {books.map((book) => <BookCard book={book} />)}
       </div>
       <button class="btn btn-outline load-more" id="bookMore" type="button" hidden>加载更多</button>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
-      <p class="video-note"><strong>下载、版权与阅读提示：</strong>公开书库只保留中文目标语种的公版中医古籍影印本，不收英文教材、英文文件、日文写本或德文图册。书格影印可在书格详情页下载高清 PDF；早稻田大学图书馆条目均列明可下载的 PDF 文件数；柏林国立图书馆可在原馆下载整册 PDF 或 ZIP；巴伐利亚国立图书馆各数字化分册均提供 PDF 下载；墨尔本大学图书馆 28 条均直达原馆公开的单个 PDF，原馆声明版权过期、属公版并开放获取；美国国会图书馆 64 条改链原馆 tile.loc.gov 高清直链（33 条为 PDF、31 条为高清首叶影像）；哈佛大学图书馆藏本经 Wikimedia Commons 提供 51 个分册 PDF。本站不转存原始文件，具体下载、使用与再发布请遵守各来源条款。巴伐利亚国立图书馆部分影像标注非商业用途（NoC-NC），使用前请核对原馆页面。仅可在线浏览而无下载的馆藏、馆藏目录记录、单页图像和纯文本网页均不纳入古籍目录。古籍多含异体字、版本差异或 OCR 识别误差，研读时建议配合权威校勘本与专业讲解。</p>
+      <p class="video-note"><strong>下载、版权与阅读提示：</strong>公开书库只保留中文目标语种的公版中医古籍影印本，不收英文教材、英文文件、日文写本或德文图册。书格影印可在书格详情页下载高清 PDF；早稻田大学图书馆条目均列明可下载的 PDF 文件数；柏林国立图书馆可在原馆下载整册 PDF 或 ZIP；巴伐利亚国立图书馆各数字化分册均提供 PDF 下载；墨尔本大学图书馆 28 条均直达原馆公开的单个 PDF，原馆声明版权过期、属公版并开放获取；不列颠哥伦比亚大学图书馆 7 条为 UBC Open Collections 原馆整册 PDF，原馆声明数字影像仅供研究与参考，未经其 Digitization Centre 许可不得出版、复制或另作他用，本站仅链接不转存；美国国会图书馆 64 条改链原馆 tile.loc.gov 高清直链（33 条为 PDF、31 条为高清首叶影像）；哈佛大学图书馆藏本经 Wikimedia Commons 提供 51 个分册 PDF。具体下载、使用与再发布请遵守各来源条款。巴伐利亚国立图书馆部分影像标注非商业用途（NoC-NC），使用前请核对原馆页面。仅可在线浏览而无下载的馆藏、馆藏目录记录、单页图像和纯文本网页均不纳入古籍目录。古籍多含异体字、版本差异或 OCR 识别误差，研读时建议配合权威校勘本与专业讲解。</p>
     </div>
   </section>
   <script>

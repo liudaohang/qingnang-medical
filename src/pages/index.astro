@@ -33,7 +33,7 @@ const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'c
   .filter(Boolean);
 const ancientCount = books.filter((book) => book.shelf).length;
 const pillars = [
-  { href: '/classics/', title: '中医古籍', en: 'Chinese Classics', count: ancientCount, unit: '部', tone: 'jade', icon: 'book', desc: '只收录可下载的馆藏影印本：书格高清善本，以及早稻田、柏林、巴伐利亚、墨尔本、哈佛、美国国会图书馆等图书馆提供整书或分卷下载的馆藏；按学科、来源与原藏馆细分，每本书配有题名封面。' },
+  { href: '/classics/', title: '中医古籍', en: 'Chinese Classics', count: ancientCount, unit: '部', tone: 'jade', icon: 'book', desc: '只收录可下载的馆藏影印本：书格高清善本，以及早稻田、柏林、巴伐利亚、墨尔本、不列颠哥伦比亚、哈佛、美国国会图书馆等高校与图书馆提供整书或分卷下载的馆藏；按学科、来源与原藏馆细分，每本书配有题名封面。' },
   { href: '/guidelines/', title: '指南共识', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: `只收中文指南：共 ${guidelines.length} 部，含湖南药事服务网 ${hunanGuidelineCount} 条、肿瘤界 ${zhongliujieGuidelineCount} 条近三年完整中文指南与共识全文；英文原文、英文解读与国际英文版不再列入。` },
   { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert、ECOG、Khorana 等）、MNA-SF/FRAIL 与检验换算，打开即用、数据不出浏览器。' },
   { href: '/residency/', title: '规培资源', en: 'Residency', count: residency.length, unit: '项', tone: 'amber', icon: 'stethoscope', desc: '只留干货：北京协和医院医患沟通课程、华西医院住培公开课，以及桂林医科大学 30 个临床基本技能操作视频、人卫电子音像出版社 15 个官方操作视频；全部在线播放，不单列管理文件。' },
@@ -48,6 +48,7 @@ const berlinCount = holdingCount('柏林国立图书馆');
 const locCount = holdingCount('美国国会图书馆');
 const bsbCount = holdingCount('巴伐利亚国立图书馆');
 const melbourneCount = holdingCount('墨尔本大学图书馆');
+const ubcCount = holdingCount('不列颠哥伦比亚大学图书馆');
 ---
 <BaseLayout active="/">
   <section class="home-hero">
@@ -108,7 +109,7 @@ const melbourneCount = holdingCount('墨尔本大学图书馆');
         <div class="section-head">
           <span class="kicker">中华医藏 · Chinese Medical Classics</span>
           <h2>把传世医籍，<br>放进同一个<span class="accent">书房</span>。</h2>
-          <p>只收中文古籍：书格高清影印医籍，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的 {ancientCount} 条文言与繁体中文医籍，全部为可下载影印本。英文教材、日文写本与德文图册不再列入公开书库。</p>
+          <p>只收中文古籍：书格高清影印医籍，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、不列颠哥伦比亚大学图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的 {ancientCount} 条文言与繁体中文医籍，全部为可下载影印本。英文教材、日文写本与德文图册不再列入公开书库。</p>
         </div>
         <a class="link-more" href="/books/">查看全部 {bookCount} 本 <Icon name="arrow" size={16} /></a>
       </div>
@@ -130,7 +131,7 @@ const melbourneCount = holdingCount('墨尔本大学图书馆');
           </article>
         ))}
       </div>
-          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 公开书库只保留中文典籍</strong><span>全站现收录 {ancientCount} 条中文中医古籍，已逐条核验为文言文或中文，简体和繁体均保留；英文、日文／汉文与德文条目不再进入公开书库、搜索和统计。馆藏分布包括早稻田大学图书馆 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、墨尔本大学图书馆 {melbourneCount} 条、美国国会图书馆 {locCount} 条等。本轮新增墨尔本大学 Thomas Chong Collection 可下载中文医籍 28 册／件。每本书均以书名作封面，卡片按原馆直链或原馆页面下载。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
+          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 公开书库只保留中文典籍</strong><span>全站现收录 {ancientCount} 条中文中医古籍，已逐条核验为文言文或中文，简体和繁体均保留；英文、日文／汉文与德文条目不再进入公开书库、搜索和统计。馆藏分布包括早稻田大学图书馆 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、墨尔本大学图书馆 {melbourneCount} 条、不列颠哥伦比亚大学图书馆 {ubcCount} 条、美国国会图书馆 {locCount} 条等。本轮新增墨尔本大学 Thomas Chong Collection 可下载中文医籍 28 册／件，以及不列颠哥伦比亚大学图书馆 Open Collections 的中文医籍 7 册；后者为研究阅览用途，原馆整册 PDF 可从条目下载。每本书均以书名作封面。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
     </div>
   </section>
 
