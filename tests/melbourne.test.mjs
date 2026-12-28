@@ -64,7 +64,8 @@ test('墨尔本新增 28 册可被原文与简体关键词检索到', () => {
   assert.equal(searchIndex.filter((item) => item.type === 'book' && SEARCH_TEXT(item).includes('墨尔本大学图书馆')).length, 28);
   assert.ok(searchIndex.some((item) => item.type === 'work' && item.url === '/works/#qingnang-classics-catalog' && SEARCH_TEXT(item).includes('墨尔本大学')));
   assert.equal(searchIndex.filter((item) => SEARCH_TEXT(item).includes('东医宝鉴') && item.url.startsWith('/books/#melb-')).length, 16);
-  assert.equal(searchIndex.filter((item) => item.type === 'book' && SEARCH_TEXT(item).includes('东医宝鉴') && !item.url.startsWith('/books/#melb-')).length, 2);
+  assert.equal(searchIndex.filter((item) => item.type === 'book' && SEARCH_TEXT(item).includes('东医宝鉴') && !item.url.startsWith('/books/#melb-') && !item.url.startsWith('/books/#nlk-dongui-')).length, 2);
+  assert.equal(searchIndex.filter((item) => item.type === 'book' && SEARCH_TEXT(item).includes('东医宝鉴') && item.url.startsWith('/books/#nlk-dongui-')).length, 25);
   assert.ok(searchIndex.some((item) => item.url === '/books/#melb-356862' && SEARCH_TEXT(item).includes('医林改错')));
   assert.ok(searchIndex.some((item) => item.url === '/books/#melb-356866' && SEARCH_TEXT(item).includes('温热经纬')));
   assert.ok(searchIndex.some((item) => item.url === '/books/#melb-356889' && SEARCH_TEXT(item).includes('外科症治全生')));

@@ -14,6 +14,7 @@ const locCount = holdingCount('美国国会图书馆');
 const bsbCount = holdingCount('巴伐利亚国立图书馆');
 const melbourneCount = holdingCount('墨尔本大学图书馆');
 const ubcCount = holdingCount('不列颠哥伦比亚大学图书馆');
+const koreaCount = holdingCount('韩国国家图书馆');
 const wasedaDirectCount = books.filter((book) => book.sourceLabel === '早稻田大学图书馆').length;
 const berlinDirectCount = books.filter((book) => book.sourceLabel === '柏林国立图书馆').length;
 const bookHoldings = countBookHoldings(books);
@@ -26,7 +27,7 @@ const bookHoldings = countBookHoldings(books);
         <div>
           <span class="kicker">Chinese Medical Classics</span>
           <h1 class="page-title">中文医籍<span class="accent">总览</span></h1>
-          <p class="page-lead">只收中文，简体和繁体均保留。这里收录可下载的中医古籍影印本：书格整理的影印善本及书格存储整本 PDF，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、不列颠哥伦比亚大学图书馆（UBC）、美国国会图书馆与哈佛大学图书馆提供整书或分卷下载的数字馆藏。共 {books.length} 条中文古籍，每条均标明来源和原藏馆，可从原馆直链或来源页面下载；英文教材、日文写本、德文图册、纯文本网页及仅在线浏览无下载的条目均不列入公开书库。</p>
+          <p class="page-lead">只收中文，简体和繁体均保留。这里收录可下载的中医古籍影印本：书格整理的影印善本及书格存储整本 PDF，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、不列颠哥伦比亚大学图书馆（UBC）、韩国国家图书馆、美国国会图书馆与哈佛大学图书馆提供整书或分卷下载的数字馆藏。共 {books.length} 条中文古籍，每条均标明来源和原藏馆，可从原馆直链、Wikimedia Commons 或来源页面下载；英文教材、日文写本、德文图册、纯文本网页及仅在线浏览无下载的条目均不列入公开书库。</p>
           <div class="page-meta"><span class="tag tag-jade"><Icon name="book" size={14} /> {books.length} 部中文古籍</span><span class="tag tag-gold">文言 {books.filter((book) => book.language === '文言文').length}</span><span class="tag tag-cinnabar">中文 {books.filter((book) => book.language === '中文').length}</span><span class="tag tag-sky">书格影印 {shugeCount} · 海外馆藏 {overseasCount}</span><span class="tag tag-sky">早稻田 {wasedaCount} · 柏林 {berlinCount} · 巴伐利亚 {bsbCount} · 墨尔本 {melbourneCount} · UBC {ubcCount}</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">开卷<br>有益<small>OPEN BOOKS</small></div>
@@ -64,13 +65,13 @@ const bookHoldings = countBookHoldings(books);
         </div>
       </div>
       <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按原藏馆统计，并纳入书格页面标注的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。按“馆藏机构”筛选即可核对。</p>
-      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 只留中文典籍 · 简繁均收</strong><span>公开书库共 {books.length} 条，均为中文目标语种：文言文 {books.filter((book) => book.language === '文言文').length} 条、中文 {books.filter((book) => book.language === '中文').length} 条；书格影印 {shugeCount} 条、海外馆藏 {overseasCount} 条。书格来源含 36 条官方详情页条目及本轮新增的 30 条书格存储整本 PDF；新增篇目包括《仲景全书》《伤寒总病论》《伤寒直解》《千金翼方》《医学心悟》《医学纲目》《幼幼新书》《本草汇》《针灸甲乙经》《黄帝蝦蟇经》等，并保留《新锲药性会元》的明万历序刊本与清钞本两个版本。其余来源包括早稻田大学图书馆直链 {wasedaDirectCount} 条、柏林国立图书馆直链 {berlinDirectCount} 条、巴伐利亚国立图书馆 {bsbCount} 册、墨尔本大学图书馆 {melbourneCount} 册、不列颠哥伦比亚大学图书馆 {ubcCount} 条和美国国会图书馆藏本 {locCount} 条。每张卡片顶部均有以书名为主体的题名封面。</span></div>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 只留中文典籍 · 简繁均收</strong><span>公开书库共 {books.length} 条，均为中文目标语种：文言文 {books.filter((book) => book.language === '文言文').length} 条、中文 {books.filter((book) => book.language === '中文').length} 条；书格影印 {shugeCount} 条、海外馆藏 {overseasCount} 条。本轮新增韩国国家图书馆藏公版中文医籍 34 册：许浚《东医宝鉴》1613年内医院初刊本 25 册、康命吉《济众新编》1799年木版本 5 册、朝鲜官修《乡药集成方》1942年杏林书院刊本 4 册。扫描来自韩国国家图书馆数字馆藏，经 Wikimedia Commons 开放，Commons 文件元数据标注 Public domain（PD-South Korea／PD-scan）；每册均直达公开 PDF。其余来源包括书格详情页 36 条及书格存储整本 PDF 30 条、早稻田大学图书馆 {wasedaDirectCount} 条、柏林国立图书馆 {berlinDirectCount} 条、巴伐利亚国立图书馆 {bsbCount} 册、墨尔本大学图书馆 {melbourneCount} 册、不列颠哥伦比亚大学图书馆 {ubcCount} 条和美国国会图书馆 {locCount} 条；韩国国家图书馆按馆藏标注合计 {koreaCount} 条（含书格旧页 1 条）。每张卡片顶部均有以书名为主体的题名封面。</span></div>
       <div class="catalog-grid books-grid" id="bookGrid">
         {books.map((book) => <BookCard book={book} />)}
       </div>
       <button class="btn btn-outline load-more" id="bookMore" type="button" hidden>加载更多</button>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
-      <p class="video-note"><strong>下载、版权与阅读提示：</strong>公开书库只保留中文目标语种的公版中医古籍影印本，不收英文教材、英文文件、日文写本或德文图册。书格来源的 36 条链接书格详情页，30 条新增条目直达书格存储整本 PDF（均由「书格存储」公开文件接口取得并验证 PDF 文件头）；早稻田大学图书馆条目均列明可下载的 PDF 文件数；柏林国立图书馆可在原馆下载整册 PDF 或 ZIP；巴伐利亚国立图书馆各数字化分册均提供 PDF 下载；墨尔本大学图书馆 28 条均直达原馆公开的单个 PDF，原馆声明版权过期、属公版并开放获取；不列颠哥伦比亚大学图书馆 7 条为 UBC Open Collections 原馆整册 PDF，原馆声明数字影像仅供研究与参考，未经其 Digitization Centre 许可不得出版、复制或另作他用，本站仅链接不转存；美国国会图书馆 64 条改链原馆 tile.loc.gov 高清直链（33 条为 PDF、31 条为高清首叶影像）；哈佛大学图书馆藏本经 Wikimedia Commons 提供 51 个分册 PDF。具体下载、使用与再发布请遵守各来源条款。巴伐利亚国立图书馆部分影像标注非商业用途（NoC-NC），使用前请核对原馆页面。仅可在线浏览而无下载的馆藏、馆藏目录记录、单页图像和纯文本网页均不纳入古籍目录。古籍多含异体字、版本差异或 OCR 识别误差，研读时建议配合权威校勘本与专业讲解。</p>
+      <p class="video-note"><strong>下载、版权与阅读提示：</strong>公开书库只保留中文目标语种的公版中医古籍影印本，不收英文教材、英文文件、日文写本或德文图册。书格来源的 36 条链接书格详情页，30 条新增条目直达书格存储整本 PDF（均由「书格存储」公开文件接口取得并验证 PDF 文件头）；早稻田大学图书馆条目均列明可下载的 PDF 文件数；柏林国立图书馆可在原馆下载整册 PDF 或 ZIP；巴伐利亚国立图书馆各数字化分册均提供 PDF 下载；墨尔本大学图书馆 28 条均直达原馆公开的单个 PDF，原馆声明版权过期、属公版并开放获取；不列颠哥伦比亚大学图书馆 7 条为 UBC Open Collections 原馆整册 PDF，原馆声明数字影像仅供研究与参考，未经其 Digitization Centre 许可不得出版、复制或另作他用，本站仅链接不转存；韩国国家图书馆 34 条为 1613—1942年间刊本的公版扫描，实际托管在 Wikimedia Commons，文件标注 Public domain／PD-South Korea／PD-scan，本站只链接上传原文件、不转存；其中《乡药集成方》明确是1942年杏林书院刊本而非1433年原刊本。美国国会图书馆 64 条改链原馆 tile.loc.gov 高清直链（33 条为 PDF、31 条为高清首叶影像）；哈佛大学图书馆藏本经 Wikimedia Commons 提供 51 个分册 PDF。具体下载、使用与再发布请遵守各来源条款。巴伐利亚国立图书馆部分影像标注非商业用途（NoC-NC），使用前请核对原馆页面。仅可在线浏览而无下载的馆藏、馆藏目录记录、单页图像和纯文本网页均不纳入古籍目录。古籍多含异体字、版本差异或 OCR 识别误差，研读时建议配合权威校勘本与专业讲解。</p>
     </div>
   </section>
   <script>

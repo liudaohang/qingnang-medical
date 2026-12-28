@@ -75,7 +75,7 @@ if (!existsSync(searchIndexFile)) {
 } else {
   try {
     const searchData = JSON.parse(readFileSync(searchIndexFile, 'utf8'));
-    if (!Array.isArray(searchData) || searchData.length < 1604) failures.push('search-index.json 条目数不足或格式错误');
+    if (!Array.isArray(searchData) || searchData.length < 1638) failures.push('search-index.json 条目数不足或格式错误');
     if (!searchData.every((item) => item.title && item.text && item.url?.startsWith('/'))) failures.push('search-index.json 存在字段不完整的条目');
     if (searchData.some((item) => (item.type === 'book' && item.typeLabel !== '中医古籍') || /#(?:openstax-|openrn-|ncbi-|waseda-|sbb-ppn33713885)/.test(item.url))) failures.push('search-index.json 仍包含已排除的英文或非中文条目');
     if (searchData.some((item) => item.type === 'guideline' && !/[\u3400-\u9fff]/.test(item.title))) failures.push('search-index.json 仍包含无中文题名的英文指南');
