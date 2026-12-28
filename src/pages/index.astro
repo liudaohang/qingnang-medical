@@ -34,7 +34,7 @@ const featuredTools = ['bmi', 'egfr-ckd-epi-2021', 'cha2ds2-vasc', 'curb-65', 'c
 const ancientCount = books.filter((book) => book.shelf).length;
 const westernCount = books.filter((book) => !book.shelf).length;
 const pillars = [
-  { href: '/classics/', title: '中医古籍', en: 'Chinese Classics', count: ancientCount, unit: '部', tone: 'jade', icon: 'book', desc: '只收录可下载的馆藏影印本：书格高清善本，以及早稻田、柏林、哈佛、美国国会图书馆等图书馆提供整书或分卷下载的馆藏；按学科、来源与原藏馆细分，每本书配有题名封面。' },
+  { href: '/classics/', title: '中医古籍', en: 'Chinese Classics', count: ancientCount, unit: '部', tone: 'jade', icon: 'book', desc: '只收录可下载的馆藏影印本：书格高清善本，以及早稻田、柏林、巴伐利亚、哈佛、美国国会图书馆等图书馆提供整书或分卷下载的馆藏；按学科、来源与原藏馆细分，每本书配有题名封面。' },
   { href: '/western/', title: '西医书籍', en: 'Western Books', count: westernCount, unit: '部', tone: 'amber', icon: 'book', desc: '解剖、微生物、护理、药理与临床方法等现代开放教材及合法免费在线参考书。' },
   { href: '/guidelines/', title: '指南共识', en: 'Guidelines', count: guidelines.length, unit: '部', tone: 'sky', icon: 'guideline', desc: `新增湖南药事服务网 ${hunanGuidelineCount} 条、肿瘤界 ${zhongliujieGuidelineCount} 条近三年完整中文指南与共识全文，并保留 CSCO 官方期刊 PMC 英文全文或更新；同时跟进 WHO、NICE、KDIGO、GINA、GOLD 等权威机构的最新指南。` },
   { href: '/tools/', title: '医学工具', en: 'Clinical Tools', count: tools.length, unit: '个', tone: 'coral', icon: 'tools', desc: 'BMI、eGFR、心血管与呼吸风险评分、肿瘤评估（Calvert、ECOG、Khorana 等）、MNA-SF/FRAIL 与检验换算，打开即用、数据不出浏览器。' },
@@ -47,6 +47,8 @@ const holdings = countBookHoldings(books);
 const holdingCount = (name: string) => holdings.find(([label]) => label === name)?.[1] ?? 0;
 const wasedaCount = holdingCount('早稻田大学图书馆');
 const berlinCount = holdingCount('柏林国立图书馆');
+const locCount = holdingCount('美国国会图书馆');
+const bsbCount = holdingCount('巴伐利亚国立图书馆');
 ---
 <BaseLayout active="/">
   <section class="home-hero">
@@ -107,7 +109,7 @@ const berlinCount = holdingCount('柏林国立图书馆');
         <div class="section-head">
           <span class="kicker">开放医书 · Open Books</span>
           <h2>把经典与现代教材，<br>放进同一个<span class="accent">书房</span>。</h2>
-          <p>从现代开放教材到可下载的海外馆藏善本：书格高清影印医籍，以及早稻田大学图书馆、柏林国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的 {ancientCount} 条中医古籍，全部为可下载影印本。每本书都配有题名封面，主链接直达书格或原馆下载页面。</p>
+          <p>从现代开放教材到可下载的海外馆藏善本：书格高清影印医籍，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的 {ancientCount} 条中医古籍，全部为可下载影印本。每本书都配有题名封面，主链接直达书格或原馆下载页面。</p>
         </div>
         <a class="link-more" href="/books/">查看全部 {bookCount} 本 <Icon name="arrow" size={16} /></a>
       </div>
@@ -129,7 +131,7 @@ const berlinCount = holdingCount('柏林国立图书馆');
           </article>
         ))}
       </div>
-          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 古籍目录已更新为可下载馆藏版</strong><span>仅收录可下载的书格影印与海外图书馆馆藏，共 {ancientCount} 条：其中早稻田大学图书馆藏本 {wasedaCount} 条、柏林国立图书馆藏本 {berlinCount} 条，均配有可下载的整书或分卷文件；美国国会图书馆与哈佛大学图书馆提供整册或分卷下载。纯文本网页、仅有在线浏览而无下载的条目及单页图像已移除；每本书均以书名作封面。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
+          <div class="local-banner rare-banner" style="margin-top: 24px;"><strong><Icon name="spark" size={16} /> 古籍目录本轮新增 138 册可下载馆藏</strong><span>从巴伐利亚国立图书馆数字东亚馆藏补充 {bsbCount} 册，包括《本草纲目》两种版本、《本草求真》《景岳全书》《赤水玄珠》《名医类案》等，均可下载原馆 PDF；从美国国会图书馆补入 62 条善本，包括《黄帝内经素问》《重修政和经史证类备用本草》《世医得效方》《温病条辨》《审视瑶函》等，可逐卷下载。全站现收录 {ancientCount} 条可下载中医古籍：早稻田大学图书馆藏本 {wasedaCount} 条、柏林国立图书馆藏本 {berlinCount} 条、美国国会图书馆藏本 {locCount} 条，每本书均以书名作封面。</span><a class="link-more" href="/classics/">查看中医古籍 <Icon name="arrow" size={15} /></a></div>
     </div>
   </section>
 

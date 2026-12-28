@@ -11,6 +11,8 @@ const holdingCounts = countBookHoldings(books);
 const holdingCount = (name: string) => holdingCounts.find(([label]) => label === name)?.[1] ?? 0;
 const wasedaCount = holdingCount('早稻田大学图书馆');
 const berlinCount = holdingCount('柏林国立图书馆');
+const locCount = holdingCount('美国国会图书馆');
+const bsbCount = holdingCount('巴伐利亚国立图书馆');
 const wasedaDirectCount = books.filter((book) => book.sourceLabel === '早稻田大学图书馆').length;
 const berlinDirectCount = books.filter((book) => book.sourceLabel === '柏林国立图书馆').length;
 const bookHoldings = countBookHoldings(books);
@@ -23,8 +25,8 @@ const bookHoldings = countBookHoldings(books);
         <div>
           <span class="kicker">Open Medical Books</span>
           <h1 class="page-title">医学图书<span class="accent">总览</span></h1>
-          <p class="page-lead">读经典，也要读善本。这里收录现代西医开放教材与在线参考书，以及可下载的中医古籍影印本：书格整理的高清影印善本，早稻田大学图书馆、柏林国立图书馆、美国国会图书馆与哈佛大学图书馆提供整书或分卷下载的数字馆藏。共 {ancientCount} 条中医古籍，每条均标明来源和原藏馆，可在来源页面下载；不收纯文本网页或仅在线浏览而无下载的条目。同一著作在不同图书馆的藏本分别保留，各自链接到原馆或书格详情页。</p>
-          <div class="page-meta"><span class="tag tag-jade"><Icon name="book" size={14} /> {books.length} 部精选</span><span class="tag tag-gold">开放教材与在线参考 {modernCount}</span><span class="tag tag-cinnabar">中医古籍 {ancientCount}</span><span class="tag tag-sky">书格影印 {shugeCount} · 海外馆藏 {overseasCount}</span><span class="tag tag-sky">早稻田 {wasedaCount} · 柏林 {berlinCount}</span></div>
+          <p class="page-lead">读经典，也要读善本。这里收录现代西医开放教材与在线参考书，以及可下载的中医古籍影印本：书格整理的高清影印善本，早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、美国国会图书馆与哈佛大学图书馆提供整书或分卷下载的数字馆藏。共 {ancientCount} 条中医古籍，每条均标明来源和原藏馆，可在来源页面下载；不收纯文本网页或仅在线浏览而无下载的条目。同一著作在不同图书馆的藏本分别保留，各自链接到原馆或书格详情页。</p>
+          <div class="page-meta"><span class="tag tag-jade"><Icon name="book" size={14} /> {books.length} 部精选</span><span class="tag tag-gold">开放教材与在线参考 {modernCount}</span><span class="tag tag-cinnabar">中医古籍 {ancientCount}</span><span class="tag tag-sky">书格影印 {shugeCount} · 海外馆藏 {overseasCount}</span><span class="tag tag-sky">早稻田 {wasedaCount} · 柏林 {berlinCount} · 巴伐利亚 {bsbCount}</span></div>
         </div>
         <div class="page-hero-seal" aria-hidden="true">开卷<br>有益<small>OPEN BOOKS</small></div>
       </div>
@@ -61,13 +63,13 @@ const bookHoldings = countBookHoldings(books);
         </div>
       </div>
       <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按原藏馆统计，并纳入书格页面标注的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。按“馆藏机构”筛选即可核对。</p>
-      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 古籍目录已切换为可下载馆藏版</strong><span>中医古籍共 {ancientCount} 条：书格影印 {shugeCount} 条，海外馆藏 {overseasCount} 条。海外馆藏中，早稻田大学图书馆直链 {wasedaDirectCount} 条均提供 PDF 文件，柏林国立图书馆直链 {berlinDirectCount} 条均可在原馆下载整册 PDF 或 ZIP；美国国会图书馆与哈佛大学图书馆提供整册或分卷下载。每张卡片顶部均有以书名为主体的题名封面。</span></div>
+      <div class="local-banner rare-banner"><strong><Icon name="spark" size={16} /> 古籍目录本轮新增 138 册可下载馆藏</strong><span>中医古籍共 {ancientCount} 条：书格影印 {shugeCount} 条，海外馆藏 {overseasCount} 条。海外馆藏中，早稻田大学图书馆直链 {wasedaDirectCount} 条均提供 PDF 文件，柏林国立图书馆直链 {berlinDirectCount} 条均可在原馆下载整册 PDF 或 ZIP；巴伐利亚国立图书馆本轮新增 {bsbCount} 册，均可在原馆下载 PDF；美国国会图书馆藏本合计 {locCount} 条，新补善本可逐卷下载。每张卡片顶部均有以书名为主体的题名封面。</span></div>
       <div class="catalog-grid books-grid" id="bookGrid">
         {books.map((book) => <BookCard book={book} />)}
       </div>
       <button class="btn btn-outline load-more" id="bookMore" type="button" hidden>加载更多</button>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
-      <p class="video-note"><strong>下载、版权与阅读提示：</strong>现代开放教材与在线参考书按各自许可或官方平台规则使用。中医古籍条目均指向提供整书或分卷下载的来源：书格影印可在书格详情页下载高清 PDF；早稻田大学图书馆条目均列明可下载的 PDF 文件数；柏林国立图书馆可在原馆下载整册 PDF 或 ZIP；美国国会图书馆与哈佛大学图书馆提供整册或分卷 PDF 下载。本站不转存原始文件，具体下载、使用与再发布请遵守各来源条款。仅可在线浏览而无下载的馆藏、馆藏目录记录、单页图像和纯文本网页均不纳入古籍目录。古籍多含异体字、版本差异或 OCR 识别误差，研读时建议配合权威校勘本与专业讲解。</p>
+      <p class="video-note"><strong>下载、版权与阅读提示：</strong>现代开放教材与在线参考书按各自许可或官方平台规则使用。中医古籍条目均指向提供整书或分卷下载的来源：书格影印可在书格详情页下载高清 PDF；早稻田大学图书馆条目均列明可下载的 PDF 文件数；柏林国立图书馆可在原馆下载整册 PDF 或 ZIP；巴伐利亚国立图书馆各数字化分册均提供 PDF 下载；美国国会图书馆与哈佛大学图书馆提供整册或分卷下载。本站不转存原始文件，具体下载、使用与再发布请遵守各来源条款。巴伐利亚国立图书馆部分影像标注非商业用途（NoC-NC），使用前请核对原馆页面。仅可在线浏览而无下载的馆藏、馆藏目录记录、单页图像和纯文本网页均不纳入古籍目录。古籍多含异体字、版本差异或 OCR 识别误差，研读时建议配合权威校勘本与专业讲解。</p>
     </div>
   </section>
   <script>

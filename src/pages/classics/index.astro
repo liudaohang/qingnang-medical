@@ -16,6 +16,7 @@ const harvardCount = holdingCount('哈佛大学图书馆');
 const locCount = holdingCount('美国国会图书馆');
 const berlinCount = holdingCount('柏林国立图书馆');
 const wasedaCount = holdingCount('早稻田大学图书馆');
+const bsbCount = holdingCount('巴伐利亚国立图书馆');
 ---
 <BaseLayout
   title="中医古籍"
@@ -29,7 +30,7 @@ const wasedaCount = holdingCount('早稻田大学图书馆');
         <div>
           <span class="kicker">Chinese Medical Classics</span>
           <h1 class="page-title">中医<span class="accent">古籍</span></h1>
-          <p class="page-lead">这里只收录可下载的古籍影印本：书格整理的高清影印善本，以及早稻田大学图书馆、柏林国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的馆藏，共 {classics.length} 条中医古籍。每条书目标明来源与原藏机构，同一著作的不同馆藏与版本分别保留；不收纯文本网页或仅可在线浏览而无下载的条目。</p>
+          <p class="page-lead">这里只收录可下载的古籍影印本：书格整理的高清影印善本，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的馆藏，共 {classics.length} 条中医古籍。本轮新补充巴伐利亚国立图书馆 76 册与美国国会图书馆 62 条善本，每条书目标明来源与原藏机构，同一著作的不同馆藏与版本分别保留；不收纯文本网页或仅可在线浏览而无下载的条目。</p>
           <div class="page-meta">
             <span class="tag tag-cinnabar"><Icon name="book" size={14} /> {classics.length} 条可下载古籍</span>
             <span class="tag tag-jade">书格影印 {classicShelfCounts['书格影印']}</span>
@@ -71,7 +72,7 @@ const wasedaCount = holdingCount('早稻田大学图书馆');
           </div>
         </div>
       </div>
-      <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按书目标注的原藏馆逐馆统计，包含书格页面注明的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条、柏林国立图书馆 {berlinCount} 条、早稻田大学图书馆 {wasedaCount} 条。</p>
+      <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按书目标注的原藏馆逐馆统计，包含书格页面注明的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、柏林国立图书馆 {berlinCount} 条、早稻田大学图书馆 {wasedaCount} 条。</p>
       <div class="catalog-grid books-grid" id="bookGrid">
         {classics.map((book) => <BookCard book={book} />)}
       </div>

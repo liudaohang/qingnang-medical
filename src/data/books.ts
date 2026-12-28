@@ -2,6 +2,8 @@ import { shugeBooks } from './shuge-books.ts';
 import { zysjBooks } from './zysj-books.ts';
 import { wasedaBooks } from './waseda-books.ts';
 import { sbbBooks } from './sbb-books.ts';
+import { locExtraBooks } from './loc-extra-books.ts';
+import { bayerischeBooks } from './bayerische-books.ts';
 
 export type BookCategory =
   | '基础医学'
@@ -525,7 +527,7 @@ const foundationalBooks: Book[] = [
     category: '本草与食疗',
     license: '公版古籍 · 美国国会图书馆',
     licenseType: 'public-domain',
-    format: '数字馆藏 · 分卷影像可下载',
+    format: '数字馆藏 · 原馆提供整卷影像下载',
     url: 'https://www.loc.gov/item/2012402613/',
     summary:
       '美国国会图书馆中文善本馆藏。馆藏记录为清乾隆四十九年书业堂刻本，五十二卷，并附《濒湖脉学》《奇经八脉考》各一卷，是《本草纲目》清代通行系统中的重要版本。该馆已将全书数字化，可按卷在线浏览并下载影像。',
@@ -546,7 +548,7 @@ const foundationalBooks: Book[] = [
     category: '本草与食疗',
     license: '公版古籍 · 美国国会图书馆',
     licenseType: 'public-domain',
-    format: '数字馆藏 · 分卷影像可下载',
+    format: '数字馆藏 · 原馆提供整卷影像下载',
     url: 'https://www.loc.gov/item/2012402979/',
     summary:
       '明代倪朱谟选集的本草学专著，共二十卷，题名叶又见《绘图本草纲目汇言》。该书广辑医药文献与诸家经验，按药论述性味、主治与配伍，是研究明清本草学发展的重要文献。美国国会图书馆藏清顺治二年刊本已数字化，可按卷在线浏览并下载影像。',
@@ -610,7 +612,7 @@ const downloadableClassics: Book[] = [...shugeBooks, ...zysjBooks, ...wasedaBook
     return book;
   });
 
-export const books: Book[] = [...foundationalBooks, ...downloadableClassics];
+export const books: Book[] = [...foundationalBooks, ...locExtraBooks, ...bayerischeBooks, ...downloadableClassics];
 
 export const bookCategories: BookCategory[] = [
   '中医经典',
