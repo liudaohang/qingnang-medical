@@ -19,7 +19,7 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
       <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>关于本站</span></nav>
       <span class="kicker">About qncc.net</span>
       <h1 class="page-title">一间开放的<span class="accent">个人医学书房</span></h1>
-      <p class="page-lead">“青囊”取自古代医家存放医书的青囊。本站由广州医科大学附属中医医院肿瘤中心副主任中医师刘平庄在业余时间手工搭建，用来记录零散但有用的医学资源，也希望能帮助更多医学爱好者学习；同时把散落在开放教材、官方指南、优质课程与个人思考中的医学知识，整理成一份既能系统阅读、又能顺手查阅的数字案头。</p>
+      <p class="page-lead">“青囊”取自古代医家存放医书的青囊。本站由广州医科大学附属中医医院肿瘤中心刘平庄在业余时间手工搭建，用来记录零散但有用的医学资源，也希望能帮助更多医学爱好者学习；同时把散落在开放教材、官方指南、优质课程与个人思考中的医学知识，整理成一份既能系统阅读、又能顺手查阅的数字案头。</p>
     </div>
   </section>
 
@@ -29,7 +29,6 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
       <h2 class="profile-name">{site.author.name}</h2>
       <span class="profile-role">{site.author.role}</span>
       <p>{site.author.bio}</p>
-      <div class="profile-tags"><span>肿瘤中西医结合</span><span>微创介入</span><span>肺癌</span><span>肝癌</span><span>乳腺癌</span><span>医学科普</span></div>
       <p class="profile-links">{site.author.profileLinks.map((link) => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <Icon name="external" size={12} /></a>)}</p>
       <p style="font-size: 12px; color: rgba(248,242,228,.48); margin-top: 16px;">本站为个人业余项目，不代表所在医院，不提供在线问诊、处方或挂号服务；专业资料以医院官方页面为准。</p>
     </aside>
