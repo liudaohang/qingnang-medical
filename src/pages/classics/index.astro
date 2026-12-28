@@ -17,6 +17,7 @@ const locCount = holdingCount('美国国会图书馆');
 const berlinCount = holdingCount('柏林国立图书馆');
 const wasedaCount = holdingCount('早稻田大学图书馆');
 const bsbCount = holdingCount('巴伐利亚国立图书馆');
+const melbourneCount = holdingCount('墨尔本大学图书馆');
 ---
 <BaseLayout
   title="中医古籍"
@@ -30,7 +31,7 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
         <div>
           <span class="kicker">Chinese Medical Classics</span>
           <h1 class="page-title">中医<span class="accent">古籍</span></h1>
-          <p class="page-lead">这里只收中文并可下载的古籍影印本，简体和繁体均保留：书格整理的高清影印善本，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的馆藏，共 {classics.length} 条中文中医古籍。每条书目标明来源与原藏机构，同一著作的不同馆藏与版本分别保留；英文教材、日文／汉文写本、德文图册、纯文本网页以及仅可在线浏览而无下载的条目均不列入公开书库。</p>
+          <p class="page-lead">这里只收中文并可下载的古籍影印本，简体和繁体均保留：书格整理的高清影印善本，以及早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、美国国会图书馆、哈佛大学图书馆等提供整书或分卷下载的馆藏，共 {classics.length} 条中文中医古籍。本轮新增墨尔本大学 Thomas Chong Collection 的《医林改错》《温热经纬》《东医宝鉴》等 28 册／件；每条书目标明来源与原藏机构，同一著作的不同馆藏与版本分别保留。英文教材、日文／汉文写本、德文图册、纯文本网页以及仅可在线浏览而无下载的条目均不列入公开书库。</p>
           <div class="page-meta">
             <span class="tag tag-cinnabar"><Icon name="book" size={14} /> {classics.length} 条可下载古籍</span>
             <span class="tag tag-jade">书格影印 {classicShelfCounts['书格影印']}</span>
@@ -72,13 +73,13 @@ const bsbCount = holdingCount('巴伐利亚国立图书馆');
           </div>
         </div>
       </div>
-      <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按书目标注的原藏馆逐馆统计，包含书格页面注明的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、柏林国立图书馆 {berlinCount} 条、早稻田大学图书馆 {wasedaCount} 条。</p>
+      <p class="catalog-note"><Icon name="info" size={15} /> 馆藏机构按书目标注的原藏馆逐馆统计，包含书格页面注明的原藏馆；同一条目可对应多个馆，因此馆藏合计大于书目数。哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、墨尔本大学图书馆 {melbourneCount} 条、柏林国立图书馆 {berlinCount} 条、早稻田大学图书馆 {wasedaCount} 条。</p>
       <div class="catalog-grid books-grid" id="bookGrid">
         {classics.map((book) => <BookCard book={book} />)}
       </div>
       <button class="btn btn-outline load-more" id="bookMore" type="button" hidden>加载更多</button>
       <div class="empty-state" id="emptyState" hidden><strong id="emptyTitle">没有找到匹配内容</strong><p id="emptyCopy">试试更短的关键词，或切换到“全部”。</p></div>
-      <p class="video-note"><strong>阅读与版本提示：</strong>所列古籍均为中文、可下载的影印本，主链接指向书格、原馆页面或原馆数字文件直链，可在来源处下载整书或分卷影像，本站不转存原始文件。每本书的卡片顶部均以题名作封面，可按学科、来源与原藏馆筛选。古籍原件多已进入公有领域，具体下载、使用与再发布仍须遵守原平台与各馆条款。中医经典存在版本系统、异体字与后人校注差异，研读时建议对读权威校勘本；部分医史与民俗文献仅作版本与医史资料，不构成诊疗依据。公开书库共 {books.length} 条，全部为中文古籍，可在<a href="/books/">中文医籍总览</a>中统一检索。</p>
+      <p class="video-note"><strong>阅读与版本提示：</strong>所列古籍均为中文、可下载的影印本，主链接指向书格、原馆页面或原馆数字文件直链，可在来源处下载整书或分卷影像，本站不转存原始文件。墨尔本大学图书馆新增 28 条均为 Thomas Chong Collection 原馆 PDF 直链，原馆声明版权已过期、属公版并开放获取。每本书的卡片顶部均以题名作封面，可按学科、来源与原藏馆筛选。古籍原件多已进入公有领域，具体下载、使用与再发布仍须遵守原平台与各馆条款。中医经典存在版本系统、异体字与后人校注差异，研读时建议对读权威校勘本；部分医史与民俗文献仅作版本与医史资料，不构成诊疗依据。公开书库共 {books.length} 条，全部为中文古籍，可在<a href="/books/">中文医籍总览</a>中统一检索。</p>
     </div>
   </section>
   <script>

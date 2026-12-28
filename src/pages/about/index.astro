@@ -11,6 +11,7 @@ const harvardCount = holdingCount('哈佛大学图书馆');
 const locCount = holdingCount('美国国会图书馆');
 const bsbCount = holdingCount('巴伐利亚国立图书馆');
 const shugeCount = books.filter((book) => book.sourceLabel === '书格 Shuge').length;
+const melbourneCount = holdingCount('墨尔本大学图书馆');
 ---
 <BaseLayout title="关于本站" description="青囊传承是一个面向中西医结合医学学习者的个人综合知识站，坚持开放获取、来源可追溯、隐私优先与内容真实。" active="/about/">
   <section class="page-hero">
@@ -33,7 +34,7 @@ const shugeCount = books.filter((book) => book.sourceLabel === '书格 Shuge').l
     </aside>
     <div class="about-copy">
       <h2>为什么做这个网站？</h2>
-      <p>医学知识增长很快，真正稀缺的不是更多链接，而是经过筛选、结构清晰、来源可追溯的入口。本站公开书库只收中文目标语种、简繁均收：现收录 {books.length} 条可下载的中医古籍影印本，全部为文言文或中文，不收录英文教材、英文图书、日文或德文写本，也不收纯文本网页或仅在线浏览的条目。其中书格高清影印善本 {shugeCount} 条；海外馆藏来自早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、美国国会图书馆与哈佛大学图书馆等。按原藏馆统计（同一条目可对应多个馆），早稻田大学图书馆藏本合计 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条。同一著作的不同馆藏、不同版本分别保留；主链接指向原馆数字文件、馆藏页或书格详情页，介绍据公开馆藏著录编写。</p>
+      <p>医学知识增长很快，真正稀缺的不是更多链接，而是经过筛选、结构清晰、来源可追溯的入口。本站公开书库只收中文目标语种、简繁均收：现收录 {books.length} 条可下载的中医古籍影印本，全部为文言文或中文，不收录英文教材、英文图书、日文或德文写本，也不收纯文本网页或仅在线浏览的条目。其中书格高清影印善本 {shugeCount} 条；海外馆藏来自早稻田大学图书馆、柏林国立图书馆、巴伐利亚国立图书馆、墨尔本大学图书馆、美国国会图书馆与哈佛大学图书馆等。按原藏馆统计（同一条目可对应多个馆），早稻田大学图书馆藏本合计 {wasedaCount} 条、柏林国立图书馆 {berlinCount} 条、巴伐利亚国立图书馆 {bsbCount} 条、墨尔本大学图书馆 {melbourneCount} 条、哈佛大学图书馆 {harvardCount} 条、美国国会图书馆 {locCount} 条。其中墨尔本大学图书馆 Thomas Chong Collection 经逐条核对后选入 28 册中文医籍（《医林改错》《温热经纬》《王氏医案》《随息居饮食谱》《随息居霍乱论》《校正增图东医宝鉴》《医书八种》《马培之先生评外科症治全生》等），每册均为原馆开放获取的独立 PDF。同一著作的不同馆藏、不同版本分别保留；主链接指向原馆数字文件、馆藏页或书格详情页，介绍据公开馆藏著录编写。</p>
       <p>青囊传承试图把这些内容放进同一套知识地图：用<span class="accent-jade">中文古籍</span>打基础，用<span class="accent-jade">中文指南共识</span>跟进展，用<span class="accent-jade">临床工具</span>练思维，用<span class="accent-jade">规培资源</span>打磨住院医师基本功，用<span class="accent-jade">医学视听</span>拓宽视野，再用<span class="accent-jade">个人作品</span>记录自己的输出。</p>
       <div class="principles">
         <div class="principle"><span><Icon name="shield" size={18} /></span><strong>合法开放</strong><p>只索引开放许可、合法免费或公版资源，不盗版、不搬运受版权保护的全文。</p></div>
@@ -72,7 +73,7 @@ const shugeCount = books.filter((book) => book.sourceLabel === '书格 Shuge').l
       <h2><Icon name="spark" size={25} /> 内容来源与致谢</h2>
       <p>感谢所有坚持开放共享的医学教育者和机构，包括但不限于：</p>
       <div class="credits">
-        <span>书格 Shuge.org</span><span>Library of Congress</span><span>Bayerische Staatsbibliothek · Digitale Sammlungen Ostasien</span><span>Harvard-Yenching Library</span><span>Wikimedia Commons</span><span>早稻田大学图书馆</span><span>柏林国立图书馆</span><span>Japan Search</span><span>World Health Organization（中文译本）</span><span>NCBI PMC（工具证据来源）</span><span>中华医学会及其专科分会</span><span>中国中西医结合学会及相关指南工作组</span>
+        <span>书格 Shuge.org</span><span>Library of Congress</span><span>Bayerische Staatsbibliothek · Digitale Sammlungen Ostasien</span><span>The University of Melbourne Library · Thomas Chong Collection</span><span>Harvard-Yenching Library</span><span>Wikimedia Commons</span><span>早稻田大学图书馆</span><span>柏林国立图书馆</span><span>Japan Search</span><span>World Health Organization（中文译本）</span><span>NCBI PMC（工具证据来源）</span><span>中华医学会及其专科分会</span><span>中国中西医结合学会及相关指南工作组</span>
       </div>
       <p>各资源的著作权与许可归原作者及出版机构所有，本站仅作学习导航与摘要介绍。如发现链接失效、版本更新或内容错误，欢迎通过站主维护的代码仓库反馈。</p>
     </div>

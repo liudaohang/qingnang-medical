@@ -12,8 +12,8 @@ const search = (query, type = 'all') => {
 };
 
 test('全站搜索索引覆盖图书、指南、工具、规培、视听与作品，条目链接和字段完整', () => {
-  assert.equal(searchIndex.length, 1539);
-  assert.deepEqual(searchCounts, { all: 1539, book: 1143, guideline: 315, tool: 25, video: 3, residency: 49, work: 4 });
+  assert.equal(searchIndex.length, 1567);
+  assert.deepEqual(searchCounts, { all: 1567, book: 1171, guideline: 315, tool: 25, video: 3, residency: 49, work: 4 });
   assert.deepEqual(Object.keys(searchTypeLabels), ['all', 'book', 'guideline', 'tool', 'video', 'residency', 'work']);
   for (const type of Object.keys(searchTypeLabels).filter((key) => key !== 'all')) {
     assert.equal(searchCounts[type], searchIndex.filter((item) => item.type === type).length);
