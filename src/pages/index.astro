@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { site, medicalDisclaimer } from '../data/site';
+import { medicalDisclaimer } from '../data/site';
 import { books, countBookHoldings } from '../data/books';
 import { guidelines } from '../data/guidelines';
 import { residency } from '../data/residency';
@@ -62,7 +62,7 @@ const wasedaDirectCount = wasedaCount - zysjWasedaCount;
       <div class="hero-copy">
         <span class="hero-kicker"><i><Icon name="spark" size={13} /></i>INTEGRATIVE MEDICINE · 个人医学知识库</span>
         <h1 class="hero-title">承岐黄之术，<br>汇<span class="em">中西</span>之智。</h1>
-        <p class="hero-lead">这里{site.author.name}建立的医学书房——业余时间手工搭建，用来记录零散但有用的医学资源，也希望帮助更多医学爱好者学习；把中医古籍、西医开放教材、指南共识、临床计算工具、规培资源与医学视听课程整理成一本站得稳、查得到、用得上的个人知识站。</p>
+        <p class="hero-lead">这里是老刘业余时间手工搭建，用来记录零散但有用的医学资源，也希望帮助更多医学爱好者学习；把中医古籍、西医开放教材、指南共识、临床计算工具、规培资源与医学视听课程整理成一本站得稳、查得到、用得上的个人知识站。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/books/"><Icon name="book" size={18} /> 开始探索知识库 <Icon name="arrow" size={17} /></a>
           <a class="btn btn-outline" href="/tools/"><Icon name="tools" size={18} /> 打开临床工具</a>
